@@ -1206,3 +1206,14 @@ Script: `experiments/linear_alternation/local_markers.py` (brute-force alternati
 **Not reproduced:** the m = 9..11 polynomials and the other cyclic offsets k; the transfer formula (3)/(5) as a computation.
 
 **Status.** The one-run part of the rank transfer is exact; the multi-run correction R_{m,j} is the open term. Open.
+
+## 70. Orbitwise conservation: obstruction and refined run patterns (report of 2026-11-28)
+
+Script: `experiments/linear_alternation/v8_check.py` (uses `local_markers.py`).
+
+**Reproduced (exact):** P_{8,2}(t) = (0, -1662, -432, 30366, 0, -30366, 432, 1662) (so [t]P_{8,2} = -1662 = alpha_{7,2}, the §19 boundary entry, consistent with the one-run identity). The lower combination V_8 = -4[t]P_{8,1} - 22[t^2]P_{8,1} - 7[t^3]P_{8,1} - 35[t]P_{8,2} + 13[t^2]P_{8,2} - 14[t^3]P_{8,2} equals 262290 = 2 3 5 7 1249, which is 1 mod 73 as stated. Over Z it contains the prime 1249 > 9, so it is a mod-73 witness only, not an integral one (as the report itself cautions).
+- The boundary-moving identity x_j M_{S u {j}} = x_{j+1} M_S is immediate from the definition of M_S.
+
+**Not reproduced:** the orbit-matrix span/intersection dimensions (2,2,2 / 2,2,2 / 9,9,5 / 15,9,0 at p = 31, 43, 113, 73), the run-pattern recovery dimensions (0, 0, 0, 4, 5 of 9), and the 26-term upper certificate.
+
+**Status.** Aggregated cyclic markers cannot give an orbitwise conservation law at 8 -> 9 (as reported); three-run patterns recover part of the lower witness space modulo 73. No integral or uniform identity. Open.

@@ -31,7 +31,7 @@ def P(m,k):
     T=sympy.symbols('t')
     poly=sympy.interpolate([(t,sympy.Rational(v,D*m)) for t,v in zip(ts,vals)],T)
     return sympy.Poly(sympy.expand(poly),T)
-for m in range(3,int(sys.argv[1])+1):
+for m in (range(3,int(sys.argv[1])+1) if __name__=="__main__" else []):
     Pk=P(m,1); c=Pk.all_coeffs()[::-1]
     cont=reduce(gcd,[int(abs(x)) for x in c if x!=0],0)
     lin=c[1] if len(c)>1 else 0
