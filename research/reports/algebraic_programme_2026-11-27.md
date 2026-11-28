@@ -1246,3 +1246,19 @@ Script: `experiments/linear_alternation/common_sum_pairs.py`.
 **Corollary (restatement).** Every A in F_p^x with A = s - A for some s != 0 (the map x -> s - x has at most the one fixed point s/2) is covered. Sets with A = -A (s = 0) are not covered; these are the symmetric case singled out in the 2026-11-26 audit.
 
 **Status.** A genuine, elementary all-p theorem for a structured class, independent of the Vandermonde machinery. Novelty relative to the literature not checked.
+
+## 73. Rank-11 mixed-offset transition; elementary-relation independence; attempt on A = -A (2026-11-28)
+
+Scripts: `experiments/linear_alternation/elem_relations.py`, `symmetric_zigzag.py` (+ `symmetric_zigzag_29_31.txt`), `zigzag_rules.py`.
+
+**Reproduced (exact):**
+- Counts at m = 11: central trinomial T_11 = 25653, so 2332 non-constant balanced cyclic patterns; 50 reflection-fixed; effective (2332 - 50)/2 = 1141. Binary necklaces of length 11: 188, of which 64 reflection-fixed, antisymmetric dimension 62. Hence rank H_11 <= 1141 - 62 = 1079 (given the independence theorem), matching the report.
+- Identity (1): R_A = e_{|A|} prod_{i not in A} x_i = sum_{Z subset A, B subset A^c, |Z|=|B|} M_{Z,B}, checked symbolically for every A, m = 4..7.
+- Antisymmetric independence theorem (2): the reflection-antisymmetric combinations R_A - R_{JA} are linearly independent as polynomials, m = 4..7 (ranks 6/6, 12/12, 28/28, 56/56).
+- Not reproduced: the mod-31/41 ranks (1078, 412, 1141, intersection 349) and the unit witnesses (archive not in the repo). The rational obstruction "complete recovery impossible at 10 -> 11" follows from the bound above together with the reported modular joint rank 1141.
+
+**Attempt on the symmetric case A = -A (own work, not a proof).** §72 covers A = s - A with s != 0; A = -A is the remaining symmetric case. Zig-zag ordering: choose representatives d_i of the pairs {d, -d} and an order, play d_1, d_2, -d_1, d_3, -d_2, ..., d_r, -d_{r-1}, -d_r; partial sums are d_1, d_1+d_2, d_2, ..., d_{r-1}+d_r, d_r, 0. Validity: the adjacent sums d_i + d_{i+1} are pairwise distinct and avoid every d_j (nonzero automatically).
+- Exhaustive search: a valid choice exists for every symmetric set A = -A in F_p^x for every prime 5 <= p <= 31 (52067 sets, including A = F_p^x), no failures.
+- Simple deterministic rules (increasing/decreasing positive representatives, alternating signs, high-low interleaving, odd-increasing/even-decreasing) fail on 71-90% of sets, so existence currently relies on search; no explicit rule and no proof.
+
+**Status.** Conjecture not closed. New: elementary-relation independence verified; zig-zag conjecture for A = -A (a concrete combinatorial statement: a Hamiltonian-path-type choice of signs and order with distinct adjacent sums avoiding the representatives) holds for all p <= 31.
