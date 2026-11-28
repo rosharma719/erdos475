@@ -19,16 +19,14 @@ def merger_identity(A,p):
         rest=[A[k] for k in range(m) if k not in (i,j)]+[(A[i]+A[j])%p]
         rhs+=G_B1(rest,p)[0]
     return m*G+2*B1==2*rhs, (G,B1,rhs)
-random.seed(4)
 ok=True; n=0
 for p in (7,11,13):
     for m in (4,5,6):
-        for _ in range(6):
-            while True:
-                A=random.sample(range(1,p),m-1); last=(-sum(A))%p
-                if last!=0 and last not in A: A.append(last); break
+        sets=[list(c) for c in itertools.combinations(range(1,p),m) if sum(c)%p==0]
+        random.seed(4); random.shuffle(sets)
+        for A in sets[:6]:
             res,info=merger_identity(A,p); n+=1; ok&=res
-print(f"merger identity (1) on {n} random zero-sum sets (p=7,11,13; m=4,5,6): {ok}")
+print(f"merger identity (1) on {n} zero-sum sets (p=7,11,13; m=4,5,6): {ok}",flush=True)
 # determinant coefficient (5)
 def set_partitions(lst):
     if not lst: yield []; return

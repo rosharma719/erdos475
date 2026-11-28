@@ -1294,3 +1294,18 @@ Script: `experiments/linear_alternation/swap_descent.py`.
 - **Verified:** in F_11 the cyclic order (8,3,5,10,6,2,1,7,9,4) sums to 0, has vertices 0,8,0,5,4,10,1,2,9,7 (only 0 repeated, defect 1), and all 45 transpositions give defects {1: 11, 2: 18, 3: 13, 4: 3}; none reaches 0. Strict descent by single transpositions can stall even on F_p^x, where valid orderings exist.
 
 Merger conservation / determinant checks for the previous report (§77) are running (`merger_checks.py`).
+
+## 77. Merger conservation and the determinant cycle-cover certificate (report of 2026-11-28)
+
+Script: `experiments/linear_alternation/merger_checks.py`.
+
+**Reproduced (exact enumeration):**
+- Merger conservation (1): m G(A) + 2 B_1(A) = 2 sum_{a<b} G(A_ab) (A_ab labelled multiset) on 40 zero-sum sets (p = 7, 11, 13; m = 4, 5, 6; all sizes for which zero-sum sets of distinct nonzero elements exist). Double-counting proof sound.
+- Determinant coefficient formula (5): [X_A] det(I - M) = sum over zero-sum set partitions of prod (-p) (|S|-1)!, against a direct signed count of cycle covers: p=7 {1,6,2,5}: 7; {1,2,4}: -14; {3,4}: -7; p=11 {1,10,2,9}: 55; {1,2,8}: -22. All match. Consequence (6): [X_A] D = -p(m-1)! mod p^2, nonzero for m < p, so every zero-sum A in F_p^x (m < p) is the displacement set of a permutation (a vertex-disjoint cycle cover). Sound.
+- A = {1,-1,2,-2}, p = 11: G = 2, and coefficient 55 = -66 + 121 gives sum_k (-1)^k C_k = 5 = -G + C_2 with C_2 = p - 4 = 7. As stated.
+- p = 11, A = {1,2,3,4,5,7}: G(A) = 44 = 0 mod 11, so unsigned cycle counts can vanish mod p.
+- Minimal-merger theorem: greedy proof checked by hand (at most one bad edge while two or more remain; final partial sum -(a+b) != -b). Sound.
+
+**Not reproduced:** the signed three-merger exterior identity (3) and the A = -A, m = 0 mod 4 vanishing of Omega.
+
+**Status.** Genuine all-rank results: a cross-orbit counting conservation law, the existence of cycle covers, and Graham for sets with a minimal-zero-sum merger. Missing step: consolidating a cycle cover into a single cycle (equivalently, the switch-graph dynamics cannot be trapped in failed expansions). Open.
