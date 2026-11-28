@@ -1170,3 +1170,13 @@ Script: `experiments/linear_alternation/ann_check.py` (mod-p linear algebra in C
 **Not reproduced:** the rank-7 three-edge counterexample K (stated analytically via Pieri); the filtration description (8)-(9).
 
 **Consequences (accepted):** F_m = 0 iff Z_m in (v Q_m) (odd m) / (Q_m) (even m), Z_m = F_{m-1} prod_{i=2}^{m-3}(E_i + v); at odd m, F_m = 0 implies F_{m-1} prod_{i=2}^{m-3} E_i = 0 in C_{m-1}. The remaining longer-interval factors are open.
+
+## 67. Dual certificate propagation plan (memo of 2026-11-28)
+
+Script: `experiments/linear_alternation/monomial_ann.py`.
+
+**Verified:** Ann(prod_{i in I} x_i) = (prod_{i not in I} x_i) in C_m in every degree, m = 4, 5, 6, I = {1}, {1,2}, {2,3}, {1,m}, mod 101. Hence (as the memo says) at even upper rank the pair-annihilator restriction is equivalent to x_1 x_n D_n = 0, i.e. the old linear boundary condition F_n Q'(0) = 0: the pair theorem adds information only at odd upper rank.
+
+**Comment on Route A.** A chain of single markers with admissible ratios already exists through rank 8 in Schubert coordinates (§63, reported insertion chain with coefficients 1, 1, -1, -2, 30, -168; ratios 1, -1, 2, 15, -28/5, all units in Z[1/(m+1)!]). The open problem is a uniform rule generating the chain and a proof of the ratio, i.e. the identity (9) or an equivalent. Not attempted computationally here (the lifting element eta = h_r(u,v), the identities (2)-(10) were not tested).
+
+**Status.** Plan only; no new theorem. Open.
