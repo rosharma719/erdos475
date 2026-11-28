@@ -1219,3 +1219,14 @@ Script: `experiments/linear_alternation/v8_check.py` (uses `local_markers.py`).
 **Status.** Aggregated cyclic markers cannot give an orbitwise conservation law at 8 -> 9 (as reported); three-run patterns recover part of the lower witness space modulo 73. No integral or uniform identity. Open.
 
 **§65 update.** The two-component computation at m = 10 was killed (out of memory, ~15 GB limit); m = 11 was stopped. gamma_10 = 1 therefore rests on the reported edge-splitting chain (§60/§61), not on a direct computation here.
+
+## 71. Integer-lifting proposition; mixed-offset orbit saturation at 9 -> 10 (report of 2026-11-28)
+
+Script: `experiments/linear_alternation/lift_prop.py`.
+
+**Proposition (lifting).** If rank_Q Z_A = rank_{F_p} Z_A for the zero-sum incidence matrix Z_A of A, then A has a valid ordering. Proof checked: with Z_A = U D V (Smith form), equal ranks means no nonzero invariant factor is divisible by p, so (V a)_i = 0 mod p on the nonzero-factor coordinates; lifting those to 0 gives b in Z^k with Z_A b = 0 and b = a mod p; b has distinct nonzero entries; an ordering of b with distinct partial sums (integer case) transfers to A, because any block summing to 0 mod p is a row of Z_A and hence sums to 0 exactly in b. Sound, with one external dependency: rearrangeability of finite sets of distinct nonzero integers ("integer rearrangement theorem"), which must be cited; it is not proved in this repo. This is the Smith-normal-form (torsion-correct) version of the row-span certificate discussed in the 2026-11-26 audit (Contract C).
+- Example A = F_11^x: 92 zero-sum proper subsets; rank over Q = 10 (rational kernel 0), rank over F_11 = 9; yet 1, 2, 4, ..., 2^9 has distinct partial sums. So the rank condition is sufficient, not necessary; torsion cases (notably full or near-full sets) are exactly the ones it misses.
+
+**Mixed-offset saturation (reported, not reproduced).** 407 lower orbits at rank 9 -> 10, 875 balanced-exponent markers with at most 4 missing variables, upper rank 297 = number of active orbit rows; three maximal minors with gcd 2^26 3^319, row contents with primes 3 and one exceptional factor checked separately mod that prime; conclusion: every lower marker column lies in the upper orbit span over Z[1/6]. Not reproduced (the archive is not in the repo). Checked only: [t]P_{9,1} = 366468 = -kappa_{8,1}, and 186239 * 366468 + 15655 * (-4359670) = 2.
+
+**Status.** Finite-range test available via the proposition (plus the integer theorem); orbitwise conservation at 9 -> 10 reported repaired with mixed offsets; no uniform statement. Open.
