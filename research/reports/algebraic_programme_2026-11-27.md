@@ -1272,3 +1272,16 @@ Script: `experiments/linear_alternation/pairing_example.py`.
 **Example (verified exhaustively).** In F_11 the pairs {1,2}, {6,10}, {3,5}, {8,9} admit no valid ordering with pairs kept together (0 of the 4! * 2^4 = 384 block orderings), while 1, 2, 3, 10, 5, 8, 6, 9 is valid (partial sums 1, 3, 6, 5, 10, 7, 2, 0).
 
 **Comment.** Any valid ordering of an even zero-sum set, cut into consecutive pairs, gives a pairing with distinct boundaries that satisfies the criterion. So "every even zero-sum set admits a pairing and cyclic order meeting the criterion" is equivalent to the conjecture for even zero-sum sets; the criterion removes only the 2^r orientation choices, not the core difficulty. Useful as a search-space reduction, not as a weaker target.
+
+## 75. Rank-12 obstruction for balanced markers; weighted insertion differential (report of 2026-11-28)
+
+Scripts: `experiments/linear_alternation/insertion_checks.py`, `char_counts.py`.
+
+**Reproduced (exact):**
+- Full kernel theorem: the kernel of (c_A) -> sum_A c_A R_A is exactly {c_A = d_{|A|}, d_j = -d_{m-j}} (dimensions 2, 3, 3, 4 for m = 4..7, spans equal to the predicted family).
+- Weighted insertion differential: D_n D_{n+1} W = 0 for random functions W of the edge tuple, n = 4..7 (exact rational arithmetic; the two insertion orders cancel through Q'(v_i)Q'(v_j)(v_j - v_i) antisymmetry).
+- Dimension counts with rotation character +1, reflection character -1: balanced patterns 1141 (m = 11), 2987 (m = 12); binary relations 62, 128; so rank H <= 1079 and 2859, matching the report. Caveat: at even m the residual class has rotation character (-1)^{m-1} = -1; with that character the counts would be 3107 - 190 = 2917. The reported observed rank 2859 matches the +1 choice, so the orbit normalisation presumably absorbs the sign; this should be stated explicitly in the certificate.
+
+**Not reproduced:** the mod-67 ranks (2859, 1079, joint 3938), the minor with det = 7 mod 67, the pre-Galois-averaging intersections, and the exactness/contracting-homotopy statement for the augmented-simplex complex (plausible; not run).
+
+**Status (agreed).** Balanced mixed-offset orbitwise conservation is ruled out as a uniform induction at 11 -> 12 (given the reported ranks). Insertion is exactly solvable rationally, but the solutions carry cycle-dependent denominators (1/Q'(v_i)) and are not degree-m polynomial markers. Open: a different certificate or conservation across distinct orbits.
