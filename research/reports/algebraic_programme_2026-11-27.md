@@ -1156,3 +1156,17 @@ Script: `experiments/linear_alternation/two_component.py` (integral reduction in
 **Comment.** As stated, product persistence (P) for the genuine H = F_{m-1} is the induction step itself; a proof needs a class of inputs containing F_{m-1} (e.g. the constrained class of §64) on which (P) holds. Open.
 
 **§65 update.** m = 9 via the two-component presentation: 2219 + 3324 = 5543 nonzero coefficients, content 1, matching the direct gamma_9 = 1 of §60. m = 10 running.
+
+## 66. Principal annihilator theorem for pair sums sharing a variable (report of 2026-11-28)
+
+Script: `experiments/linear_alternation/ann_check.py` (mod-p linear algebra in C_m, degree by degree; since (Q_B) resp. (v Q_B) is always inside Ann(P_B), equality is checked by comparing dimensions).
+
+**Odd case: proof checked by hand.** In C~_m = k[x]/(e_1..e_{m-1}), prod_{i<m}(X - x_i) = X^{m-1} + v X^{m-2} + ... + v^{m-1}, so P_B Q_B = (-1)^{m-1} q(-v) = v^{m-1} for odd m; C~_m is free over k[v] (splitting algebra), so P_B Z = v^m W gives v^{m-1} Z = v^m Q_B W, hence Z = v Q_B W. Complete and correct.
+
+**Numerically verified (both parities):** Ann(P_B) = (Q_B) (m even) / (v Q_B) (m odd) in every homogeneous degree for m = 4, 5, 6 and B = {1}, {1,2}, {2,3}, modulo 101, and also modulo 7 (m = 5) and 11 (m = 6), the smallest admissible primes. The even-case freeness/saturation argument was not checked line by line, but the data agree with it.
+
+**Also verified:** the Gr(5,10) Pieri matrix of multiplication by e_1 from degree 12 to 13 (20 x 20) has determinant -143 = -11 * 13, so multiplication by a longer subset sum can lose rank at the admissible primes 11 and 13 (for m = 10). Generic integral-pivot arguments for longer factors are impossible.
+
+**Not reproduced:** the rank-7 three-edge counterexample K (stated analytically via Pieri); the filtration description (8)-(9).
+
+**Consequences (accepted):** F_m = 0 iff Z_m in (v Q_m) (odd m) / (Q_m) (even m), Z_m = F_{m-1} prod_{i=2}^{m-3}(E_i + v); at odd m, F_m = 0 implies F_{m-1} prod_{i=2}^{m-3} E_i = 0 in C_{m-1}. The remaining longer-interval factors are open.
