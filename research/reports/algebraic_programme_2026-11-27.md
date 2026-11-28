@@ -1230,3 +1230,19 @@ Script: `experiments/linear_alternation/lift_prop.py`.
 **Mixed-offset saturation (reported, not reproduced).** 407 lower orbits at rank 9 -> 10, 875 balanced-exponent markers with at most 4 missing variables, upper rank 297 = number of active orbit rows; three maximal minors with gcd 2^26 3^319, row contents with primes 3 and one exceptional factor checked separately mod that prime; conclusion: every lower marker column lies in the upper orbit span over Z[1/6]. Not reproduced (the archive is not in the repo). Checked only: [t]P_{9,1} = 366468 = -kappa_{8,1}, and 186239 * 366468 + 15655 * (-4359670) = 2.
 
 **Status.** Finite-range test available via the proposition (plus the integer theorem); orbitwise conservation at 9 -> 10 reported repaired with mixed offsets; no uniform statement. Open.
+
+## 72. Common-sum pair sets: a direct construction (report of 2026-11-28)
+
+Script: `experiments/linear_alternation/common_sum_pairs.py`.
+
+**Theorem (reported).** If A in F_p^x is a disjoint union of pairs {a_i, b_i} with a_i + b_i = s != 0, then A has an ordering whose partial sums including the initial 0 are distinct; with one extra unpaired element (prepended) the nonempty partial sums are distinct. Construction after scaling to s = 1: pairs {-d, 1+d}, 1 <= d <= h-1 (p = 2h+1); odd-indexed parameters increasing, oriented (-d, 1+d); even-indexed parameters decreasing, oriented (1+d, -d).
+
+**Verified exhaustively (exact):**
+- Every parameter set d in {1..h-1} for every prime 5 <= p <= 37 (157100 sets): the construction gives distinct partial sums including the initial 0 in all cases.
+- Every such set plus every possible unpaired element x, primes 5 <= p <= 23 (16254 cases): nonempty partial sums distinct in all cases.
+- The proof (boundaries 0..r; left midpoints j - d_{2j+1} < 0 strictly decreasing; right midpoints r - j + d_{2j+2} > r strictly increasing; total spread d_r + d_{r-1} + 2 <= p - 2) was checked by hand and agrees with the data.
+- F_23 example d = (1,2,3,5,7,8,10): partial sums 0,22,1,21,2,18,3,16,4,13,5,11,6,9,7 as stated; zero-sum incidence matrix (712 rows) has rank 14 over Q and 13 over F_23, so the §71 lifting proposition does not apply but the construction does.
+
+**Corollary (restatement).** Every A in F_p^x with A = s - A for some s != 0 (the map x -> s - x has at most the one fixed point s/2) is covered. Sets with A = -A (s = 0) are not covered; these are the symmetric case singled out in the 2026-11-26 audit.
+
+**Status.** A genuine, elementary all-p theorem for a structured class, independent of the Vandermonde machinery. Novelty relative to the literature not checked.
