@@ -1194,3 +1194,15 @@ Script: `experiments/linear_alternation/block_elim.py`.
 **Not reproduced:** the Schubert statistics for m = 9, 10 (5524 / 21670 nonzero, 2 / 0 admissible units, no surviving insertion chain at rank 9). If correct, the single-coefficient chain of §63/§67 stops at rank 8 and any marker must combine several Schubert classes.
 
 **Status.** Two shortcuts closed (multi-block pair elimination, single-coefficient chains). Uniform multi-coefficient conservation law still missing.
+
+## 69. Local linear-product markers and complementary-variable transfer (report of 2026-11-28)
+
+Script: `experiments/linear_alternation/local_markers.py` (brute-force alternation over S_m at integer points, t interpolated; P_{m,1}(t) = (1/m) Alt(f_m W_{m,1}) / Delta).
+
+**Reproduced (exact, m = 3..8):** P_{m,1}(t) = -t + t^2; t - t^3; t - 3t^2 - 3t^3 + t^4; 4t - 7t^2 - 30t^3 - 7t^4 + 4t^5; 28(t, 11t^2, ...) i.e. (0, 28, 308, 340, -340, -308, -28); (0, -966, -16032, -39756, 0, 39756, 16032, 966). Contents 1, 1, 1, 1, 4, 6 (matching the report's k = 1 column), the reflection symmetry (8), and [t]P_{m,1} = +-kappa_{m-1,1} (the one-run identity (7)) in every case.
+- Rank-10 Bézout from the quoted coefficients: 252735822 * (-359616276) - 32887651 * (-2763587923) = 1 ([t]P_{10,1} = kappa_{9,1}).
+- Identity (1) prod_{i not in A} x_i = (-1)^{m-r} h_{m-r}(x_A) follows from prod_i (1 + x_i z) = 1 in C_m (checked by hand).
+
+**Not reproduced:** the m = 9..11 polynomials and the other cyclic offsets k; the transfer formula (3)/(5) as a computation.
+
+**Status.** The one-run part of the rank transfer is exact; the multi-run correction R_{m,j} is the open term. Open.
