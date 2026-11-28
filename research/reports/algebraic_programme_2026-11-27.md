@@ -1262,3 +1262,13 @@ Scripts: `experiments/linear_alternation/elem_relations.py`, `symmetric_zigzag.p
 - Simple deterministic rules (increasing/decreasing positive representatives, alternating signs, high-low interleaving, odd-increasing/even-decreasing) fail on 71-90% of sets, so existence currently relies on search; no explicit rule and no proof.
 
 **Status.** Conjecture not closed. New: elementary-relation independence verified; zig-zag conjecture for A = -A (a concrete combinatorial statement: a Hamiltonian-path-type choice of signs and order with distinct adjacent sums avoiding the representatives) holds for all p <= 31.
+
+## 74. Lifting a prescribed pairing: exact orientation criterion (report of 2026-11-28)
+
+Script: `experiments/linear_alternation/pairing_example.py`.
+
+**Criterion (checked by hand).** For a zero-sum set split into pairs in a fixed cyclic order with distinct boundary vertices B, the pairs can be oriented into a valid ordering iff every component C of the midpoint multigraph satisfies |E(C)| <= |V(C) \ B|. Proof sound: |E| >= |V| - 1 for connected C forces a tree with at most one boundary vertex or a unicyclic component with none, and the stated rooting/orientation assigns distinct non-boundary midpoints.
+
+**Example (verified exhaustively).** In F_11 the pairs {1,2}, {6,10}, {3,5}, {8,9} admit no valid ordering with pairs kept together (0 of the 4! * 2^4 = 384 block orderings), while 1, 2, 3, 10, 5, 8, 6, 9 is valid (partial sums 1, 3, 6, 5, 10, 7, 2, 0).
+
+**Comment.** Any valid ordering of an even zero-sum set, cut into consecutive pairs, gives a pairing with distinct boundaries that satisfies the criterion. So "every even zero-sum set admits a pairing and cyclic order meeting the criterion" is equivalent to the conjecture for even zero-sum sets; the criterion removes only the 2^r orientation choices, not the core difficulty. Useful as a search-space reduction, not as a weaker target.
