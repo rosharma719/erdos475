@@ -1217,3 +1217,5 @@ Script: `experiments/linear_alternation/v8_check.py` (uses `local_markers.py`).
 **Not reproduced:** the orbit-matrix span/intersection dimensions (2,2,2 / 2,2,2 / 9,9,5 / 15,9,0 at p = 31, 43, 113, 73), the run-pattern recovery dimensions (0, 0, 0, 4, 5 of 9), and the 26-term upper certificate.
 
 **Status.** Aggregated cyclic markers cannot give an orbitwise conservation law at 8 -> 9 (as reported); three-run patterns recover part of the lower witness space modulo 73. No integral or uniform identity. Open.
+
+**§65 update.** The two-component computation at m = 10 was killed (out of memory, ~15 GB limit); m = 11 was stopped. gamma_10 = 1 therefore rests on the reported edge-splitting chain (§60/§61), not on a direct computation here.
