@@ -1,0 +1,1 @@
+m=9: content of (S A F_(m-1), S B F_(m-1)) in R_m = 1; terms 2219+3324

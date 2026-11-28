@@ -1154,3 +1154,5 @@ Script: `experiments/linear_alternation/two_component.py` (integral reduction in
 **Reproduced (exact):** for m = 4..8 the pair (S A_m F_{m-1}, S B_m F_{m-1}) in R_m has 2+2, 10+8, 41+47, 153+202, 583+829 nonzero coefficients (totals 4, 18, 88, 355, 1412 = sizes of the full normal forms of F_m, §60) and joint content 1, 1, 2, 2, 2 = gamma_m. So C_m = R_m[v]/(v^2 + S v + T) is an integral free rank-2 presentation and the vanishing criterion (4) (F_m = 0 iff S A_m F_{m-1} = S B_m F_{m-1} = 0 in R_m) holds over Z, hence in every characteristic. It is also a much cheaper way to compute gamma_m (R_m has rank m!/2); m = 9..11 running (`two_component_out.txt`), which should settle gamma_10 directly.
 
 **Comment.** As stated, product persistence (P) for the genuine H = F_{m-1} is the induction step itself; a proof needs a class of inputs containing F_{m-1} (e.g. the constrained class of §64) on which (P) holds. Open.
+
+**§65 update.** m = 9 via the two-component presentation: 2219 + 3324 = 5543 nonzero coefficients, content 1, matching the direct gamma_9 = 1 of §60. m = 10 running.
