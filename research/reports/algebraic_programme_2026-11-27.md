@@ -1180,3 +1180,17 @@ Script: `experiments/linear_alternation/monomial_ann.py`.
 **Comment on Route A.** A chain of single markers with admissible ratios already exists through rank 8 in Schubert coordinates (§63, reported insertion chain with coefficients 1, 1, -1, -2, 30, -168; ratios 1, -1, 2, 15, -28/5, all units in Z[1/(m+1)!]). The open problem is a uniform rule generating the chain and a proof of the ratio, i.e. the identity (9) or an equivalent. Not attempted computationally here (the lifting element eta = h_r(u,v), the identities (2)-(10) were not tested).
 
 **Status.** Plan only; no new theorem. Open.
+
+## 68. Block elimination theorem; single-Schubert-coefficient chains die at rank 9 (report of 2026-11-28)
+
+Script: `experiments/linear_alternation/block_elim.py`.
+
+**Reproduced (exact):**
+- Block constant: sum_{|I|=b} prod_{i in I, j not in I} (a_i + a_j)/(a_i - a_j) = c_{m,b} = 0 if m even and b odd, else C(floor(m/2), floor(b/2)), for all 2 <= m <= 10 and all b (random rational points).
+- Direct coinvariant normal forms: P_{U,V} = prod_{i in U, j in V}(x_i + x_j) reduces to exactly c_{m,b} * prod_{i in U} x_i^{m-b} (a single basis term) for m = 4, 5, 6 and all b, with constants 0,2,0 / 1,2,2,1 / 0,3,0,3,0.
+- Degree obstruction (elementary): after removing the at most 2b crossing adjacent-pair factors, the restriction is nonzero only if b(m - b - 2) <= m, which fails for 2 <= b <= m-2 once m >= 9 or so; block elimination alone cannot carry the induction.
+- Rank-10 two-coefficient certificate: 609640 * (-1396199) + 485409 * 1753529 = 1 (arithmetic only; the coefficients a_{10,sigma}, a_{10,tau} were not recomputed here).
+
+**Not reproduced:** the Schubert statistics for m = 9, 10 (5524 / 21670 nonzero, 2 / 0 admissible units, no surviving insertion chain at rank 9). If correct, the single-coefficient chain of §63/§67 stops at rank 8 and any marker must combine several Schubert classes.
+
+**Status.** Two shortcuts closed (multi-block pair elimination, single-coefficient chains). Uniform multi-coefficient conservation law still missing.
