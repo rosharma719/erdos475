@@ -1285,3 +1285,12 @@ Scripts: `experiments/linear_alternation/insertion_checks.py`, `char_counts.py`.
 **Not reproduced:** the mod-67 ranks (2859, 1079, joint 3938), the minor with det = 7 mod 67, the pre-Galois-averaging intersections, and the exactness/contracting-homotopy statement for the augmented-simplex complex (plausible; not run).
 
 **Status (agreed).** Balanced mixed-offset orbitwise conservation is ruled out as a uniform induction at 11 -> 12 (given the reported ranks). Insertion is exactly solvable rationally, but the solutions carry cycle-dependent denominators (1/Q'(v_i)) and are not degree-m polynomial markers. Open: a different certificate or conservation across distinct orbits.
+
+## 76. Pairing equivalence; transposition descent fails (report of 2026-11-28)
+
+Script: `experiments/linear_alternation/swap_descent.py`.
+
+- The report's two-direction proof that pairing existence (with the §74 midpoint criterion) is equivalent to the conjecture for even zero-sum sets agrees with the remark in §74.
+- **Verified:** in F_11 the cyclic order (8,3,5,10,6,2,1,7,9,4) sums to 0, has vertices 0,8,0,5,4,10,1,2,9,7 (only 0 repeated, defect 1), and all 45 transpositions give defects {1: 11, 2: 18, 3: 13, 4: 3}; none reaches 0. Strict descent by single transpositions can stall even on F_p^x, where valid orderings exist.
+
+Merger conservation / determinant checks for the previous report (§77) are running (`merger_checks.py`).
