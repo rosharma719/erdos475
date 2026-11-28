@@ -1309,3 +1309,17 @@ Script: `experiments/linear_alternation/merger_checks.py`.
 **Not reproduced:** the signed three-merger exterior identity (3) and the A = -A, m = 0 mod 4 vanishing of Omega.
 
 **Status.** Genuine all-rank results: a cross-orbit counting conservation law, the existence of cycle covers, and Graham for sets with a minimal-zero-sum merger. Missing step: consolidating a cycle cover into a single cycle (equivalently, the switch-graph dynamics cannot be trapped in failed expansions). Open.
+
+## 78. Exact collision term B_1 via lower cycles (report of 2026-11-28)
+
+Scripts: `experiments/linear_alternation/collision_decomp.py`, `full_f11.py`.
+
+**Reproduced (exact enumeration):**
+- Decomposition B_1(A) = sum over unordered zero-sum splits {S,T} and valid cycles C on S, D on T of u(V(C), V(D)) (number of translations with exactly one common vertex): holds on all 19 tested sets (p = 11, 13; sizes 5-7, including {1,2,3,4,5,7}). Cutting/gluing proof sound.
+- {1,2,3,4,5,7} in F_11: G = 44, B_1 = 68, M = 200 = 3*44 + 68 (the report's table entry "54" is a typo; its text says 68).
+- F_11^x: G = 838, B_1 = 21930, M = 26120 = 5*838 + 21930.
+- Side observation: in these tests G and B_1 depend only on |A| for sizes 5 and 7 (G = 12 / 120; B_1 = 12 / 360) but not for size 6 (G = 32 or 44).
+
+**Not reproduced:** the size-only upper bound on u (Pollard truncation and the multiplicity-k counting bound) and the bound values 84 and 53316.
+
+**Status.** Existence reduces to the strict inequality M(A) > B_1(A), with B_1 expressed exactly through lower cycles; size-only bounds on u are too weak already for F_11^x. Open.
