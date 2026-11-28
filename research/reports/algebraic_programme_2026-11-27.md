@@ -1146,3 +1146,11 @@ Script: `experiments/linear_alternation/cyclic_and_paths.py`.
 **Not reproduced:** the two-step cancellation classification, the symmetry-constrained kernel dimensions (3, 4, 330 -> 0, 0, 30 -> 19) and the rank-8 mod-101 result that adjacent-pair divisibility kills the remaining 19-dimensional obstruction (code not in the repo).
 
 **Status.** Constrained induction (3) (cyclic character + reflection + divisibility by adjacent pair sums) survives one rank-8 modular test as reported; unproved.
+
+## 65. Two-component presentation of the rank extension (memo of 2026-11-28)
+
+Script: `experiments/linear_alternation/two_component.py` (integral reduction in R_m = Z[x_1..x_r]/(h_3..h_m), r = m-2, triangular Gröbner basis h_{i+2}(x_i..x_r) with leading x_i^{i+2}; recurrence (3) for A_m + B_m v = prod_{i<r} (E_i + v) mod v^2 + S v + T).
+
+**Reproduced (exact):** for m = 4..8 the pair (S A_m F_{m-1}, S B_m F_{m-1}) in R_m has 2+2, 10+8, 41+47, 153+202, 583+829 nonzero coefficients (totals 4, 18, 88, 355, 1412 = sizes of the full normal forms of F_m, §60) and joint content 1, 1, 2, 2, 2 = gamma_m. So C_m = R_m[v]/(v^2 + S v + T) is an integral free rank-2 presentation and the vanishing criterion (4) (F_m = 0 iff S A_m F_{m-1} = S B_m F_{m-1} = 0 in R_m) holds over Z, hence in every characteristic. It is also a much cheaper way to compute gamma_m (R_m has rank m!/2); m = 9..11 running (`two_component_out.txt`), which should settle gamma_10 directly.
+
+**Comment.** As stated, product persistence (P) for the genuine H = F_{m-1} is the induction step itself; a proof needs a class of inputs containing F_{m-1} (e.g. the constrained class of §64) on which (P) holds. Open.
