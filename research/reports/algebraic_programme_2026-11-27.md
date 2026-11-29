@@ -1323,3 +1323,14 @@ Scripts: `experiments/linear_alternation/collision_decomp.py`, `full_f11.py`.
 **Not reproduced:** the size-only upper bound on u (Pollard truncation and the multiplicity-k counting bound) and the bound values 84 and 53316.
 
 **Status.** Existence reduces to the strict inequality M(A) > B_1(A), with B_1 expressed exactly through lower cycles; size-only bounds on u are too weak already for F_11^x. Open.
+
+## 79. Moment bounds for the collision term; F_17^x instance (report of 2026-11-29)
+
+Script: `experiments/linear_alternation/moment_construction.py`.
+
+**Checked:**
+- Arithmetic for F_17^x: with the reported M = 1072984064 and B_1 = 946808544, G = 2(M - B_1)/16 = 15771940, consistent with M = (n/2) G + B_1. The values M, B_1, U_3, U_4 themselves were not recomputed (15! cyclic orders; out of reach for brute force here).
+- Moment-indistinguishability construction (by hand and numerically): with Y a Sidon-type k-set and X built from separately translated copies of the nonempty even-size (resp. odd-size) subsets of Y with disjoint difference sets, both constructions have equal size and equal F_1..F_d (d = k - 1) while the odd one has exactly k more singleton translations. Built in F_100003: k = 3: even (6, F = [18, 3], singletons 12), odd (6, [18, 3], 15); k = 4: even (16, [64, 12, 4], 48), odd (16, [64, 12, 4], 52). F_j matches C(k,j) 2^{k-j-1}.
+- The extension to genuine cycles (fresh interpolating vertices, distinct zero-sum labels) was not tested; the argument is plausible.
+
+**Status.** No fixed number of overlap moments determines the pairwise collision count, so a moment-based proof of M > B_1 can only work through an aggregate overestimate; U_4 < M at p = 17 shows this can succeed in instances. No uniform control. Open.
