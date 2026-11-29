@@ -1420,3 +1420,27 @@ These are barriers in the stated sufficient inequalities with the published para
 - Costa et al.: terminal certificates are rational row-span membership tests computed with numpy.linalg.matrix_rank (floating point); "clearing denominators" is not followed by a check that the denominator is coprime to the group exponent. Their claims (|A| <= 20; zero-sum <= 22; zero-sum without inverse pairs <= 23) therefore need exact replay with characteristic tracking plus the root-coverage repair of §85 before they count as verified.
 
 **Comment on the proposed "compression lifting conjecture".** As stated (if A' = (A \ {a,b}) u {a+b} has a valid cyclic ordering then A does), it is not weaker than the conjecture: under a minimal-counterexample induction A' always has one, so the statement is exactly Graham for every zero-sum A admitting an admissible merge. The stronger "every valid ordering of A' lifts" is false (failed expansions, B_1 > 0, §77-§78). A genuinely weaker useful target would quantify lifting (some positive fraction of valid A'-orderings lift, cf. §81-§82).
+
+## 88. Compression escape: local rigidity test (memo of 2026-11-29; own computation)
+
+Scripts: `experiments/certify/escape_rigidity.py`, `escape_dense.py`.
+
+**Checked by hand:** admissible merges exist for 5 <= n <= p-2 (Dias da Silva-Hamidoune |A +^ A| >= min{p, 2n-3} > n+1; zero-sum sets of size p-2 do not exist), with |E(A)| >= min{p-n-1, n-4}; the adjacent-swap identity (one vertex moves to u+v-w) and block-reversal reflection W' = u+v-W are correct. The "compression escape conjecture" is, like compression lifting (§87), equivalent to rearrangeability of A rather than weaker; its value is as a structural target.
+
+**Exhaustive tests** (all admissible pairs; all valid compressed cyclic orders with the merged edge fixed; "blocked" = both a, b occupied; one-step escape = some block reversal of length >= 2 among the other edges gives a valid cycle missing a or b):
+
+| p | n | sets | valid compressed cycles | blocked | blocked with no one-reversal escape |
+|---|---|---|---|---|---|
+| 11 | 5 | 15 | 366 | 0 | 0 |
+| 11 | 6 | 15 | 1296 | 76 | 0 |
+| 13 | 6 | 10 | 1056 | 76 | 0 |
+| 13 | 7 | 6 | 2610 | 400 | 0 |
+| 17 | 7 | 4 | 2834 | 308 | 0 |
+| 11 | 8 | all 4 normalized | 2880 | 864 | 0 |
+| 13 | 9 | all 12 normalized | 58788 | 18720 | **126** |
+| 13 | 10 | 4 of 5 normalized | 55936 | 24016 | **720** |
+
+- **Local rigidity (one reversal) is false:** rigid blocked compressed cycles exist at p = 13, n = 9 (e.g. A = {1,2,3,4,5,6,8,11,12}) and n = 10 (e.g. {1,2,3,4,5,8,9,10,11,12}).
+- **But in every tested case, every admissible pair (not just one) has some compressed cycle that is directly liftable** (a or b unoccupied): 24/24, 117/117, 32/32 pairs in the dense cases. So the empirical pattern is the strong form "every admissible merge has an escaping compressed cycle", while repair from an arbitrary blocked cycle can need more than one reversal.
+
+**Status.** Escape across the space of compressed cycles holds in all data; repair from a given cycle by one reversal does not. Open.
