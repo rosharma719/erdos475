@@ -1491,3 +1491,13 @@ Script: `experiments/certify/cond_anticonc.py`.
 - Adaptive exposure (2) (exchangeability of unexposed labels) and the elementary short-interval bound min{1/(m-k+1), 1/(k+1)} (3) are correct.
 
 **Gap (as stated by the memo).** Conditioning on exposed labels preserves the uniform reservoir; conditioning on non-collision of unexposed intervals does not. What is missing is a combinatorial repair/exposure scheme that keeps a reservoir of size >= eta p with both interval parts of size >= eps m for each event to be controlled. This is the absorption/local-repair component of the asymptotic proofs, now with an explicit F_p anticoncentration input.
+
+## 94. Independent-switch reservoir (report of 2026-11-29)
+
+Script: `experiments/certify/switch_bound.py`.
+
+**Checked by hand:** each switch contributes |cos(pi t d/p)| to the Fourier coefficient; Hölder plus the frequency permutation t -> t d_j reduces to (2/p) sum_{t <= (p-1)/2} cos^r(pi t/p) <= sqrt(2/(pi r)) (cos x <= e^{-x^2/2} on [0, pi/2], integral comparison). Pairing lemma: after j pairs a fixed unused x has at most 2j bad partners, so a new pair exists while 4j < n-1 (bound floor((n+1)/4) holds, sometimes with room). Boolean-cube criterion: P is nonzero somewhere on {0,1}^m iff its multilinear reduction is nonzero over F_p.
+
+**Verified numerically:** Pr(c + sum xi_j d_j = 0) <= 1/p + sqrt(2/(pi r)) on 720 random cases (p in {31, 61, 101}, r <= 12): no violation, max ratio 0.61.
+
+**Limitations (as the memo says):** the bound is Littlewood-Offord scale (r^{-1/2}), much weaker than the permutation bound of §93; short intervals cross few pairs; long intervals share variables, so the symmetric local lemma needs about e n^2/p < 1, failing for dense sets. No repair or coefficient theorem; the Boolean multilinear noncancellation is another form of the open problem.
