@@ -1570,3 +1570,17 @@ Script: `experiments/certify/group_search.py`.
 **Falsification test (own):** a non-rearrangeable zero-sum set in Z_3^k (odd exponent; Delta_3 = 2) would give R >= 4 somewhere; one in Z_5^k or Z_7^k (exponent coprime to 6; Delta_4 = 3) would give R >= 5. Search results: Z_3^2 exhaustive (27 zero-sum sets), Z_3^3 (26908 random zero-sum sets, sizes 3-11), Z_3^4 (24245, sizes 4-12), Z_5^2 (22350, sizes 3-13), Z_7^2 (15400, sizes 3-11): every set has a valid cyclic ordering. No counterexample; consistent with (not evidence for) bounded obstruction, and with the known conjectures for odd-order abelian groups.
 
 **R(9) at K = 2:** CaDiCaL / Kissat runs still in progress.
+
+## 102. Single-order saturation, bounded-switch torsion, large minimal certificates (report of 2026-11-29)
+
+Script: `experiments/certify/thm13_check.py`.
+
+**Checked by hand:**
+- Theorem 11: intervals realised in one circular ordering are differences of formal prefix vectors b_j - b_i; imposing them identifies vertices along a graph, so L / <1_Z> is free (rank = #components - 1). Certificates from a single ordering have clearing denominator 1. Correct.
+- Theorem 12: each adjacent transposition adds one four-term exchange relation b_i' + b_i - b_{i-1} - b_{i+1} = 0; after graph identification its entries are at most 2 in absolute value (norm <= sqrt 8), so Hadamard gives |d| <= 8^{s/2} with s <= t relations, independent of how many splits are used. Transfer to every p > 8^{t/2} (t = 1: odd primes). Correct.
+
+**Verified exactly (Theorem 13):** one distinguished element plus two copies of every weight-k signature in {0,1}^r, with splits Z_j = {coordinate j = 1}: for (r,k) = (4,2), (5,2), (5,3), (6,3) (n = 13, 21, 21, 41) the family forces e_*, is inclusion-minimal, has certificate denominators {1, k}, and the explicit order (a_1..a_M, b_1..b_M, x_*) realises no split. So minimal forcing certificates of unbounded size and arbitrary prime denominators exist among non-covering families: covering must do the work.
+
+**Note on Route I.** The target "a forcing certificate with no denominator prime above P_0" closes the conjecture given an exhaustive check of all primes <= P_0. The repo ledger records exhaustive verification of all subsets for every p <= 43, so P_0 = 43 suffices (better than relying on the CDFV size-22 range, which is unverified, §85, §87).
+
+**R(9) K = 2:** CaDiCaL/Kissat still running.
