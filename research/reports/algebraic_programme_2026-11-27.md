@@ -1454,3 +1454,14 @@ Script: `experiments/certify/bounded_obstruction.py` (pysat/Glucose; variables =
 **Minimal witness size K_n (over Q):** K_5 = 2 (45 pairwise witnesses), K_6 = 2 (165), K_7 = 3 (490 pairwise witnesses leave the system SAT; adding 1785 triple witnesses makes it UNSAT). n = 8 running (`bounded_obstruction_8.txt`).
 
 **Status.** K_n grows from 2 to 3 between n = 6 and 7; whether it stays bounded is the open question the experiment probes. (Over Q only; per-prime forcing not yet included.)
+
+## 90. Uniform torsion transfer for bounded certificates; R(n) data (memo of 2026-11-29)
+
+**Checked:**
+- Torsion transfer: if w in rowspan_Q(M) with M = (all-ones; r split rows), then det(B) w = u^T N with B a k x k binary minor, k <= r+1, so w in rowspan_Fp(M) for p > (k+1)^{(k+1)/2}/2^k. Bounds for r = 2, 3, 4, 5, 6, 8, 10, 12 recomputed: 2, 3, 6, 14, 32, 195, 1458, 12867 (independent of n). Proof sound.
+- Signature characterisation: the row span consists of functions affine in the membership signatures v_i, so equal signatures force equal coordinates; e_i in the span iff v_i is outside the affine span of the others; the e_i - e_j criterion is as stated. Sound.
+- The extremal quantity R(n) is exactly the K_n of §89. Values: R(5) = 2, R(6) = 2, R(7) = 3, R(8) = 2 (n = 8: 1316 pairwise witnesses already give UNSAT, 21 s). Not monotone so far.
+
+**Consequence (over Q, then transferred):** for n <= 8 every covering family contains a forcing subfamily of at most 3 splits, so by the transfer bound (r = 3 gives 3) the obstruction holds at every prime p > 3. This reproves Graham's conjecture for zero-sum sets of size <= 8 at all p >= 5 by a route independent of §84/§86 (and p <= 3 is vacuous for these sizes). If sup R(n) = r_0 < infinity, Graham would follow for all p above the r_0 bound plus a finite check, uniformly in n. Boundedness is unproved; n = 9 is the next test.
+
+**Not checked:** the sparse-cover cardinality bound in the memo's Section 7.
