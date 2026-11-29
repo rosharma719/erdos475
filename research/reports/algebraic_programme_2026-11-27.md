@@ -1444,3 +1444,13 @@ Scripts: `experiments/certify/escape_rigidity.py`, `escape_dense.py`.
 - **But in every tested case, every admissible pair (not just one) has some compressed cycle that is directly liftable** (a or b unoccupied): 24/24, 117/117, 32/32 pairs in the dense cases. So the empirical pattern is the strong form "every admissible merge has an escaping compressed cycle", while repair from an arbitrary blocked cycle can need more than one reversal.
 
 **Status.** Escape across the space of compressed cycles holds in all data; repair from a given cycle by one reversal does not. Open.
+
+## 89. Private-witness boundary identities; bounded obstruction conjecture: first data (memo of 2026-11-29; SAT experiment own)
+
+Script: `experiments/certify/bounded_obstruction.py` (pysat/Glucose; variables = splits, covering clause per circular order up to reflection, exclusion clause per minimal subfamily (size <= K) whose incidence rows plus the all-ones row force e_i or e_i - e_j over Q).
+
+**Checked by hand:** after the boundary transposition, any new zero-sum interval contains exactly one of the two swapped elements, and only the boundary vertex moves (0 -> y - x), giving condition (2). Large-characteristic criterion: for p > C(n+1, 2) the C(n+1, 2) forbidden hyperplanes cannot cover ker M, so for such p counterexamples correspond exactly to covering families forcing no forbidden relation. The bounded obstruction conjecture is genuinely stronger than Graham.
+
+**Minimal witness size K_n (over Q):** K_5 = 2 (45 pairwise witnesses), K_6 = 2 (165), K_7 = 3 (490 pairwise witnesses leave the system SAT; adding 1785 triple witnesses makes it UNSAT). n = 8 running (`bounded_obstruction_8.txt`).
+
+**Status.** K_n grows from 2 to 3 between n = 6 and 7; whether it stays bounded is the open question the experiment probes. (Over Q only; per-prime forcing not yet included.)
