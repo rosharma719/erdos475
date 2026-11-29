@@ -1348,3 +1348,13 @@ Script: `experiments/linear_alternation/symmetric_construction.py`.
 **Combined with §72:** every set symmetric about a point (A = s - A for some s, including s = 0), plus one extra element when s != 0, is rearrangeable for every prime. Novelty relative to the literature not checked; symmetric-set results may be known.
 
 **Status.** Two structured classes closed for all p by explicit constructions; the general (asymmetric, non-coset) zero-sum case remains open.
+
+## 81. Noncircular lower bound for M(A) from size n-1 sets; conditional anticoncentration gap (report of 2026-11-29)
+
+Script: `experiments/linear_alternation/lower_count.py`.
+
+**Reproduced (exact enumeration):**
+- 2M(A) = sum_{a in A} W(A \ {a}) (W = linear orderings with distinct nonempty partial sums) on 18 zero-sum sets (p = 11, 13; sizes 5-7), and for F_11^x: sum_a W = 52240 = 2 * 26120. The bijection (first edge b, closing with the distinguished merged edge a+b) is sound.
+- F_11^x, a = 1, B = {2..10}: W(B) = 5224, of which 4386 valid orderings hit 0 and 838 avoid it (838 = G(F_11^x), §78); B has exactly 4 zero-sum pairs, so Pr(s_2 = 0) = 4/36 = 1/9 > Pr(E) = 5224/9! ~ 0.0144.
+
+**Consequence.** At a minimal zero-sum counterexample, M(A) >= n/2 from lower-rank existence alone. G(A)/(n-1)! = Pr(E) - sum_j Pr(E and s_j = 0) exactly, but unconditioned subset-sum anticoncentration bounds already exceed Pr(E) at p = 11, so the missing input is anticoncentration of prefix sums conditioned on distinctness, which Pham-Sauermann does not supply directly. Open.
