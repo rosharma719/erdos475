@@ -1524,3 +1524,16 @@ Script: `experiments/certify/blockorder_counter.py`. (§95 recorded the block-or
 - {a, -a, b, -b} (p = 101): every valid cyclic order is isolated under adjacent swaps, so no free switch can be guaranteed even with a freely chosen pairing.
 
 **Conclusion.** Universal repair fails both with prescribed pairings (dense regime included) and with free pairings when one free switch is required; with free pairing and order and no free switch it is equivalent to the conjecture (§74). The switch/repair route cannot close Erdős #475 in this form.
+
+## 97. Track A/B report: sharper transfer, signature classification, NTV barriers (2026-11-29)
+
+Script: `experiments/certify/bo_fast.py` (exact rank mod 2^61-1, exact here since all relevant minors are binary determinants of size <= 4; signature-singleton shortcut; hash-based minimality).
+
+**Checked by hand:**
+- Theorem 1 (sharper transfer): subtracting the first column and expanding along the all-ones row reduces the certificate determinant to a (t-1) x (t-1) binary determinant, so |d| <= Delta_r with Delta = 1, 1, 2, 3, 5, 9 for r = 1..6. Size <= 2 certificates transfer to every prime, size 3 to every odd prime. Sound (improves §90).
+- Theorem 2 (multiplicity truncation) and Theorem 3 (pairs force iff 3 classes occupied with a singleton, or 4 classes with two diagonally opposite singleton classes, i.e. a one-element exchange between equal-sum splits): sound.
+- Track B: q >= (n-1)/p, so NTV Prop. 4.1's sufficient inequality needs p > C_1(D)(n-1), C_1(6) = 181 + 2^243; F >= C(n-1,D)/p^D; the Fourier bound cannot certify relative error < 1 for m <= 30; the robust rainbow-path lemma forces p >= 8^9500. Correct; these refute direct substitution, not exposure-based repair in general.
+
+**Reproduced:** 490 pair / 1785 triple witnesses at n = 7 (R(7) = 3), 1316 pairs at n = 8 (R(8) = 2) with the fast solver. With Theorem 1, the n <= 8 certificates (size <= 3) transfer to all odd primes.
+
+**Pending:** R(9) (fast run in `bo_fast_9.txt`; compare with the report's 3339 pairs, 69930 triples). The 11 / 112 labelled configurations and the n = 10, 11 counts are not yet independently reproduced.
