@@ -1560,3 +1560,13 @@ Script: `experiments/certify/bo_fast.py` (exact rank mod 2^61-1, exact here sinc
 **Checked:** near-partition restrictions (sum of disjoint/covering oriented sides minus the all-ones row equal to -e_a, e_a or e_a - e_b) are forcing certificates with denominator 1; correct. R(n) <= n-1 for every n: if a covering family did not force over Q, its kernel would contain a vector with distinct nonzero coordinates (finite union of proper subspaces), which by Kravitz's integer theorem has a valid cyclic ordering, contradicting covering; a forcing certificate needs at most rank - 1 <= n - 1 split rows. Correct. This gives finiteness at each n but no uniform bound.
 
 **R(9) rerun:** pairs-only instance with lower-shadow packing (Theorem 9, implied by the pair exclusions, so sound) as at-most-one constraints, solved with CaDiCaL 1.9.5 and Kissat 4.0.4 in parallel (`experiments/certify/r9_k2.py`); results appended when available. Independent count of forcing pairs at n = 9: 3339 (matches the report).
+
+## 101. Determinant transfer to finite abelian groups; falsification search (report of 2026-11-29 + own computation)
+
+Script: `experiments/certify/group_search.py`.
+
+**Checked:** if R(n) <= r for all n, then every zero-sum set of distinct nonzero elements in any finite abelian group whose exponent is coprime to 1..Delta_r is rearrangeable (certificate identity d w = c_0 1 + sum c_Z 1_Z with 0 < |d| <= Delta_r; multiplication by d is injective). Unimodular covering families force in every abelian group. Both correct.
+
+**Falsification test (own):** a non-rearrangeable zero-sum set in Z_3^k (odd exponent; Delta_3 = 2) would give R >= 4 somewhere; one in Z_5^k or Z_7^k (exponent coprime to 6; Delta_4 = 3) would give R >= 5. Search results: Z_3^2 exhaustive (27 zero-sum sets), Z_3^3 (26908 random zero-sum sets, sizes 3-11), Z_3^4 (24245, sizes 4-12), Z_5^2 (22350, sizes 3-13), Z_7^2 (15400, sizes 3-11): every set has a valid cyclic ordering. No counterexample; consistent with (not evidence for) bounded obstruction, and with the known conjectures for odd-order abelian groups.
+
+**R(9) at K = 2:** CaDiCaL / Kissat runs still in progress.
