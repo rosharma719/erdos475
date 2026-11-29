@@ -1554,3 +1554,9 @@ Script: `experiments/certify/bo_fast.py` (exact rank mod 2^61-1, exact here sinc
 - With the §98 matching theorem, forcing pairs are now proved at both extreme interval lengths (2 and n/2); the difficulty is intermediate lengths and cross-length interactions.
 
 **R(9):** the report's Z3 runs (pairs-only and triples, with the {1,2} / {1,2,3} / {1,2,3,4} symmetry clause) timed out at 12 s; own Glucose run (`bo_fast.py 9 3`) still solving K = 2. Undetermined.
+
+## 100. Near-partition restrictions; R(n) <= n-1 (report of 2026-11-29)
+
+**Checked:** near-partition restrictions (sum of disjoint/covering oriented sides minus the all-ones row equal to -e_a, e_a or e_a - e_b) are forcing certificates with denominator 1; correct. R(n) <= n-1 for every n: if a covering family did not force over Q, its kernel would contain a vector with distinct nonzero coordinates (finite union of proper subspaces), which by Kravitz's integer theorem has a valid cyclic ordering, contradicting covering; a forcing certificate needs at most rank - 1 <= n - 1 split rows. Correct. This gives finiteness at each n but no uniform bound.
+
+**R(9) rerun:** pairs-only instance with lower-shadow packing (Theorem 9, implied by the pair exclusions, so sound) as at-most-one constraints, solved with CaDiCaL 1.9.5 and Kissat 4.0.4 in parallel (`experiments/certify/r9_k2.py`); results appended when available. Independent count of forcing pairs at n = 9: 3339 (matches the report).

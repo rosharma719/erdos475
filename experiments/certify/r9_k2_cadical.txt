@@ -1,0 +1,2 @@
+forcing pairs: 3339
+packing clauses: 6150
