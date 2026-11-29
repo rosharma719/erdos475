@@ -1368,3 +1368,11 @@ Script: `experiments/linear_alternation/zsf_bound.py`.
 **Verified:** 297 zero-sum sets satisfying the hypothesis (p = 11, 13, 17; n = 4..7): G(A) >= (n-2)!/3 in every case, and at least 1/3 of the permutations of R avoid z (observed minimum fraction 0.500, so the constant 1/3 may not be sharp).
 
 **Status.** Unconditional positive margin for this class (sets with a zero-sum-free (n-2)-subset); the obstruction for general R (equal-sum nested sets, new collisions created by the swap) is as stated. Open in general.
+
+## 83. Certification approach; torsion audit of rational row-span tests (memo of 2026-11-29)
+
+**Verified (exact):** A = {1,2,3,4,5,6,7,11} in F_13 is zero-sum; the seven subsets {3,4,6}, {2,5,6}, {2,4,7}, {6,7}, {2,11}, {4,5,6,11}, {3,5,7,11} all sum to 0 mod 13; their 7x7 incidence matrix on coordinates (2,3,4,5,6,7,11) has determinant exactly 13. So rational row-span reasoning (which would "prove" every coordinate is 0) fails at p = 13 > |A| on a genuine zero-sum instance. This is the torsion issue flagged in the 2026-11-26 audit (Contract C); a verifier must certify p does not divide the clearing denominator at every leaf.
+
+**Procedure (checked for soundness).** Fixed-n branch-and-bound over F_p: maintain the span L of recorded zero-sum interval rows (with a_0 eliminated); prune if no admissible tuple lies in L-perp; otherwise find a cyclic order with no interval forced to vanish and branch on its intervals (rank increases, depth <= n-1). Above the Hadamard cutoff floor(n^{n/2}/2^{n-1}) (32, 1458, 131072, 19531250, 278624678 for n = 8, 12, 16, 20, 22) every recorded minor is a unit mod p and the Smith-form lift of §71 applies. As in §71 this uses the integer rearrangement theorem (citation needed).
+
+**Not done:** the CDFV (Costa-Della Fiore-Fontana-Vena) preprint itself was not available here; its proof trees have not been audited. Recommendation recorded: re-run their leaves with exact arithmetic, keep the exceptional primes (divisors of actual certificate determinants), and close each leaf in its claimed characteristics.
