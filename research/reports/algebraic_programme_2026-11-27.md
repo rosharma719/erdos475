@@ -1358,3 +1358,13 @@ Script: `experiments/linear_alternation/lower_count.py`.
 - F_11^x, a = 1, B = {2..10}: W(B) = 5224, of which 4386 valid orderings hit 0 and 838 avoid it (838 = G(F_11^x), §78); B has exactly 4 zero-sum pairs, so Pr(s_2 = 0) = 4/36 = 1/9 > Pr(E) = 5224/9! ~ 0.0144.
 
 **Consequence.** At a minimal zero-sum counterexample, M(A) >= n/2 from lower-rank existence alone. G(A)/(n-1)! = Pr(E) - sum_j Pr(E and s_j = 0) exactly, but unconditioned subset-sum anticoncentration bounds already exceed Pr(E) at p = 11, so the missing input is anticoncentration of prefix sums conditioned on distinctness, which Pham-Sauermann does not supply directly. Open.
+
+## 82. Avoidance bound when deleting two elements leaves a zero-sum-free set (report of 2026-11-29)
+
+Script: `experiments/linear_alternation/zsf_bound.py`.
+
+**Proposition.** If A is zero-sum, |A| = n >= 3, and R = A \ {a, b} is zero-sum-free for some distinct a, b in A, then G(A) >= (n-2)!/3. Proof checked by hand: adjacent swap at the unique hit position moves only s_j and by x_{j+1} - x_j != 0; zero-sum-freeness forbids nested T_j strictly inside T_k with equal sums, so each avoiding permutation has at most two preimages; appending b, a closes a simple cycle through the fresh vertex z = -a.
+
+**Verified:** 297 zero-sum sets satisfying the hypothesis (p = 11, 13, 17; n = 4..7): G(A) >= (n-2)!/3 in every case, and at least 1/3 of the permutations of R avoid z (observed minimum fraction 0.500, so the constant 1/3 may not be sharp).
+
+**Status.** Unconditional positive margin for this class (sets with a zero-sum-free (n-2)-subset); the obstruction for general R (equal-sum nested sets, new collisions created by the swap) is as stated. Open in general.
