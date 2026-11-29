@@ -1501,3 +1501,15 @@ Script: `experiments/certify/switch_bound.py`.
 **Verified numerically:** Pr(c + sum xi_j d_j = 0) <= 1/p + sqrt(2/(pi r)) on 720 random cases (p in {31, 61, 101}, r <= 12): no violation, max ratio 0.61.
 
 **Limitations (as the memo says):** the bound is Littlewood-Offord scale (r^{-1/2}), much weaker than the permutation bound of §93; short intervals cross few pairs; long intervals share variables, so the symmetric local lemma needs about e n^2/p < 1, failing for dense sets. No repair or coefficient theorem; the Boolean multilinear noncancellation is another form of the open problem.
+
+## 95. Exact repair criterion for adjacent switches; F_17 obstruction (report of 2026-11-29)
+
+Script: `experiments/certify/switch_f17.py`.
+
+**Criterion.** With fixed block boundaries B (distinct), each switch i has legal interior candidates U_i = {q_i + a_i, q_i + b_i} \ B; build the multigraph with one edge (or loop) per switch. An orientation avoiding all collisions exists iff every component has at most one cycle (the pseudoforest criterion of §74). A set of switches can stay independently free iff each lies in a distinct tree component. Proofs checked; sound. Consequence: at most p - n free switches.
+
+**Verified (exhaustive over the 32 orientations):** blocks (11,12), (6,8), (9,15), (1,4), (16,3) in F_17: ten distinct elements, sum 0, differences +-{1, 2, 3, 4, 6} distinct, boundaries 0, 6, 3, 10, 15, yet 0 of 32 orientations are valid (five switches on the four candidates {1, 11, 12, 14}). Reordered blocks (11,12), (8,6), (15,9), (16,3), (1,4): boundaries 0, 6, 3, 10, 12 and 3 valid orientations, including both orientations of the last switch with the rest fixed (final interior vertex 13 or 16).
+
+**Pairing lemma strengthened (checked):** a maximal family of disjoint pairs with distinct differences up to sign has >= ceil((n-1)/3) pairs (unused U has |U - U| <= 2j+1; Cauchy-Davenport gives 2|U| - 1 <= 2j + 1).
+
+**Gap:** a block-order argument guaranteeing distinct boundaries and pseudoforest candidate graphs (with designated free switches in separate trees) for every zero-sum set. Open.
