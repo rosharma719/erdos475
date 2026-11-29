@@ -1465,3 +1465,9 @@ Script: `experiments/certify/bounded_obstruction.py` (pysat/Glucose; variables =
 **Consequence (over Q, then transferred):** for n <= 8 every covering family contains a forcing subfamily of at most 3 splits, so by the transfer bound (r = 3 gives 3) the obstruction holds at every prime p > 3. This reproves Graham's conjecture for zero-sum sets of size <= 8 at all p >= 5 by a route independent of §84/§86 (and p <= 3 is vacuous for these sizes). If sup R(n) = r_0 < infinity, Graham would follow for all p above the r_0 bound plus a finite check, uniformly in n. Boundedness is unproved; n = 9 is the next test.
 
 **Not checked:** the sparse-cover cardinality bound in the memo's Section 7.
+
+## 91. Greedy extension and the missing rotation-extension theorem (memo of 2026-11-29)
+
+- The memo retracts its opening claim of a construction refuting the bounded-obstruction conjecture: the construction does not establish the covering property. Bounded obstruction (sup R(n) < infinity) remains open; data R(5..8) = 2, 2, 3, 2 (§89-§90).
+- Checked (elementary, correct): with codegree Delta_{k-1}(H) <= 1 a greedy linear ordering avoids forbidden k-intervals except possibly at the end; with K-1 interval lengths at most K-1 candidates are forbidden at each step, and for a valid prefix the forbidden candidates -(a_{m-j+1} + ... + a_m) are distinct; the number of valid one-step extensions is |R| - |(s_m + R) cap V|, so a maximal partial ordering has s_m + R inside V.
+- Gap, as stated: a Posa-type rotation-extension theorem controlling occupied partial-sum vertices under reorderings of the used labels (reorderings change V, unlike in graph Hamiltonicity). Same gap as §77-§88 from another angle. Open.
