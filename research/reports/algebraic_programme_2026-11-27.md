@@ -1513,3 +1513,14 @@ Script: `experiments/certify/switch_f17.py`.
 **Pairing lemma strengthened (checked):** a maximal family of disjoint pairs with distinct differences up to sign has >= ceil((n-1)/3) pairs (unused U has |U - U| <= 2j+1; Cauchy-Davenport gives 2|U| - 1 <= 2j + 1).
 
 **Gap:** a block-order argument guaranteeing distinct boundaries and pseudoforest candidate graphs (with designated free switches in separate trees) for every zero-sum set. Open.
+
+## 96. Counterexamples to universal block-order repair (report of 2026-11-29)
+
+Script: `experiments/certify/blockorder_counter.py`. (§95 recorded the block-order statement as the open gap, not as a theorem; these examples show it is false as formulated.)
+
+**Verified (exhaustive over all block orders and orientations):**
+- Dense family: k = (p-7)/2 blocks, k-1 pairs of sum 1 from the orbits of x -> 1 - x plus E = {-1, -(k-2)}; distinct elements, sum 0, differences distinct up to sign. For p = 17, 19, 23 (5, 6, 8 blocks) no block order and orientation is valid. Proof (checked): with E last, the boundaries are 0..k-1 and both candidates k-2, 1 of E are boundaries.
+- Eight-element example (-2,5), (1,-3), (4,-7), (6,-4) (block sums +-2, +-3, differences 7, 4, 11, 10): no valid block order/orientation at every prime 23 <= p <= 101, while the set has the valid ordering -2, 5, 1, 4, -3, -4, -7, 6 (partial sums -2, 3, 4, 8, 5, 1, -6, 0).
+- {a, -a, b, -b} (p = 101): every valid cyclic order is isolated under adjacent swaps, so no free switch can be guaranteed even with a freely chosen pairing.
+
+**Conclusion.** Universal repair fails both with prescribed pairings (dense regime included) and with free pairings when one free switch is required; with free pairing and order and no free switch it is equivalent to the conjecture (§74). The switch/repair route cannot close Erdős #475 in this form.
