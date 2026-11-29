@@ -1584,3 +1584,15 @@ Script: `experiments/certify/thm13_check.py`.
 **Note on Route I.** The target "a forcing certificate with no denominator prime above P_0" closes the conjecture given an exhaustive check of all primes <= P_0. The repo ledger records exhaustive verification of all subsets for every p <= 43, so P_0 = 43 suffices (better than relying on the CDFV size-22 range, which is unverified, §85, §87).
 
 **R(9) K = 2:** CaDiCaL/Kissat still running.
+
+## 103. Exponential absorption and the full-rank theorem for minimal counterexamples (report of 2026-11-29)
+
+**Theorem 17 (full rank; checked by hand).** If A is a zero-sum counterexample of minimum size n at p, every covering subfamily H of its zero-sum splits has rank_Q M_H = n (so |H| >= n-1, and every full-rank minor is divisible by p). Proof checked: a nonzero x in ker_Q M_H has positive and negative entries (all-ones row); lift a_i to (a_i, x_i) in F_p x Q (distinct, nonzero, zero-sum, H-splits still zero-sum); B = {x_i = 0} has |B| <= n-2 and is rearrangeable by minimality (standard reduction: a smaller non-zero-sum counterexample would give a zero-sum one of size < n); a Graham ordering c_1..c_b of B gives the two simple lists (c_1), (c_2..c_b) (including the case sum B = 0); Lemma 16 then yields a valid cyclic order of the lifted labels, which avoids every H-split, contradicting covering. The descending-sweep invariant (every departed vertex has height >= the current maximum, so new vertices can only collide with the opposite endpoint) was traced and holds; absorption happens only just before departure, which handles ties. This uses no small-set sequencing input; it does not depend on CDFV.
+
+**Theorems 14-15 (exponential absorption, logarithmic rank deficiency).** The argument is sound, but the constant uses s = 20 from Costa et al. Theorem 1.4 (small-set sequenceability in arbitrary abelian groups), which is NOT verified here (root-coverage gap, floating-point ranks; §85, §87), and here it is needed in infinite groups Z^d + T. With the trivially true s = 2 (two nonzero elements with nonzero sum are always sequenceable) the statements become b <= 2^h + 2 and n >= 2^d + d + 4: still logarithmic rank deficiency, smaller constants. The numeric tables (43, 82, ..., 19470) should be read as conditional on CDFV.
+
+**Theorem 18 (modular projection obstruction):** same lifting argument in F_p^2; plausible, not re-derived in full. The F_p example span{(a), (a^2)} correctly shows kernel dimension alone does not supply a good vector.
+
+**Theorem 19 (unbounded torsion from commuting switches; reported SNF table Z^{k+1} + Z/(2^k - 1) for k = 3..19):** not reproduced here; it shows exchange-matrix determinant bounds cannot work in general (non-covering families).
+
+**Status.** Theorem 17 is the strongest structural restriction on a minimal counterexample so far: every covering subfamily must force everything over Q. Open: the rank-deficient cover conjecture (some covering subfamily has rank <= n-1), which would rule out minimal counterexamples. R(9) K = 2 still running (CaDiCaL/Kissat).
