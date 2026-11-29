@@ -1545,3 +1545,12 @@ Script: `experiments/certify/bo_fast.py` (exact rank mod 2^61-1, exact here sinc
 **Report's instance data:** n = 9: 246 split variables, 20160 circular orders, 3339 pair exclusions, 69930 minimal triple exclusions (counts agree with its multiplicity formula); Z3 returned "unknown" on the pair-only instance (time limit). CNF files are in the report's archive (not in this repo).
 
 **Own run:** `experiments/certify/bo_fast.py 9 3` (Glucose) in progress; result pending.
+
+## 99. Lower-shadow packing; balanced-split covers (report of 2026-11-29)
+
+**Checked by hand:**
+- Theorem 9: in a pair-free family the lower shadows B^-(X) = {X} u {X \ {i}} of oriented sides are pairwise disjoint (an intersection gives 1_X - 1_Y = e_i or e_i - e_j; complementary sides of one split are disjoint nonempty-shadow sets). Corollary h_k + (k+1) h_{k+1} <= C(n,k). Correct, denominator 1.
+- Theorem 10: for n = 2k, a cover by balanced (k, k) splits always contains a forcing pair: swapping a_k and b_1 changes exactly the two complementary length-k arcs, replacing X by Y = X - a_k + b_1 with 1_X - 1_Y = e_{a_k} - e_{b_1}, so in a pair-free family the swap strictly lowers the number of realised splits. Correct for all n; denominator 1.
+- With the §98 matching theorem, forcing pairs are now proved at both extreme interval lengths (2 and n/2); the difficulty is intermediate lengths and cross-length interactions.
+
+**R(9):** the report's Z3 runs (pairs-only and triples, with the {1,2} / {1,2,3} / {1,2,3,4} symmetry clause) timed out at 12 s; own Glucose run (`bo_fast.py 9 3`) still solving K = 2. Undetermined.
