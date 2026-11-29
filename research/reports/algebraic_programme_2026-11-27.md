@@ -1334,3 +1334,17 @@ Script: `experiments/linear_alternation/moment_construction.py`.
 - The extension to genuine cycles (fresh interpolating vertices, distinct zero-sum labels) was not tested; the argument is plausible.
 
 **Status.** No fixed number of overlap moments determines the pairwise collision count, so a moment-based proof of M > B_1 can only work through an aggregate overestimate; U_4 < M at p = 17 shows this can succeed in instances. No uniform control. Open.
+
+## 80. Explicit constructions: all centrally symmetric sets, and two-coset unions (report of 2026-11-29)
+
+Script: `experiments/linear_alternation/symmetric_construction.py`.
+
+**Symmetric sets A = -A (all primes; proof checked by hand).** Scale a chosen pair to {+-h}, p = 2h+1; take the other representatives h > d_1 > ... > d_m > 0; path P: 0, d_1, d_1 - d_2, ... (steps d_1, -d_2, d_3, ...) stays in [0, d_1] with distinct vertices; the cycle P, +h, (h+P) reversed, -h is simple because the two vertex sets lie in the disjoint intervals [0, d_1] and [h, h + d_1]. This gives an explicit valid ordering for EVERY A = -A in F_p^x. It supersedes the §73 zig-zag search (which only had computational evidence through p = 31). The chord-crossing argument gives G(A) >= n for n >= 6, hence M - B_1 = nG/2 >= n^2/2.
+- Verified exhaustively for all 52067 symmetric sets, primes 5..31: every connecting pair gives a valid cycle; every set with n >= 6 has at least n distinct directed cycles from the construction.
+
+**Two-coset unions A = H u cH, cH != +-H (proof checked numerically).** The order 1, b, lambda, lambda b, ..., lambda^{q-1}, lambda^{q-1} b (lambda a generator of H, b in cH) is simple for some b, by the degree count on (X + lambda)^q - (X + 1)^q; distinct generators give distinct cycles, so G >= phi(q).
+- Verified for all 332 such unions, primes 5..31: a simple cycle always exists, and at least phi(q) of them.
+
+**Combined with §72:** every set symmetric about a point (A = s - A for some s, including s = 0), plus one extra element when s != 0, is rearrangeable for every prime. Novelty relative to the literature not checked; symmetric-set results may be known.
+
+**Status.** Two structured classes closed for all p by explicit constructions; the general (asymmetric, non-coset) zero-sum case remains open.
