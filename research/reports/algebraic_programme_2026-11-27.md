@@ -1386,3 +1386,17 @@ Script: `experiments/certify/tree.py` (exact Fractions/sympy; logs `tree_7_8.txt
 **Results.** n = 4: 6 nodes, 3 leaves; n = 5: 27 nodes, 21 leaves; n = 6: 403 nodes, 331 leaves; no stuck nodes and no exceptional primes. So every zero-sum set of distinct nonzero elements of size <= 6 in any F_p has a valid ordering, unconditionally. n = 7, 8 running (log above / addendum).
 
 **§84 addendum (n = 7).** 11223 nodes, 9530 leaves, no stuck nodes; the only exceptional prime is 2 (118 leaves), where no 7-element subset of F_2^x exists. Hence every zero-sum set of size 7 in every F_p has a valid ordering, unconditionally. n = 8 running.
+
+## 85. Audit of the released CDFV search trees (report of 2026-11-29)
+
+Script: `experiments/certify/cdfv_root_gap.py`.
+
+**Reported (not rerun here; the release and replay archive are not in the repo):** exact integer replay of the released Costa-Della Fiore-Fontana-Vena trees for 3 <= n <= 22; the only prime ever excluded by a leaf certificate is 2 (n = 22: 1656 of 11,586,312 zero-sum leaves, 2595 of 18,152,422 default leaves; no odd prime anywhere). So the torsion concern of §83 does not bite on the released leaves.
+
+**Coverage gap at the root (verified arithmetic).** In F_1009, P = (3, 7, 20, 21, ..., 36, -473) has length 20 and sum 13; (P, -13) has distinct nonempty partial sums. Splitting the last edge: (P, -10, -3) repeats the partial sum 3 (positions 1, 21), with unique proper nonwrapping zero interval positions 2..21 (length 20); (P, -3, -10) repeats 10 (positions 2, 21), unique interval 3..21 (length 19). The short complementary blocks wrap around the end, so a root that only generates nonwrapping intervals of length <= 12 (as reported for the release: 176 intervals) misses both collisions. The claim that the release's generate_children produces exactly those 176 intervals was not checked here.
+
+**Repair.** Fix one edge last and branch on every interval of lengths 2..n-2 in the first n-1 positions (exactly one of a zero-sum block and its complement avoids the last edge). This is what `experiments/certify/tree.py` (§84) already does (complement rows for intervals containing a_0), so §84's results are not affected.
+
+**Citation (closes the dependency noted in §71, §83).** N. Kravitz, "Rearranging small sets for distinct partial sums", Integers 24 (2024), A113, Theorem 2: every finite set of nonzero integers has an ordering with pairwise distinct nonempty partial sums. (Citation as provided in the report; not independently checked against the paper here.)
+
+**Status.** The released CDFV range (n <= 22) is not a verified finite range until its trees are replayed with complete branching and the new leaves certified. Independent certification here: all primes for zero-sum sizes <= 7 (§84), n = 8 running.
