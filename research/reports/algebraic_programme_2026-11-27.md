@@ -1537,3 +1537,11 @@ Script: `experiments/certify/bo_fast.py` (exact rank mod 2^61-1, exact here sinc
 **Reproduced:** 490 pair / 1785 triple witnesses at n = 7 (R(7) = 3), 1316 pairs at n = 8 (R(8) = 2) with the fast solver. With Theorem 1, the n <= 8 certificates (size <= 3) transfer to all odd primes.
 
 **Pending:** R(9) (fast run in `bo_fast_9.txt`; compare with the report's 3339 pairs, 69930 triples). The 11 / 112 labelled configurations and the n = 10, 11 counts are not yet independently reproduced.
+
+## 98. R(9) instance; packing constraints on pair-free covers (report of 2026-11-29)
+
+**Checked by hand:** in a pair-free family two splits cannot share a (k-1)-subset of their k-sides (difference would be e_i - e_j), so |H_k| <= floor(C(n,k-1)/k); a fixed k-set is a cyclic arc with probability n/C(n,k), so covering forces sum_k n|H_k|/C(n,k) >= 1 (halved for k = n/2). For n = 9: |H_2| <= 4, |H_3| <= 12, |H_4| <= 21 and 7 h_2 + 3 h_3 + 2 h_4 >= 28 (maximum possible left side 106, so no contradiction from counting alone). Two-element-split covers always contain a forcing pair (matching + the a_1..a_m, b_1..b_m arrangement): correct. Also X strictly inside Y needs |Y \ X| >= 2 in a pair-free family (else e_i forced).
+
+**Report's instance data:** n = 9: 246 split variables, 20160 circular orders, 3339 pair exclusions, 69930 minimal triple exclusions (counts agree with its multiplicity formula); Z3 returned "unknown" on the pair-only instance (time limit). CNF files are in the report's archive (not in this repo).
+
+**Own run:** `experiments/certify/bo_fast.py 9 3` (Glucose) in progress; result pending.
