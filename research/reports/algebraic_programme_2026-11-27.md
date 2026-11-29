@@ -1473,3 +1473,10 @@ Script: `experiments/certify/bounded_obstruction.py` (pysat/Glucose; variables =
 - Gap, as stated: a Posa-type rotation-extension theorem controlling occupied partial-sum vertices under reorderings of the used labels (reorderings change V, unlike in graph Hamiltonicity). Same gap as §77-§88 from another angle. Open.
 
 **§84 note.** The n = 8 run of `tree.py` was stopped unfinished (the Python implementation with sympy certificate extraction is too slow at n = 8). Size 8 is covered independently by §86 (complete tree, exceptional primes 11, 13, 17 checked directly) and §90 (R(8) = 2 plus torsion transfer).
+
+## 92. Strategy memo: Fourier anticoncentration specialised to F_p; conditional anticoncentration as the target (2026-11-29)
+
+**Checked (hand):** N_k(t) = (1/p) sum_r w^{-rt} [z^k] prod_a (1 + z w^{ra}); for r != 0 the phases 2 pi r a/p (a in A) are n distinct points of the p-grid, so sum_a sin^2((theta + 2 pi r a/p)/2) >= sum_{|j| <= n/2} sin^2(pi j/p) ~ pi^2 n^3/(12 p^2) (n <= p); with |1 + z w| = 2|cos| and |cos x| <= exp(-sin^2 x/2) this gives |N_k(0) - C(n,k)/p| <= 2^n exp(-c n^3/p^2), useful for central k once n >> p^{2/3} (log p)^{1/3}. Correct, and standard in spirit (subset-sum equidistribution for dense sets in F_p).
+- The memo's point that equidistribution alone cannot work is right: E X ~ C(n,2)/p, which is of order n for dense sets, so a union bound fails; joint/conditional control is needed. This is exactly the conditional-anticoncentration gap of §81 (F_11^x: a single unconditioned probability already exceeds Pr(no collision)).
+
+**Plan recorded:** (i) conditional Fourier anticoncentration under structured permutation conditioning; (ii) bounded obstruction: compute R(9) before further reformulation (launched: `experiments/certify/bounded_obstruction_9.txt`); (iii) Vandermonde noncancellation kept as the algebraic track.
