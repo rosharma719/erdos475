@@ -1410,3 +1410,13 @@ Script: `experiments/certify/n8_primes.py`.
 **Verified (exact):** zero-sum 8-sets in F_p containing 1 (scaling normalisation): 4 (p = 11), 26 (p = 13), 379 (p = 17); every one has a valid cyclic ordering. So the report's n = 8 tree (141,304 leaves, exceptional primes > 8 only 11, 13, 17) is closed at its exceptional primes. The leaf count and exceptional-prime list come from the report's run; §84's own n = 8 run is still in progress (its n <= 7 runs had no admissible exceptional primes, so exceptional primes depend on the branching choices).
 
 **Remaining for the finite route:** a certified numerical n_0 for the large-set theorem (Kuang-Wang) and a complete certified replay through n_0 - 1. Neither exists yet.
+
+## 87. Quantitative obstruction to the asymptotic-cutoff route; CDFV certificate method (memo of 2026-11-29)
+
+Papers fetched locally (`papers/README.md`, `papers/fetch.sh`; PDFs not committed). Checked against the extracted text:
+- Kuang-Wang: gamma = 2^-20, delta = gamma/10 (and alpha = delta/100) in the main proof; Lemma 8.8 requires min{...} >= 8 N^{-1/9500}. Recomputed: D > 6/alpha = 6,291,456,000 and k = ceil(n^alpha) >= 200 D^2 give log10 n > 2.296e10; the absorption condition with mu = 2^-60 p^{-2 gamma} gives log10 p >= 1.835e5.
+- Nguyen-Tran-Vu: proof of Theorem 1.5 fixes eps = 10^-5, D = 400000; 2^{40D+3} n^{-eps} < 1 gives log10 n > 4.816e11.
+These are barriers in the stated sufficient inequalities with the published parameters, not lower bounds on the true threshold; they show that constant extraction alone cannot reach the computable range (~20).
+- Costa et al.: terminal certificates are rational row-span membership tests computed with numpy.linalg.matrix_rank (floating point); "clearing denominators" is not followed by a check that the denominator is coprime to the group exponent. Their claims (|A| <= 20; zero-sum <= 22; zero-sum without inverse pairs <= 23) therefore need exact replay with characteristic tracking plus the root-coverage repair of §85 before they count as verified.
+
+**Comment on the proposed "compression lifting conjecture".** As stated (if A' = (A \ {a,b}) u {a+b} has a valid cyclic ordering then A does), it is not weaker than the conjecture: under a minimal-counterexample induction A' always has one, so the statement is exactly Graham for every zero-sum A admitting an admissible merge. The stronger "every valid ordering of A' lifts" is false (failed expansions, B_1 > 0, §77-§78). A genuinely weaker useful target would quantify lifting (some positive fraction of valid A'-orderings lift, cf. §81-§82).
