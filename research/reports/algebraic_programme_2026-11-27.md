@@ -1480,3 +1480,14 @@ Script: `experiments/certify/bounded_obstruction.py` (pysat/Glucose; variables =
 - The memo's point that equidistribution alone cannot work is right: E X ~ C(n,2)/p, which is of order n for dense sets, so a union bound fails; joint/conditional control is needed. This is exactly the conditional-anticoncentration gap of §81 (F_11^x: a single unconditioned probability already exceeds Pr(no collision)).
 
 **Plan recorded:** (i) conditional Fourier anticoncentration under structured permutation conditioning; (ii) bounded obstruction: compute R(9) before further reformulation (launched: `experiments/certify/bounded_obstruction_9.txt`); (iii) Vandermonde noncancellation kept as the algebraic track.
+
+## 93. Explicit conditional anticoncentration in F_p (report of 2026-11-29)
+
+Script: `experiments/certify/cond_anticonc.py`.
+
+**Theorem (1).** For B in F_p with |B| = m distinct elements and S a uniform k-subset: |Pr(sum S = t) - 1/p| <= (m+1) exp(-k(m-k)(m-1)(2m-1)/(3 m p^2)), uniformly in t.
+- Proof checked by hand: |1 + rho e^{i phi}|^2 = (1+rho)^2 - 4 rho sin^2(phi/2) with rho/(1+rho)^2 = q(1-q); the r-dilated phases are m distinct points of a rotated p-gon, so the j-th smallest distance is >= (j-1)/2 grid units and sin^2(pi d/p) >= 4d^2/p^2; the mode bound C(m,k) rho^k/(1+rho)^m >= 1/(m+1). Sound.
+- Verified against exact subset-sum counts: 737 (B, k) families, p in {31, 37, 41, 53, 61}, random B with p/4 <= m < p: no violation; where the bound is < 1 the true deviation is at most 1.5e-8 times the bound (very conservative).
+- Adaptive exposure (2) (exchangeability of unexposed labels) and the elementary short-interval bound min{1/(m-k+1), 1/(k+1)} (3) are correct.
+
+**Gap (as stated by the memo).** Conditioning on exposed labels preserves the uniform reservoir; conditioning on non-collision of unexposed intervals does not. What is missing is a combinatorial repair/exposure scheme that keeps a reservoir of size >= eta p with both interval parts of size >= eps m for each event to be controlled. This is the absorption/local-repair component of the asymptotic proofs, now with an explicit F_p anticoncentration input.
