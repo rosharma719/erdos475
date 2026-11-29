@@ -1400,3 +1400,13 @@ Script: `experiments/certify/cdfv_root_gap.py`.
 **Citation (closes the dependency noted in §71, §83).** N. Kravitz, "Rearranging small sets for distinct partial sums", Integers 24 (2024), A113, Theorem 2: every finite set of nonzero integers has an ordering with pairwise distinct nonempty partial sums. (Citation as provided in the report; not independently checked against the paper here.)
 
 **Status.** The released CDFV range (n <= 22) is not a verified finite range until its trees are replayed with complete branching and the new leaves certified. Independent certification here: all primes for zero-sum sizes <= 7 (§84), n = 8 running.
+
+## 86. Repaired fixed-size procedure; n = 8 exceptional primes (report of 2026-11-29)
+
+Script: `experiments/certify/n8_primes.py`.
+
+**Procedure (checked for soundness).** At a node with rational relation span R (total-sum row included): close if e_i or e_i - e_j lies in R (record exceptional primes); otherwise take an integer x in R-perp with distinct nonzero coordinates (exists: finitely many proper hyperplanes), order it by Kravitz's integer theorem (total 0, so no proper zero-sum interval), and branch on all intervals of lengths 2..n-2 in the first n-1 positions. Coverage: exactly one of a zero-sum cyclic block and its complement avoids the last position. Termination: each child row has nonzero dot product with x, so rank increases. This matches §84's tree (which picks the order by search instead of via x).
+
+**Verified (exact):** zero-sum 8-sets in F_p containing 1 (scaling normalisation): 4 (p = 11), 26 (p = 13), 379 (p = 17); every one has a valid cyclic ordering. So the report's n = 8 tree (141,304 leaves, exceptional primes > 8 only 11, 13, 17) is closed at its exceptional primes. The leaf count and exceptional-prime list come from the report's run; §84's own n = 8 run is still in progress (its n <= 7 runs had no admissible exceptional primes, so exceptional primes depend on the branching choices).
+
+**Remaining for the finite route:** a certified numerical n_0 for the large-set theorem (Kuang-Wang) and a complete certified replay through n_0 - 1. Neither exists yet.
