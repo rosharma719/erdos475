@@ -1596,3 +1596,15 @@ Script: `experiments/certify/thm13_check.py`.
 **Theorem 19 (unbounded torsion from commuting switches; reported SNF table Z^{k+1} + Z/(2^k - 1) for k = 3..19):** not reproduced here; it shows exchange-matrix determinant bounds cannot work in general (non-covering families).
 
 **Status.** Theorem 17 is the strongest structural restriction on a minimal counterexample so far: every covering subfamily must force everything over Q. Open: the rank-deficient cover conjecture (some covering subfamily has rank <= n-1), which would rule out minimal counterexamples. R(9) K = 2 still running (CaDiCaL/Kissat).
+
+## 104. The rank-deficient cover conjecture cannot be purely combinatorial (own computation, 2026-11-29)
+
+Script: `experiments/certify/minimal_cover_rank.py` (CaDiCaL enumeration of covering families, greedy shrink to inclusion-minimal, block, repeat; exact rank with the all-ones row).
+
+- n = 5: all 45 minimal covers have rank 4 (deficient).
+- n = 6 (3000 sampled minimal covers): rank 5: 448, rank 6 (full): 2552. Example of a full-rank minimal cover: {0123, 0124, 015, 025, 034}.
+- n = 7 (3000 sampled): rank 5: 2, rank 6: 134, rank 7 (full): 2864.
+
+An inclusion-minimal covering family has no proper covering subfamily, so a full-rank one has no rank-deficient covering subfamily. Hence "every covering family contains a rank-deficient covering subfamily" is false as a statement about abstract split families. The conjecture can only hold through arithmetic: for a minimal counterexample at p, Theorem 17 forces every covering subfamily H to have full rank with p dividing every maximal minor of M_H, so a proof must show that no covering family whose maximal minors share a prime factor p admits a mod-p realisation by distinct nonzero labels. That is equivalent to Graham's conjecture itself (minimal-counterexample form), not a weakening.
+
+**Status.** The full-rank theorem (§103) stands as a strong necessary condition; "closing" the rank-deficient cover conjecture is the whole problem.
