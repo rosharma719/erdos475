@@ -1376,3 +1376,11 @@ Script: `experiments/linear_alternation/zsf_bound.py`.
 **Procedure (checked for soundness).** Fixed-n branch-and-bound over F_p: maintain the span L of recorded zero-sum interval rows (with a_0 eliminated); prune if no admissible tuple lies in L-perp; otherwise find a cyclic order with no interval forced to vanish and branch on its intervals (rank increases, depth <= n-1). Above the Hadamard cutoff floor(n^{n/2}/2^{n-1}) (32, 1458, 131072, 19531250, 278624678 for n = 8, 12, 16, 20, 22) every recorded minor is a unit mod p and the Smith-form lift of §71 applies. As in §71 this uses the integer rearrangement theorem (citation needed).
 
 **Not done:** the CDFV (Costa-Della Fiore-Fontana-Vena) preprint itself was not available here; its proof trees have not been audited. Recommendation recorded: re-run their leaves with exact arithmetic, keep the exceptional primes (divisors of actual certificate determinants), and close each leaf in its claimed characteristics.
+
+## 84. Unconditional torsion-correct certification for small zero-sum sizes (own work, 2026-11-29)
+
+Script: `experiments/certify/tree.py` (exact Fractions/sympy; logs `tree_7_8.txt`).
+
+**Method.** Coordinates a_1..a_{n-1}, a_0 = -sum. Rows = 0/1 vectors of zero-sum cyclic intervals (complement if the interval contains a_0). A node closes when some forbidden relation (a_i = 0, a_i = a_j, a_0 = 0, a_0 = a_i) lies in span_Q of its rows; the leaf can fail only at primes dividing the denominators of every closing certificate (intersection over certificates). Otherwise choose a cyclic order with no interval in span_Q(rows) and branch on its intervals. Branching is valid at every prime (a counterexample has no valid cyclic order, so one interval of any order sums to 0), and leaf closure is valid at every prime coprime to its certificate denominators. No use of the integer rearrangement theorem or the Hadamard cutoff.
+
+**Results.** n = 4: 6 nodes, 3 leaves; n = 5: 27 nodes, 21 leaves; n = 6: 403 nodes, 331 leaves; no stuck nodes and no exceptional primes. So every zero-sum set of distinct nonzero elements of size <= 6 in any F_p has a valid ordering, unconditionally. n = 7, 8 running (log above / addendum).
