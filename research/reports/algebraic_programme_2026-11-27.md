@@ -2342,3 +2342,15 @@ Digest: `research/reports/incoming/2026-11-30_AD_blocker_core.md`. Script `exper
 - **Census p ≤ 19:** reproduced exactly (empty cores 368/384 and 900/1,034; combined 384 and 1,034).
 - **Dense p = 31 example:** reproduced (core = all 528 splits; μ + ν ≈ 2.77).
 - **Reading.** This is the first deterministic, every-p combinatorial mechanism that certifies whole families directly rather than by search. Its limit is the dense relation-system regime. The decisive next test is whether multi-swap blocker sequences reduce the p = 31 core.
+
+## 162. Report AE: cross-energy cycle merging; fixed-partition obstruction (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_AE_cycle_merging.md`. Script `experiments/certify/cycle_merge_check.py`, log alongside.
+
+- **Merging bound:** 0/3,154 violations.
+- **p = 13 QR/QNR obstruction:** reproduced exhaustively.
+- **Reciprocal recovery:** checked by hand. It is an equivalence, not a new nonzero source.
+- **Reading.**
+  - The combinatorial results fit the deterministic line: a minimal counterexample has E + F ≥ |B||C| for every zero-sum split.
+  - Natural next step: combine the merging inequality with blocker-core peeling (§161), i.e. merge a core-free complement with an atom.
+  - The algebraic part adds no nonzero source.
