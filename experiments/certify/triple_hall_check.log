@@ -1,0 +1,19 @@
+[Thm4] bad transitions 1585, zero-slack 124, negative slack 0
+[Thm4] nontrivial zero-slack SCCs: [[((), (0, 1, 2)), ((0, 1, 2), ()), ((0, 1, 2), (0, 1, 2))]]
+[Thm4] max noncritical types on a zero-slack path: 3
+[Thm1] n=2k+1 boundary-swap descent: 250/250
+[Thm2] criterion vs brute force per edge: 2803/2803
+[Cor4.2/4.1] on 0 totally failing cycles: E<=2m violations 0, E<2m+t/3 violations 0
+[Thm5] |L|+|R|>m cycles: 482, of which non-absorbing 0
+[Hall] label-aware Hall deficiency: 482/482 cycles (241 were first-DFS cycles)
+[Thm6] n=10: dim(R_n)_n=2.167e+04, dim/2n=1.084e+03, M(n,2)=4.150e+02, ratio M/(dim/2n)=3.830e-01
+[Thm6] n=20: dim(R_n)_n=1.811e+10, dim/2n=4.527e+08, M(n,5)=6.499e+07, ratio M/(dim/2n)=1.436e-01
+[Thm6] n=30: dim(R_n)_n=1.606e+16, dim/2n=2.677e+14, M(n,7)=1.041e+12, ratio M/(dim/2n)=3.889e-03
+[Thm6] n=40: dim(R_n)_n=1.484e+22, dim/2n=1.855e+20, M(n,10)=1.977e+17, ratio M/(dim/2n)=1.066e-03
+[Thm6] n=50: dim(R_n)_n=1.405e+28, dim/2n=1.405e+26, M(n,12)=3.866e+21, ratio M/(dim/2n)=2.751e-05
+[Thm6] n=60: dim(R_n)_n=1.354e+34, dim/2n=1.129e+32, M(n,15)=7.838e+26, ratio M/(dim/2n)=6.945e-06
+[Thm6] n=70: dim(R_n)_n=1.321e+40, dim/2n=9.434e+37, M(n,17)=1.660e+31, ratio M/(dim/2n)=1.759e-07
+[Thm6] n=80: dim(R_n)_n=1.300e+46, dim/2n=8.125e+43, M(n,20)=3.474e+36, ratio M/(dim/2n)=4.276e-08
+[exc] simple Hamiltonian cycles on V from 0 using B's labels once: 1; original among them: True
+[exc] Hall deficient: False
+[note] 1 simple cycle confirms the report; earlier [exc] runs counted non-simple walks (enumeration bug, fixed).

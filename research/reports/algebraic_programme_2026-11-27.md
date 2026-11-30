@@ -2143,3 +2143,16 @@ Digest: `research/reports/incoming/2026-11-30_K_audit_gap_absorption.md`. Script
   - Theorem B is an endgame lemma, valid only for m < 2p/(k+1). Under a Poisson heuristic, |V−X| ≈ p(1 − e^{−km/p}), so the averaged support certificate should cover km/p ≲ 0.87 at k = 3 and km/p ≲ 1.59 as k → ∞.
   - The p = 31 mean (24.68) beats the Poisson prediction (≈ 21.3), which is consistent with Theorem D pushing collisions onto diagonals.
 - **Status table:** the ABS census extent is p = 23, not 43.
+
+## 146. Report L: triple Hall absorption and the type potential (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_L_triple_hall.md`. Script `experiments/certify/triple_hall_check.py`, log alongside.
+
+- **64-type potential (Theorem 4): reproduced exactly.** 1,585 bad transitions, 124 zero-slack, 0 negative-slack; one critical SCC; ≤ 3 noncritical types per path.
+- **Theorem 2:** 2,803/2,803 edges match brute force.
+- **Theorem 1 (n = 2k+1 descent):** 250/250.
+- **p = 31 exceptional V:** the failing cycle is the unique simple cycle on V, confirmed.
+- **Theorem 5 and Hall deficiency:** hold on all 482 random inverse-free cycles tested.
+- **Theorem 6:** the dimension gap is confirmed numerically up to n = 80.
+- **Not rerun:** the 2.93M exhaustive Hall census and the 320k comparison.
+- **Reading.** Hall and rectangle are certificates on the vertex set V. The exceptional V shows that a proof must construct V, not reorder over a fixed V. Theorem 5 reduces the minimum-triple case at vertex density ≲ 0.478 to a 7-point pattern-frequency lemma for a constructed cycle.
