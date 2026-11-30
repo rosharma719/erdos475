@@ -1627,3 +1627,19 @@ Hence every covering family of splits of a 9-element set contains a forcing pair
 **Not reproduced:** Theorem 23 (greedy multiple-collision repair; the 4(L-1) count of equations per slot was not re-derived line by line), Theorem 24, Theorem 25 (multiplicity-sensitive cutoff, max 2^4 Delta_5 = 80 at support 10), and the computer-assisted Theorem 26 (233,400,383 normalised assignments, supports <= 9 and support 10 with >= 6 zeros all excluded). The C++ enumeration and outputs are in the report's archive, not in this repo; they would need an independent rerun.
 
 **Status.** Strong new necessary conditions on the modular kernel of a minimal counterexample (if Theorem 26 holds: minimum distance >= 11, dim <= n - 10). The one-dimensional kernel case V = <a> (every kernel vector full-support with distinct coordinates, no reservoir) is untouched and is where any proof must now act. Open.
+
+## 107. One-winding rectification (report of 2026-11-30)
+
+Script: `experiments/certify/one_winding_checks.py` (exact arithmetic).
+
+**Verified by computation.**
+- *Theorem 31 (canonical balanced lift).* The closed formula — sort residues, j = (Σr)/p, μ = sum of the smallest n−j residues — agrees with brute-force minimisation over lifts z_i = r_i − p t_i, t_i ∈ {−1,0,1}, on 600 random zero-sum vectors (p = 7, 11, 13, n = 3..7): 0 mismatches.
+- *F_17 example.* A = {3,4,6,9,10,11,12,14,16}, ΣA ≡ 0; min over dilations of μ is 17 = p, attained at λ = 6, 11; the stated ordering (11,4,9,6,12,14,16,10,3) has 9 distinct vertices.
+- *Theorem 32.* For A = F_p^× with p = 11, 13, the proper zero-sum interval family has full rank n over Q and rank n−1 over F_p (one-dimensional kernel), and min_λ μ = (p²−1)/8 (15, 21). So μ > p, Q-full rank and a 1-dimensional F_p kernel together do not characterise covering systems: Theorem 28 alone cannot settle the 1-dimensional kernel case.
+- *Simplex packing table.* n = 16, p = 17 gives r ≤ 7, as stated.
+
+**Checked by hand.** T < p case: any zero-sum interval of the lift has |sum| ≤ T < p, so it vanishes exactly, putting z in the rational kernel — excluded by Theorem 17. Applying Theorem 28 to x = λa gives a direct rearrangement criterion. The simplex packing logic is sound.
+
+**Not reproduced.** The T = p one-switch boundary construction (Sections 3–4) in full detail; the reported 656,434 + 1,116 construction checks; Theorem 29 beyond its logical outline.
+
+**Status.** The one-dimensional kernel case remains open. Concrete next target: T = p + k with boundary-region repair.
