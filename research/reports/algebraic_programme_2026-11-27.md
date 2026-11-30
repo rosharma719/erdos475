@@ -2008,3 +2008,9 @@ Scripts `experiments/certify/near_rect_verify.py`, `near_rect_claim4_min.py`; lo
 - **Low-energy theorem: FAIL as stated.** E(X, V) < km does not suffice. Counterexamples all have k = 2, e.g. the report's own p = 13 example (C = {1,12}, B-order (2,3,9,5,7): E = 6 < km = 10, no insertion), p = 17, A = {13,3,16,7,10,11,8}, C = {7,10}; exhaustive k = 2 search: 30 at p = 11, 612 at p = 13. Cause: each v with v + c ∈ V kills two edges, so the double count loses a factor 2. With threshold **E < km/2**, 0 failures in 5,654 + 2,352 qualifying pairs (k ≤ 3, plus 20 with k = 4; coverage for k ≥ 4 thin).
 - **Inverse-pair example: PASS.** All 20 cut choices and every placement of 1, 12 into (2,3,9,5,7) fail; (1,3,12,9,7,5,2) is valid.
 - **Necessary conditions |D| ≥ k and ordered-pair separation: PASS** (positive spanning of a (k−1)-space needs ≥ k vectors; h = e_a − e_b is an escape otherwise).
+
+## 134. Reconfiguration counterexamples; blocking number (2026-11-30)
+
+Report: one-swap local absorption is false. p = 11, C = {5,6}, B-order (10,7,9,4,1,3,2,8) needs two swaps; p = 17, C = {8,9} needs three. Decisively, p = 13, C = {6,7}, B-order (9,8,12,11,1,3,2,4,10,5) is simple and non-absorbable, and no transposition keeps it simple (an isolated vertex of the transposition graph). Block reversal repairs that one but fails at p = 17. Corrected low-energy theorem (E(X,V) < km/2) proved for all k. Independent verification delegated (`swap_counterex_verify.py`, pending).
+
+**Blocking number** (`experiments/certify/blocking_number.py`; log alongside). β(B, d) = minimum |F| (0, d ∉ F) such that every simple ordering of B starting with d meets F. Exhaustive over zero-sum B ⊆ F_p^×, 3 ≤ |B| ≤ 7, p = 11, 13: min β = 2, 1, 3, 2, 3 for m = 3…7 (both primes). Arbitrary forbidden sets of size 1–2 can already block, so a forbidden-vertex induction must use the arithmetic structure of atom-insertion sets (as §129's Lemma 126 does), not just |F|.
