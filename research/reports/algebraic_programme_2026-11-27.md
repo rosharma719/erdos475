@@ -2354,3 +2354,30 @@ Digest: `research/reports/incoming/2026-11-30_AE_cycle_merging.md`. Script `expe
   - The combinatorial results fit the deterministic line: a minimal counterexample has E + F ≥ |B||C| for every zero-sum split.
   - Natural next step: combine the merging inequality with blocker-core peeling (§161), i.e. merge a core-free complement with an atom.
   - The algebraic part adds no nonzero source.
+
+## 163. p = 31 dense example: atom removal + blocker inequality + descent + triple Hall (composition test)
+
+Scripts `experiments/certify/p31_combination_test.py` and `p31_descent_merge.py`, logs alongside. The set is A = {1,4,6,9,12,13,15,17,20,21,23,24,26,28,29} ⊆ F₃₁ (Prop. 180). Its own blocker core is all 528 splits, with μ + ν ≈ 2.77, so report AD's criterion fails on A directly.
+
+- **Complements are certified.**
+  - A has 16 minimum atoms C, all of size 3.
+  - For each, B = A ∖ C has 64–66 splits and peeling removes none.
+  - But μ + ν ∈ [1.37, 1.55] < 2 for all 16 atoms, so Theorem 6 of report AD certifies every B as sequenceable.
+- **Absorption on sampled cycles** (300 simple cycles of B per atom):
+
+  | test | outcome |
+  |---|---|
+  | cross-energy merging (report AE), E + F < 36 | certifies 24–43% |
+  | triple-Hall deficiency (report L) | 100% |
+  | direct single-swap merge exists | 100% |
+
+- **Constructive pipeline** (160 runs, 10 per atom): random core-free start (which exists since μ + ν < 2), then report AD's weighted descent, then a test of the output cycle.
+  - Every run produced a simple cycle of B.
+  - Every output cycle is triple-Hall deficient, so C is absorbed and A is sequenced.
+  - 66/160 are also certified by cross-energy merging.
+- **Not run:** the sampled two-swap blocker probe on A's 528-split core. It is too costly in Python, and now unnecessary for this instance.
+- **Reading.**
+  - The deterministic tools compose on the hardest known dense instance: remove a minimum atom, certify the complement by the blocker inequality, construct its cycle by descent, absorb the atom by triple Hall.
+  - Removing one atom lowers μ + ν from 2.77 to below 2 in every case.
+  - The absorption step is a per-cycle certificate, not yet a theorem.
+  - Next: run this pipeline as a census over all inverse-free zero-sum sets at p = 23..31, to find where (if anywhere) it fails.

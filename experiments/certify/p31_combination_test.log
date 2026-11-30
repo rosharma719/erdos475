@@ -1,0 +1,17 @@
+[atoms] 16 minimum atoms (size 3)
+  C=[1, 4, 26]: B splits 66, B core 66 (mu+nu=1.493); B-cycles 300: merge-certified (E+F<bc) 106, some single-swap merge 300, triple-Hall deficient 300
+  C=[1, 6, 24]: B splits 66, B core 66 (mu+nu=1.447); B-cycles 300: merge-certified (E+F<bc) 105, some single-swap merge 300, triple-Hall deficient 300
+  C=[1, 9, 21]: B splits 64, B core 64 (mu+nu=1.415); B-cycles 300: merge-certified (E+F<bc) 90, some single-swap merge 300, triple-Hall deficient 300
+  C=[1, 13, 17]: B splits 65, B core 65 (mu+nu=1.510); B-cycles 300: merge-certified (E+F<bc) 99, some single-swap merge 300, triple-Hall deficient 300
+  C=[4, 6, 21]: B splits 65, B core 65 (mu+nu=1.420); B-cycles 300: merge-certified (E+F<bc) 71, some single-swap merge 300, triple-Hall deficient 300
+  C=[4, 12, 15]: B splits 64, B core 64 (mu+nu=1.467); B-cycles 300: merge-certified (E+F<bc) 115, some single-swap merge 300, triple-Hall deficient 300
+  C=[6, 12, 13]: B splits 66, B core 66 (mu+nu=1.478); B-cycles 300: merge-certified (E+F<bc) 100, some single-swap merge 300, triple-Hall deficient 300
+  C=[9, 24, 29]: B splits 65, B core 65 (mu+nu=1.483); B-cycles 300: merge-certified (E+F<bc) 125, some single-swap merge 300, triple-Hall deficient 300
+  C=[12, 21, 29]: B splits 64, B core 64 (mu+nu=1.369); B-cycles 300: merge-certified (E+F<bc) 82, some single-swap merge 300, triple-Hall deficient 300
+  C=[12, 24, 26]: B splits 66, B core 66 (mu+nu=1.423); B-cycles 300: merge-certified (E+F<bc) 102, some single-swap merge 300, triple-Hall deficient 300
+  C=[13, 20, 29]: B splits 64, B core 64 (mu+nu=1.534); B-cycles 300: merge-certified (E+F<bc) 130, some single-swap merge 300, triple-Hall deficient 300
+  C=[13, 21, 28]: B splits 66, B core 66 (mu+nu=1.527); B-cycles 300: merge-certified (E+F<bc) 88, some single-swap merge 300, triple-Hall deficient 300
+  C=[13, 23, 26]: B splits 66, B core 66 (mu+nu=1.545); B-cycles 300: merge-certified (E+F<bc) 117, some single-swap merge 300, triple-Hall deficient 300
+  C=[15, 21, 26]: B splits 66, B core 66 (mu+nu=1.446); B-cycles 300: merge-certified (E+F<bc) 90, some single-swap merge 300, triple-Hall deficient 300
+  C=[15, 23, 24]: B splits 66, B core 66 (mu+nu=1.527); B-cycles 300: merge-certified (E+F<bc) 118, some single-swap merge 300, triple-Hall deficient 300
+  C=[17, 21, 24]: B splits 66, B core 66 (mu+nu=1.422); B-cycles 300: merge-certified (E+F<bc) 86, some single-swap merge 300, triple-Hall deficient 300
