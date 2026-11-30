@@ -1,0 +1,2 @@
+p=29: cumulative sets 16383, failures so far 0 
+p=31: cumulative sets 49150, failures so far 0 

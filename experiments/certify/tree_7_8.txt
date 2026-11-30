@@ -1,0 +1,1 @@
+n=7: nodes 11223, leaves 9530, stuck 0, exceptional primes (prime: #leaves) {2: 118}  (57s)

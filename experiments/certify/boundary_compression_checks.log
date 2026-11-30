@@ -1,0 +1,23 @@
+== 24-element example ==
+sums 182 182 n 24 distinct nonzero True sum mod p 0
+min canonical mass over dilations 182 ; dilations with T<p: 0 ; one-switch-qualifying dilations: 0
+canonical lift at lambda=1 equals (U,W): True T 182
+Theorem 38 conditions for (29,26,7,6): True
+stated ordering: multiset ok True int vertices distinct True range -29 121 valid mod p True
+my two-switch construction valid mod p: True
+== Lemma 34.1 brute force (4-sets, sums <= T, T <= 34) ==
+weak-form violations (needs 3 distinct sums <= T/2): 0
+== Theorem 34 random multisets ==
+tests 7 no Theorem-33 pair: 0
+== exhaustive canonical audit (every zero-sum subset of F_p^x, dilation 1) ==
+11 {'band T in [p,2p)': 11, 'thm33 pair': 7, 'hyp35': 9, 'no 33 pair, thm38 anchors': 3, 'hyp37': 3, 'neither': 1} 0.0s
+13 {'band T in [p,2p)': 92, 'thm33 pair': 75, 'hyp35': 65, 'no 33 pair, thm38 anchors': 7, 'hyp37': 18, 'neither': 10} 0.0s
+17 {'band T in [p,2p)': 2435, 'thm33 pair': 1617, 'hyp36': 82, 'hyp37': 312, 'neither': 616, 'no 33 pair, thm38 anchors': 202, 'hyp35': 999} 0.9s
+19 {'band T in [p,2p)': 10444, 'thm33 pair': 5827, 'hyp36': 384, 'hyp37': 953, 'neither': 3779, 'no 33 pair, thm38 anchors': 838, 'hyp35': 3164} 7.7s
+== Theorem 37 band endpoints ==
+23 excluded p..p+6
+50 excluded p..p+9
+100 excluded p..p+13
+200 excluded p..p+19
+500 excluded p..p+31
+1000 excluded p..p+44

@@ -1,0 +1,1 @@
+n=9 K=1: minimal forcing witnesses of size K: 0; covering clauses 20160; SAT: True (0s)

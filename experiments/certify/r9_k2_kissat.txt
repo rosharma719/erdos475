@@ -1,0 +1,3 @@
+forcing pairs: 3339
+packing clauses: 6150
+solver kissat404: K=2 SAT=False (2071s)
