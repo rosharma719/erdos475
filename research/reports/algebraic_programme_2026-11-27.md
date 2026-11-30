@@ -1687,3 +1687,5 @@ Scripts: `experiments/certify/ladder_checks.py` (independent implementation of t
 **Not reproduced.** The 598,637-instance audit count (normalisation differs; my own enumeration above supersedes it); the n = 99, 100 examples at p = 151 (sets not specified).
 
 **Status.** Proved here (checked): Graham's conjecture for every zero-sum set with at most four unmatched elements; hence any counterexample has ≥ 5 elements whose negatives are absent. Open: five unmatched elements; BW in general (finite evidence only). BW is the cleanest single statement found so far whose proof would settle the conjecture.
+
+**BW sanity check in Z_n.** BW implies that every zero-sum subset of Z_n \ {0} (any n, not only primes) has a cyclic ordering with distinct partial sums. Exhaustive check (`experiments/certify/zn_sanity.py`): true for every n ≤ 20 (26,215 sets at n = 20), so BW is not refuted by its composite-modulus consequence.
