@@ -1,0 +1,15 @@
+# Incoming report F (2026-11-30): §142 Structural improvement to minimum-atom absorption (trace mass two)
+
+Digest (theorem numbering as in the report).
+
+- **Theorem 174 (single active prefix).** Active prefix = proper prefix whose label set lies in 𝒯_C. If some ordering of C has at most one active proper prefix, C absorbs into every simple ordering of B (original last-cut pattern). Proof: reverse so the active depth i ≤ k−2; only y + w_i can collide; V + t ≠ V gives a safe y. Corollary 174.1: L_C < 2 ⇒ original ABS.
+- **Theorem 175 (two-level absorption), k ≥ 4.** If 𝒯_C ⊆ levels {r, k−r}, C absorbs into every simple σ (arbitrary internal cut).
+  - Case I (2 ≤ r, 3r ≠ k): orderings starting with S, ending with T (|S| = |T| = r disjoint); failure forces P_y(S) + N_y(T) = 1, constancy over the exchange graph, V_+ + s = V_−, then translation invariance — contradiction.
+  - Case k = 3r: Lemma 176 (three-direction hole closure: a + b + c = 0, nonzero; if no y has y + t_i ∈ H, y − t_j ∈ H (i ≠ j) then |H| ≤ p/3), applied with a partition into three r-sets; |V| < 2p/3 automatically since A inverse-free.
+  - Case r = 1: internal cut 2 ≤ j ≤ k−2; P_y, N_y argument.
+- **Theorem 177.** k ≥ 4, B sequenceable, L_C ≤ 2 ⇒ A sequenceable (absorption into every simple ordering of B). Minimal counterexamples with k ≥ 4 have L_C > 2 and traces on ≥ 3 levels (≥ 4 for odd k).
+- **Theorem 178 (bipartite-component unique intersection).** Active difference graph on X (x ∼ x′ iff x′ − x ∈ Σ(B)); a nonempty bipartite component K yields a translate meeting V exactly once (Fourier: (Σ_{v∈V} ζ^v)(Σ_{K+} ζ^{−x} − Σ_{K−} ζ^{−x}) ≠ 0). Corollary 178.1: with inactive atom-cycle edges at every vertex of K, absorption into every simple σ.
+- **Theorem 179 (adjacent-cut stability).** e_j, e, disagreement probabilities d_j; failure ⇒ 2e + e_j + e_{j+1} ≥ 2 + (1/2)max(d_j, d_{j+1}); e ≥ 1 − 1/k + (1/(4k)) Σ_{j=1}^{k−2} max(d_j, d_{j+1}). Corollary 179.1: for k ≥ 3, E_C E(X,V) ≤ (k−1)m suffices (equality case safe). For k = 3: failure needs e ≥ 2/3 + max(d_1,d_2)/6.
+- **Data:** p = 29 example (C = {1,7,21}): simple complement cycles certified 86,112 (cut-averaged) vs 127,756 of 135,760 (94.10%, adjacent-cut stability). Lemma 176 exhaustive for p ≤ 13: 271,368 configurations, 0 violations.
+- **Proposition 180 (energy threshold fails for every minimum atom).** p = 31, A = {1,4,6,9,12,13,15,17,20,21,23,24,26,28,29}: inverse-free, sum 248 = 8·31, exactly 16 zero-sum triples (= its minimum atoms); for each atom all simple complement orderings enumerated (107,500,164 cycles in total); every conditioned normalized mean energy > 2/3, minimum 18660953/27833958 at C = {13,20,29}. Not an absorption counterexample: C = {1,4,26} into (15,6,24,20,17,9,29,28,13,12,23,21) via (1,6,4,26) gives vertices (0,15,16,22,26,21,14,3,20,29,27,24,6,18,10). (Basic facts and this ordering checked here, §143.)
+- Remaining obstruction (k ≥ 4): L_C > 2, ≥ 3 trace levels, no bipartite certificate, all adjacent-cut failure inequalities hold for every simple complement.
