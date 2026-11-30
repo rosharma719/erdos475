@@ -1843,3 +1843,22 @@ Scripts `experiments/certify/median_compression.py` (independent implementation 
 **Reach without translation (`median_reach.py`).** All strict-cut equal-size sets from {1..14}: when D < w_{m+1} the construction succeeds 2,193/2,193; when D ≥ w_{m+1} (the typical case, 349,953 sets) it succeeds only 51,056 times (14.6%). First failures: U = {1,2,5}, V = {1,3,4} (D = 4 ≥ w_{m+1} = 3). The dispersion hypothesis is therefore essential to the mechanism, not a proof artefact; the unconditional regime is a small fraction of balanced sets.
 
 **Status of the programme (2026-11-30).** Graham's conjecture (Erdős #475) is not proved here. Proved, checked classes: zero-sum sizes ≤ 9 at all primes (§105, SAT, no DRAT); |A \ (−A)| ≤ 4 (§109); two-positive sets (Theorem 47); half-mass systems (Theorem 69); sparse common-mass spectra (Theorem 65); localized/aligned absorption families (Theorems 61, 63); congruence-separated absorption (Theorems 84–85); concentrated equal-size sets (Theorem 93). Single sufficient statement: S* (§115), verified for all non-symmetric balanced sets with max |x| ≤ 13; no proof.
+
+## 122. Attempt on the three open steps (2026-11-30)
+
+**Inductive strengthenings of S\*** (`experiments/certify/sstar_invariants.py`, `sstar_I1prime.py`; non-symmetric balanced sets only; "first edge" = edge leaving vertex 0):
+
+| candidate | result |
+|---|---|
+| I1: every unmatched label can be the first edge | false from m = 4 ({4,1,2,−3,−4}, x = −3); 99 / 14,240 failures at m = 10 |
+| I2: every label can be the first edge | false (121 at m = 10) |
+| I3: every unmatched label can be the last edge | false (6,218 at m = 10) |
+| I1′: some unmatched label can be the first edge | true through m = 9; false at m = 10 (2 near-symmetric sets, e.g. {10,1,2,4..9,−3..−10}) |
+
+None of the natural anchor-on-an-unmatched-label invariants survives, so S* does not reduce to an induction of this form.
+
+**Median compression with unequal sign sizes.** Pure (+H, −L) pairing needs |U_H| = |V_L| and |V_H| = |U_L|, whose sum forces |U| = |V|; an extension needs blocks with uneven sign counts (new construction, not attempted).
+
+**Multi-median compression.** Not achieved; §121 shows the single-median mechanism succeeds on only 14.6% of high-dispersion sets.
+
+None of the three steps is completed; the conjecture remains open.

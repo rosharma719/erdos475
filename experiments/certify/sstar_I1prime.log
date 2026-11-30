@@ -1,0 +1,9 @@
+2 non-symmetric 0 I1' (some unmatched label first) fails 0 [] 0.0s
+3 non-symmetric 1 I1' (some unmatched label first) fails 0 [] 0.0s
+4 non-symmetric 5 I1' (some unmatched label first) fails 0 [] 0.0s
+5 non-symmetric 22 I1' (some unmatched label first) fails 0 [] 0.0s
+6 non-symmetric 86 I1' (some unmatched label first) fails 0 [] 0.0s
+7 non-symmetric 316 I1' (some unmatched label first) fails 0 [] 0.0s
+8 non-symmetric 1133 I1' (some unmatched label first) fails 0 [] 0.2s
+9 non-symmetric 4022 I1' (some unmatched label first) fails 0 [] 2.2s
+10 non-symmetric 14240 I1' (some unmatched label first) fails 2 [(10, 1, 2, 4, 5, 6, 7, 8, 9, -3, -4, -5, -6, -7, -8, -9, -10), (10, 3, 4, 5, 6, 7, 8, 9, -1, -2, -4, -5, -6, -7, -8, -9, -10)] 48.3s
