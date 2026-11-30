@@ -2313,3 +2313,14 @@ Digest: `research/reports/incoming/2026-11-30_AA_schur_quadratic.md`. Script `ex
   - Survival at each rank comes from coprimality of two or more such integers.
   - Heuristically, a prime p > n divides K "random" integers with probability ~p^{−K}, so the contents stay small. But this gives no proof mechanism.
   - The algebraic route has no structural invariant in sight; the uniform statement would need an arithmetic explanation of why these integers never share a large prime.
+
+## 159. Report AB: boundary jet identity; the certificate integers are not holonomic (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_AB_boundary_jet.md`. Script `experiments/linear_alternation/boundary_jet_check.py`, logs alongside.
+
+- **Trinomial identity:** PASS (k ≤ 11).
+- **Boundary jet formula (A₀ = I_k, (k + 1)A₁ = (k − 1)I_k + J_k):** PASS for n = 5..9.
+- **Ranks 17–18:** not rerun. Content 24 at rank 17 is consistent with no prime factor > 3.
+- **Growth.** log|A₀| grows quadratically in n (63 decimal digits at n = 18), so A₀ is not P-recursive. No linear recurrence with polynomial coefficients exists, which closes the test proposed in §158.
+- **The proposed ideal-inclusion induction** is equivalent to its own conclusion for principal ideals of Z.
+- **Conclusion for the algebraic route.** The obstruction is fully explicit: the gcd of two specific integers, I_k and J_k. These integers have quadratic-exponential size and large, structureless prime factors. No rank-to-rank identity is known, and the standard tools for structured sequences do not apply. Treat this line as stalled.

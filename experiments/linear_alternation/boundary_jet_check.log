@@ -1,0 +1,6 @@
+[(1)] trinomial identity for k = 1..11: True
+[(3)] n=5: A0 = +-I_k: True; (k+1)A1 = +-((k-1)I_k + J_k): True; common sign: True
+[(3)] n=6: A0 = +-I_k: True; (k+1)A1 = +-((k-1)I_k + J_k): True; common sign: True
+[(3)] n=7: A0 = +-I_k: True; (k+1)A1 = +-((k-1)I_k + J_k): True; common sign: True
+[(3)] n=8: A0 = +-I_k: True; (k+1)A1 = +-((k-1)I_k + J_k): True; common sign: True
+[(3)] n=9: A0 = +-I_k: True; (k+1)A1 = +-((k-1)I_k + J_k): True; common sign: True
