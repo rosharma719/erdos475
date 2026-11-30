@@ -1735,3 +1735,14 @@ Scripts `experiments/certify/signbal_checks.py`, `invfree_signbal.py`, plus the 
 **Own tests (option 1/2).** P⁺ (each positive label can leave the minimum vertex of some BW cycle) holds through m = 13 but is not closed under 1-switch merges (41 failures at m = 7). The joint k-run greedy sweep (searched order and run assignment, greedy within runs) succeeds on every set with k = 2, 3 positive labels through m = 12.
 
 Extension: inverse-free sign balancing also holds for m = 19 (3,590,021 sets, 0 failures). Deterministic greedy versions (no backtracking; choose largest / smallest / closest-to-0 admissible label) fail often (m = 14: 11,048 / 7,110 / 8,030 of 22,534; `greedy_signbal.py`): any proof must be an existence (exchange) argument, not analysis of a fixed greedy rule.
+
+## 113. Attempt on Theorem S (inverse-free sign balancing), 2026-11-30
+
+**Status: not proved.** Findings that constrain any proof:
+
+1. *Exact reformulation.* A = U ⊔ (−V), U ∩ V = ∅, ΣU = ΣV = T. For orders with prefix sums U_i, V_j the sign-balancing walk is the merge of the two prefix-sum lists (step in i iff U_i < V_j); visited states (i, j) have height U_i − V_j, and a collision is an interval of the U-order and an interval of the V-order with equal sums, both endpoints visited. S: some pair of orders has injective merge differences.
+2. *Evidence.* 0 failures through m = 21 (43,604,892 inverse-free balanced sets in total; 28,067,944 at m = 21; `invfree_signbal.py`, log `invfree_signbal_ext.log`).
+3. *Refuted proof routes.* Fixed greedy rules fail (§112). Local descent has bad local minima for every tested move set and potential (`signbal_landscape.py`): adjacent swaps / all transpositions × collision count / first-collision position — e.g. m = 9, 2,181 / 3,181 / 299 / 435 locally minimal non-solution states. So no "no bad local minima" exchange proof with these potentials.
+4. *Stronger statement found (S′).* Sort the sign class with fewer elements (V on ties); some order of the larger class then works, with the smaller class sorted ascending or descending: 0 failures through m = 17 (`signbal_smaller.py`). Descending alone fails only 6 times at m = 17 (465,774 sets), all with |U| = |V| = 4, e.g. {−10, −5, −4, −3, 1, 2, 7, 12}; ascending alone fails 78 times. Sorting the larger class, or the class containing max |x|, fails (`signbal_rule.py`).
+
+S′ reduces S to a one-sided problem: the smaller class's prefix sums are a fixed, monotone-gap point set, and only the larger class's order is chosen. This is the form to attack next (for example, by induction on the larger class, inserting its largest element).

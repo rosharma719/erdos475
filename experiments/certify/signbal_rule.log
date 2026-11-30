@@ -1,0 +1,13 @@
+3 1 failures: {'Vdesc': 0, 'Vasc': 0, 'Udesc': 0, 'Uasc': 0, 'sort-larger': 0, 'sort-smaller': 0, 'sort-nonmax-side': 0, 'sort-max-side': 0}
+4 2 failures: {'Vdesc': 0, 'Vasc': 0, 'Udesc': 0, 'Uasc': 0, 'sort-larger': 0, 'sort-smaller': 0, 'sort-nonmax-side': 0, 'sort-max-side': 0}
+5 4 failures: {'Vdesc': 0, 'Vasc': 0, 'Udesc': 0, 'Uasc': 0, 'sort-larger': 0, 'sort-smaller': 0, 'sort-nonmax-side': 0, 'sort-max-side': 0}
+6 10 failures: {'Vdesc': 0, 'Vasc': 0, 'Udesc': 0, 'Uasc': 0, 'sort-larger': 0, 'sort-smaller': 0, 'sort-nonmax-side': 0, 'sort-max-side': 0}
+7 26 failures: {'Vdesc': 0, 'Vasc': 4, 'Udesc': 0, 'Uasc': 0, 'sort-larger': 0, 'sort-smaller': 0, 'sort-nonmax-side': 0, 'sort-max-side': 0}
+8 65 failures: {'Vdesc': 1, 'Vasc': 5, 'Udesc': 1, 'Uasc': 0, 'sort-larger': 0, 'sort-smaller': 0, 'sort-nonmax-side': 0, 'sort-max-side': 0}
+9 165 failures: {'Vdesc': 5, 'Vasc': 24, 'Udesc': 1, 'Uasc': 1, 'sort-larger': 5, 'sort-smaller': 0, 'sort-nonmax-side': 4, 'sort-max-side': 1}
+10 435 failures: {'Vdesc': 10, 'Vasc': 34, 'Udesc': 4, 'Uasc': 5, 'sort-larger': 7, 'sort-smaller': 0, 'sort-nonmax-side': 5, 'sort-max-side': 2}
+11 1159 failures: {'Vdesc': 33, 'Vasc': 101, 'Udesc': 7, 'Uasc': 8, 'sort-larger': 24, 'sort-smaller': 0, 'sort-nonmax-side': 22, 'sort-max-side': 2}
+12 3088 failures: {'Vdesc': 87, 'Vasc': 166, 'Udesc': 18, 'Uasc': 21, 'sort-larger': 53, 'sort-smaller': 0, 'sort-nonmax-side': 45, 'sort-max-side': 8}
+13 8301 failures: {'Vdesc': 210, 'Vasc': 345, 'Udesc': 53, 'Uasc': 41, 'sort-larger': 113, 'sort-smaller': 0, 'sort-nonmax-side': 97, 'sort-max-side': 16}
+14 22534 failures: {'Vdesc': 400, 'Vasc': 592, 'Udesc': 114, 'Uasc': 76, 'sort-larger': 214, 'sort-smaller': 0, 'sort-nonmax-side': 183, 'sort-max-side': 31}
+15 61550 failures: {'Vdesc': 1277, 'Vasc': 1438, 'Udesc': 268, 'Uasc': 138, 'sort-larger': 589, 'sort-smaller': 0, 'sort-nonmax-side': 529, 'sort-max-side': 60}
