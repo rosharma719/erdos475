@@ -1,0 +1,12 @@
+[G] n=4: GB {u^j h_(n-1-j)} correct: True; deg K_n=2; (deg, dim ker t, dim (K)_d) nonzero: [(2, 1, 1), (4, 1, 1)]; all equal: True; K_n mod u divisible: t**2
+[G] n=5: GB {u^j h_(n-1-j)} correct: True; deg K_n=4; (deg, dim ker t, dim (K)_d) nonzero: [(4, 1, 1), (6, 1, 1)]; all equal: True; K_n mod u divisible: 0
+[G] n=6: GB {u^j h_(n-1-j)} correct: True; deg K_n=4; (deg, dim ker t, dim (K)_d) nonzero: [(4, 1, 1), (6, 1, 1), (8, 1, 1)]; all equal: True; K_n mod u divisible: t**4
+[G] n=7: GB {u^j h_(n-1-j)} correct: True; deg K_n=6; (deg, dim ker t, dim (K)_d) nonzero: [(6, 1, 1), (8, 1, 1), (10, 1, 1)]; all equal: True; K_n mod u divisible: 0
+[G] n=8: GB {u^j h_(n-1-j)} correct: True; deg K_n=6; (deg, dim ker t, dim (K)_d) nonzero: [(6, 1, 1), (8, 1, 1), (10, 1, 1), (12, 1, 1)]; all equal: True; K_n mod u divisible: t**6
+[G] n=9: GB {u^j h_(n-1-j)} correct: True; deg K_n=8; (deg, dim ker t, dim (K)_d) nonzero: [(8, 1, 1), (10, 1, 1), (12, 1, 1), (14, 1, 1)]; all equal: True; K_n mod u divisible: 0
+[B] m=3: cont(Q_m)=1, cont(B_m)=1, cont(t B_m)=1
+[B] m=4: cont(Q_m)=1, cont(B_m)=2, cont(t B_m)=2
+[B] m=5: cont(Q_m)=1, cont(B_m)=1, cont(t B_m)=2
+[B] m=6: cont(Q_m)=2, cont(B_m)=2, cont(t B_m)=2
+[B] m=7: cont(Q_m)=2, cont(B_m)=2, cont(t B_m)=6
+[B] m=8: cont(Q_m)=2, cont(B_m)=2, cont(t B_m)=6

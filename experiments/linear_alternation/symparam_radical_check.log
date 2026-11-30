@@ -1,0 +1,12 @@
+n=4: 4 nonzero Artin coefficients c_beta(E)
+   point {a,a,-a,-a}: E = [-2*a**2, 0, a**4], all c_beta vanish: False
+   point {1,2,-1,-2}: E = [-5, 0, 4], all c_beta vanish: False
+n=5: 35 nonzero Artin coefficients c_beta(E)
+   point {a,a,a,-a,-2a}: E = [-4*a**2, -2*a**3, 3*a**4, 2*a**5], all c_beta vanish: False
+   point {a,a,-a,-a,0}?skip: E = [-17, -12, 52, 48], all c_beta vanish: False
+[rad] n=4 char 0: E_4 in rad(C_4): True; 1 in C_4: True; C_4 GB size 1
+[rad] n=4 mod 5: E_4 in rad(C_4): True; 1 in C_4: True; C_4 GB size 1
+[rad] n=4 mod 7: E_4 in rad(C_4): True; 1 in C_4: True; C_4 GB size 1
+[rad] n=5 char 0: E_5 in rad(C_5): True; 1 in C_5: True; C_5 GB size 1
+[rad] n=5 mod 7: E_5 in rad(C_5): True; 1 in C_5: True; C_5 GB size 1
+[rad] n=5 mod 11: E_5 in rad(C_5): True; 1 in C_5: True; C_5 GB size 1

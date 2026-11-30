@@ -2200,3 +2200,18 @@ Digest: `research/reports/incoming/2026-11-30_P_balanced_greedy_degree3.md`. Scr
 - **M1 (balancing):** exactly doubly stochastic, spectral norm preserved; the [1/2, 3/2] ratio holds within the small-τ hypothesis.
 - **M2, M3, M6:** not audited.
 - **Reading.** p₀ = C α⁻⁸⁰ ε⁻³³⁶ is polynomial, but still about 10⁴¹⁶ at α = ε = 0.1. This line still cannot close the all-primes problem (§147, §149). The asymptotic architecture is now complete up to audit and should be frozen.
+
+## 151. Reports Q, R: merged-edge annihilator, boundary certificates, symmetric-parameter ideal (local checks)
+
+Digests: `research/reports/incoming/2026-11-30_Q_annihilator_boundary.md` and `…_R_symmetric_parameter_ideal.md`. Scripts in `experiments/linear_alternation/`: `boundary_annihilator_check.py`, `axis_witness_check.py`, `symparam_radical_check.py`, each with a log.
+
+- **Ann_{G_n}(t) = (K_n): PASS** (dimension match in every degree, n = 4..9). The kernel lives only in even degrees ≥ n − 2. K_n ∈ uG_n exactly when n is odd.
+- **Split Gröbner basis {u^j h_{n−1−j}}: PASS**, n = 4..9.
+- **Boundary contents (cont Q_m, cont B_m, cont tB_m), m = 3..8:** (1,1,1), (1,2,2), (1,1,2), (2,2,2), (2,2,6), (2,2,6). This reproduces the report exactly, so the boundary criterion certifies Q_n ≠ 0 mod every p > 3 for n = 4..9.
+- **Boundary-criterion logic:** checked by hand. It is a genuine sufficient condition, strictly weaker than the full statement Q_n ≠ 0, and lives entirely in R_{n−1}.
+- **Coordinate-axis witnesses (N2):** 731/731.
+- **Radical target:** E_n ∈ √𝔠_n holds for n = 4, 5, but trivially, since γ_n = 1. Multiset points are not in V(𝔠_n).
+- **Reading.**
+  - Route A (a uniform bound on cont B_m) is the first sufficient criterion that is not equivalent to the full problem.
+  - The recurrence B^{(j+1)} = (S_{j+1} − t)B^{(j)} − U^{(j)} gives B_m as a sum of products Q_m · Π(S_i − t) · Π S_k. Its content is the concrete target.
+  - Next: cont B_9 (rank 10), and a test of whether a single fixed Artin coordinate of B_m stays a unit (2-power) across m.
