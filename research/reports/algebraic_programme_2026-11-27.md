@@ -2229,3 +2229,5 @@ Digest: `research/reports/incoming/2026-11-30_S_boundary_packets.md`. Scripts `e
 - **Pattern scan:** no simple cubic marker stays a unit across m = 5..9. Individual coordinates carry the same large primes as the old linear packet (17, 73, …). Route A therefore has the same structure as the original CN packet: survival comes from a gcd across markers, not from any single coordinate.
 - **Coverage:** the rank 9–12 certificates confirm, but do not extend, the coverage already recorded (linear packet through m = 14).
 - **Reading.** Theorem 4 and report L's Theorem 6 both show that any proof must use the product structure of Q_m. The uniform statement still missing is a gcd/saturation theorem for an explicit integer packet. This is the same type of statement that has resisted every reformulation since §19.
+
+**§152 update (rank 11).** m = 10 done: 220 cubic markers (208 nonzero), cont B_10 = 1 and cont T_10 = 1, matching the report's rank-11 row. Rank 12 (m = 11) was not rerun.

@@ -24,7 +24,7 @@ Status: received. Checked locally (see below). Not a proof.
 7. **Target.** A uniform bound on the quadratic/cubic boundary-packet gcd.
 
 ## Local checks (`experiments/linear_alternation/alternation_packet_check.py`, `packet_pattern_scan.py`, logs)
-- **Alternation method:** exact via CRT over 31-bit primes. For m = 4..9 it reproduces the Artin-basis contents of §151 exactly. cont B: 2, 1, 2, 2, 2, 1; cont T: 2, 2, 2, 6, 6, 1. m = 10 (rank 11): see log.
+- **Alternation method:** exact via CRT over 31-bit primes. For m = 4..9 it reproduces the Artin-basis contents of §151 exactly. cont B: 2, 1, 2, 2, 2, 1; cont T: 2, 2, 2, 6, 6, 1. m = 10 (rank 11): cont B = cont T = 1, matching the report.
 - **Alt(Δ(S)) = 0** at the test point for m = 3..7. **dim (R_10)₃ = 155.**
 - **Theorem 3 identity:** checked by hand (W₀ = (−1)^{m−1} t H(0), W₁ = (−1)^{m−2} t H(t)).
 - **Pattern scan of individual cubic markers (m = 5..9).** No simple marker shape stays a unit. Coordinates carry large primes, e.g. t²x₂: 2, −68 = −2²·17, −2628 = −2²·3²·73, 2⁷·3·5·239, …
