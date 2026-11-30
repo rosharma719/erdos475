@@ -1608,3 +1608,9 @@ Script: `experiments/certify/minimal_cover_rank.py` (CaDiCaL enumeration of cove
 An inclusion-minimal covering family has no proper covering subfamily, so a full-rank one has no rank-deficient covering subfamily. Hence "every covering family contains a rank-deficient covering subfamily" is false as a statement about abstract split families. The conjecture can only hold through arithmetic: for a minimal counterexample at p, Theorem 17 forces every covering subfamily H to have full rank with p dividing every maximal minor of M_H, so a proof must show that no covering family whose maximal minors share a prime factor p admits a mod-p realisation by distinct nonzero labels. That is equivalent to Graham's conjecture itself (minimal-counterexample form), not a weakening.
 
 **Status.** The full-rank theorem (§103) stands as a strong necessary condition; "closing" the rank-deficient cover conjecture is the whole problem.
+
+## 105. R(9) = 2 (own computation, 2026-11-30)
+
+Script: `experiments/certify/r9_k2.py` (n = 9: 246 split variables, 20160 covering clauses, 3339 forcing-pair exclusions, lower-shadow packing as at-most-one constraints, which are implied by the pair exclusions and so sound). Kissat 4.0.4: UNSAT in 2071 s (CaDiCaL run stopped once Kissat finished).
+
+Hence every covering family of splits of a 9-element set contains a forcing pair, so R(9) = 2. Sequence so far: R(5..9) = 2, 2, 3, 2, 2. By the sharpened transfer theorem (§97, Theorem 1: pair certificates have clearing denominator 1), every zero-sum set of size 9 in every F_p (indeed in every abelian group) has a valid cyclic ordering; this is an independent certificate for n = 9. Caveat: the UNSAT result is a solver verdict without a stored DRAT proof; a proof-logging rerun would make it independently checkable.
