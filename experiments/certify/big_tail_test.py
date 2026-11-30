@@ -164,6 +164,14 @@ def prefix_dfs(Plist, d, h, SR, Fset, p, Rlist, stats):
                 return r
         if not moved:
             stats["ext_dead" if ext_block else "int_dead"] += 1
+            if not ext_block:
+                # also blocked for R-labels? (all remaining B-labels collide internally)
+                allB = all((vis >> ((x + b) % p)) & 1 for b in Rlist)
+                stats["int_dead_allB" if allB else "int_dead_Ponly"] += 1
+                if "int_ex" not in stats.__dict__:
+                    stats.__dict__["int_ex"] = dict(pref=list(pref), rest=list(rest), x=x,
+                        R=list(Rlist), F=sorted(Fset), allB=allB,
+                        vis=[v for v in range(p) if vis >> v & 1])
         return None
     if d in Fset:
         return None
@@ -277,8 +285,9 @@ def analyse_E(A, C, p, w, Emin):
                 else:
                     triples.append(None)
                     triples[-1] = ("bad", Plist, d, h, S, Fset, Rlist, co)
-    for kk in ("int_dead", "ext_dead", "iiifail", "tailfail"):
+    for kk in ("int_dead", "ext_dead", "iiifail", "tailfail", "int_dead_allB", "int_dead_Ponly"):
         res[kk] = stats[kk]
+    res["int_ex"] = stats.__dict__.get("int_ex")
     if res["success"]:
         rng = random.Random(hash((A, C)) & 0xffffffff)
         Plist, d, h, S, Fset, Rlist, co = wit_triple
@@ -434,10 +443,34 @@ def main():
     log("")
     log(f"BIG-TAIL CONSTRUCTION FAILURES: {len(fails)}; by (p,k,m):",
         sorted(Counter((p, r['k'], r['m']) for p, r in fails).items()))
+    log("  failures: #admissible R dist:", sorted(Counter(r['nR'] for p, r in fails).items()),
+        " zmax dist:", sorted(Counter(r['zmax'] for p, r in fails).items()))
+    log("  failures with NO purely-internal dead-end node anywhere in the DFS:",
+        sum(1 for p, r in fails if r['int_dead'] == 0),
+        "; with no dead-end node at all (every complete prefix killed by (iii)):",
+        sum(1 for p, r in fails if r['int_dead'] == 0 and r['ext_dead'] == 0),
+        "; with zero (iii)-passing leaves and zero tail failures:",
+        sum(1 for p, r in fails if r['tailfail'] == 0))
     for p, r in fails[:25]:
         log(f"  p={p} A={r['A']} C={r['C']} k={r['k']} m={r['m']} zmax={r['zmax']} "
             f"#admissible R={r['nR']} triples={r['n_triples']} dead int/ext={r['int_dead']}/{r['ext_dead']} "
             f"iii-fail={r['iiifail']} tail-fail={r['tailfail']}")
+
+    # internal dead ends in exhaustive prefix DFS
+    log("")
+    ia = sum(r.get("int_dead_allB", 0) for _, r in allres)
+    ip = sum(r.get("int_dead_Ponly", 0) for _, r in allres)
+    log(f"PURELY-INTERNAL DEAD-END NODES in prefix DFS (applicable instances): total={ia+ip}; "
+        f"all remaining B-labels (P and R) collide = {ia}; only remaining P-labels collide "
+        f"(some R-label free) = {ip}")
+    log("  by (p,k,m):", sorted(Counter((p, r['k'], r['m']) for p, r in allres if r.get('int_dead', 0)).items()))
+    exs = sorted([(p, r) for p, r in allres if r.get("int_ex")], key=lambda x: (x[0], len(x[1]['A']), x[1]['A']))
+    for p, r in exs[:6]:
+        e = r["int_ex"]
+        l = len(e["rest"]) + len(e["R"])
+        log(f"  ex p={p} A={r['A']} C={r['C']} k={r['k']} m={r['m']} R={e['R']} prefix={e['pref']} "
+            f"x={e['x']} remainingP={e['rest']} labels_left l={l} (2l={2*l} vs m-k+2={r['m']-r['k']+2}) "
+            f"visited={e['vis']} F={e['F']} allB_blocked={e['allB']}")
 
     # greedy failures
     gfa = [(p, r) for p, r in allres if r["success"] and not r["greedy_a"]]

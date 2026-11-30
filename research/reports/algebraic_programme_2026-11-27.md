@@ -2056,3 +2056,11 @@ Script `experiments/certify/window_counterex_verify.py`; log alongside. All PASS
 - p = 23, A = {1,2,3,7,8,10,11,14,17,19}: inverse-free, minimum atoms exactly the five triples; deleting any one leaves two intersecting minimum atoms; endpoint minima 24, 24, 26, 26, 24 (window lemma fails); certificate valid (C-order (3,1,19), d = 10), final ordering simple.
 - p = 101 Theorem 153 example: C = {13, 88} the unique minimum atom; the window trap and exact-spectrum set {84,89,90,92,93,98} confirmed; no window-valid prefix from 2 exists; prefix (2,1,−5,−11,−7) satisfies Theorem 148; final ordering simple.
 - Theorem 154 (extendible endpoints): 24,340 split-breaking prefixes, 0 violations; proof checked. Theorem 149 (tail shortening): proof checked; 14,084 extensions, 0 failures.
+
+## 139. Dead-end counterexamples (subagent verification)
+
+Script `experiments/certify/deadend_counterex_verify.py`; log alongside. All PASS.
+- p = 29: C = {14,18,26} is a minimum zero-sum subset (k = 3) but not unique (12 zero-sum triples in A); B non-atomic (34 proper zero-sum subsets); F = {15,23,26} non-AP; both dead-end remaining sets confirmed (purely internal); the six-ordering table (5,4,5,3,2,2) reproduced.
+- p = 43: C = {7,39,40} a minimum zero-sum subset (21 zero-sum triples in A); F = {3,26,39} from the unique C-order (39,7,40) with d = 23; children 21 and 31 are purely internal dead ends, children 6, 16, 26 are not. A is rearrangeable, and ABS still succeeds at d = 23 for all six C-orderings, e.g. (23,6,9,10,11,14,19,13,16,21,31,26,25,42,35) avoids F.
+- p = 11: F = {6,8} from C-order (8,3), d = 9; both legal children of prefix (9,1,4,10) are purely internal dead ends.
+- Depth bounds: (a) ≤ max(0, t−k+2) colliding labels — 0 violations, attained at 3,724 nodes; (b) m ≥ 3ℓ + k − 6 (m = |B|) — 0 violations in 17,475 + 2,518 occurrences (only ℓ = 3–4, k = 2–3 arose).

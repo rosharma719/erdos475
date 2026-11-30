@@ -1,0 +1,202 @@
+big_tail_test: primes [13, 17, 19, 23]
+p=13: 70 non-degenerate (A,C) orbit-instances, 0.0s
+p=17: 589 non-degenerate (A,C) orbit-instances, 0.1s
+p=19: 1978 non-degenerate (A,C) orbit-instances, 0.4s
+p=23: 24183 non-degenerate (A,C) orbit-instances, 9.4s
+
+TASK 1: zmax(B) distribution by (p,m)  [counts per (A-orbit rep, C)]
+  big = #instances with zmax > (m-k+2)/2
+  p=13 m= 2 inst=    6 k-dist={2: 6} zmax-dist={1: 6} big=0
+  p=13 m= 3 inst=    6 k-dist={2: 4, 3: 2} zmax-dist={2: 6} big=6
+  p=13 m= 4 inst=   16 k-dist={2: 16} zmax-dist={2: 12, 3: 4} big=4
+  p=13 m= 5 inst=    9 k-dist={2: 9} zmax-dist={3: 8, 4: 1} big=9
+  p=13 m= 6 inst=   16 k-dist={2: 16} zmax-dist={3: 12, 4: 4} big=4
+  p=13 m= 7 inst=    6 k-dist={2: 6} zmax-dist={4: 6} big=6
+  p=13 m= 8 inst=    5 k-dist={2: 5} zmax-dist={4: 5} big=0
+  p=13 m=10 inst=    6 k-dist={2: 6} zmax-dist={4: 6} big=0
+  p=17 m= 2 inst=    8 k-dist={2: 8} zmax-dist={1: 8} big=0
+  p=17 m= 3 inst=   20 k-dist={2: 10, 3: 10} zmax-dist={2: 20} big=20
+  p=17 m= 4 inst=   53 k-dist={2: 41, 3: 12} zmax-dist={2: 21, 3: 32} big=32
+  p=17 m= 5 inst=   62 k-dist={2: 58, 3: 4} zmax-dist={3: 40, 4: 22} big=62
+  p=17 m= 6 inst=  112 k-dist={2: 112} zmax-dist={3: 40, 4: 70, 5: 2} big=72
+  p=17 m= 7 inst=  100 k-dist={2: 100} zmax-dist={4: 66, 5: 34} big=100
+  p=17 m= 8 inst=  107 k-dist={2: 107} zmax-dist={4: 39, 5: 68} big=68
+  p=17 m= 9 inst=   58 k-dist={2: 58} zmax-dist={5: 58} big=58
+  p=17 m=10 inst=   44 k-dist={2: 44} zmax-dist={5: 44} big=0
+  p=17 m=11 inst=   10 k-dist={2: 10} zmax-dist={5: 10} big=0
+  p=17 m=12 inst=    7 k-dist={2: 7} zmax-dist={5: 7} big=0
+  p=17 m=14 inst=    8 k-dist={2: 8} zmax-dist={5: 8} big=0
+  p=19 m= 2 inst=    8 k-dist={2: 8} zmax-dist={1: 8} big=0
+  p=19 m= 3 inst=   38 k-dist={2: 14, 3: 24} zmax-dist={2: 38} big=38
+  p=19 m= 4 inst=  101 k-dist={2: 65, 3: 36} zmax-dist={2: 30, 3: 71} big=71
+  p=19 m= 5 inst=  138 k-dist={2: 114, 3: 24} zmax-dist={3: 70, 4: 68} big=138
+  p=19 m= 6 inst=  254 k-dist={2: 240, 3: 14} zmax-dist={3: 56, 4: 184, 5: 14} big=198
+  p=19 m= 7 inst=  304 k-dist={2: 304} zmax-dist={4: 156, 5: 148} big=304
+  p=19 m= 8 inst=  375 k-dist={2: 375} zmax-dist={4: 76, 5: 299} big=299
+  p=19 m= 9 inst=  300 k-dist={2: 300} zmax-dist={5: 300} big=300
+  p=19 m=10 inst=  248 k-dist={2: 248} zmax-dist={5: 248} big=0
+  p=19 m=11 inst=  114 k-dist={2: 114} zmax-dist={5: 114} big=0
+  p=19 m=12 inst=   63 k-dist={2: 63} zmax-dist={5: 63} big=0
+  p=19 m=13 inst=   18 k-dist={2: 18} zmax-dist={5: 18} big=0
+  p=19 m=14 inst=    8 k-dist={2: 8} zmax-dist={5: 8} big=0
+  p=19 m=16 inst=    9 k-dist={2: 9} zmax-dist={5: 9} big=0
+  p=23 m= 2 inst=   10 k-dist={2: 10} zmax-dist={1: 10} big=0
+  p=23 m= 3 inst=   88 k-dist={2: 24, 3: 64} zmax-dist={2: 88} big=88
+  p=23 m= 4 inst=  299 k-dist={2: 129, 3: 170} zmax-dist={2: 45, 3: 254} big=254
+  p=23 m= 5 inst=  568 k-dist={2: 336, 3: 232} zmax-dist={3: 168, 4: 400} big=568
+  p=23 m= 6 inst= 1126 k-dist={2: 904, 3: 222} zmax-dist={3: 120, 4: 784, 5: 222} big=1006
+  p=23 m= 7 inst= 1816 k-dist={2: 1684, 3: 132} zmax-dist={4: 534, 5: 1282} big=1816
+  p=23 m= 8 inst= 2889 k-dist={2: 2845, 3: 44} zmax-dist={4: 220, 5: 2321, 6: 348} big=2669
+  p=23 m= 9 inst= 3650 k-dist={2: 3650} zmax-dist={5: 2359, 6: 1291} big=3650
+  p=23 m=10 inst= 4144 k-dist={2: 4144} zmax-dist={5: 1683, 6: 2461} big=2461
+  p=23 m=11 inst= 3650 k-dist={2: 3650} zmax-dist={5: 588, 6: 3062} big=3062
+  p=23 m=12 inst= 2845 k-dist={2: 2845} zmax-dist={5: 169, 6: 2676} big=0
+  p=23 m=13 inst= 1684 k-dist={2: 1684} zmax-dist={6: 1684} big=0
+  p=23 m=14 inst=  904 k-dist={2: 904} zmax-dist={5: 4, 6: 900} big=0
+  p=23 m=15 inst=  336 k-dist={2: 336} zmax-dist={6: 336} big=0
+  p=23 m=16 inst=  129 k-dist={2: 129} zmax-dist={6: 129} big=0
+  p=23 m=17 inst=   24 k-dist={2: 24} zmax-dist={6: 24} big=0
+  p=23 m=18 inst=   10 k-dist={2: 10} zmax-dist={6: 10} big=0
+  p=23 m=20 inst=   11 k-dist={2: 11} zmax-dist={6: 11} big=0
+
+TASKS 2-4 by (p,m): inst | big (zmax>(m-k+2)/2) | applic (exists R with |E_B(R)|>=2) | success | FAIL | greedy(a) witness-triple ok | greedy(b) random-triple ok | DFS dead-end nodes int/ext, (iii)-fail leaves, tail-fail leaves
+  p=13 m= 2 inst=    6 big=0
+  p=13 m= 3 inst=    6 big=   6 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=13 m= 4 inst=   16 big=   4 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=13 m= 5 inst=    9 big=   9 applic=   1 success=   1 FAIL=  0 greedyA=   1 greedyB=   1 dead int/ext=0/6 iii=0 tail=0
+  p=13 m= 6 inst=   16 big=   4 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=13 m= 7 inst=    6 big=   6 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=13 m= 8 inst=    5 big=0
+  p=13 m=10 inst=    6 big=0
+  p=17 m= 2 inst=    8 big=0
+  p=17 m= 3 inst=   20 big=  20 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=17 m= 4 inst=   53 big=  32 applic=  12 success=  12 FAIL=  0 greedyA=  12 greedyB=  12 dead int/ext=0/192 iii=0 tail=0
+  p=17 m= 5 inst=   62 big=  62 applic=  22 success=  22 FAIL=  0 greedyA=  22 greedyB=  22 dead int/ext=0/162 iii=0 tail=6
+  p=17 m= 6 inst=  112 big=  72 applic=   2 success=   2 FAIL=  0 greedyA=   2 greedyB=   2 dead int/ext=0/12 iii=0 tail=0
+  p=17 m= 7 inst=  100 big= 100 applic=  12 success=  12 FAIL=  0 greedyA=  12 greedyB=  12 dead int/ext=0/110 iii=231 tail=0
+  p=17 m= 8 inst=  107 big=  68 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=17 m= 9 inst=   58 big=  58 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=17 m=10 inst=   44 big=0
+  p=17 m=11 inst=   10 big=0
+  p=17 m=12 inst=    7 big=0
+  p=17 m=14 inst=    8 big=0
+  p=19 m= 2 inst=    8 big=0
+  p=19 m= 3 inst=   38 big=  38 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=19 m= 4 inst=  101 big=  71 applic=  36 success=  36 FAIL=  0 greedyA=  36 greedyB=  36 dead int/ext=0/480 iii=0 tail=0
+  p=19 m= 5 inst=  138 big= 138 applic=  68 success=  68 FAIL=  0 greedyA=  68 greedyB=  68 dead int/ext=0/616 iii=0 tail=18
+  p=19 m= 6 inst=  254 big= 198 applic=  26 success=  26 FAIL=  0 greedyA=  26 greedyB=  26 dead int/ext=0/2124 iii=2911 tail=11
+  p=19 m= 7 inst=  304 big= 304 applic=  78 success=  78 FAIL=  0 greedyA=  78 greedyB=  78 dead int/ext=113/806 iii=2166 tail=0
+  p=19 m= 8 inst=  375 big= 299 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=19 m= 9 inst=  300 big= 300 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=19 m=10 inst=  248 big=0
+  p=19 m=11 inst=  114 big=0
+  p=19 m=12 inst=   63 big=0
+  p=19 m=13 inst=   18 big=0
+  p=19 m=14 inst=    8 big=0
+  p=19 m=16 inst=    9 big=0
+  p=23 m= 2 inst=   10 big=0
+  p=23 m= 3 inst=   88 big=  88 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=23 m= 4 inst=  299 big= 254 applic= 170 success= 170 FAIL=  0 greedyA= 170 greedyB= 170 dead int/ext=0/1680 iii=0 tail=0
+  p=23 m= 5 inst=  568 big= 568 applic= 400 success= 400 FAIL=  0 greedyA= 400 greedyB= 400 dead int/ext=0/3916 iii=0 tail=66
+  p=23 m= 6 inst= 1126 big=1006 applic= 342 success= 342 FAIL=  0 greedyA= 342 greedyB= 342 dead int/ext=0/29058 iii=31028 tail=159
+  p=23 m= 7 inst= 1816 big=1816 applic= 961 success= 961 FAIL=  0 greedyA= 961 greedyB= 961 dead int/ext=2554/20356 iii=60600 tail=0
+  p=23 m= 8 inst= 2889 big=2669 applic= 104 success= 104 FAIL=  0 greedyA= 104 greedyB=  91 dead int/ext=6536/26446 iii=81367 tail=0
+  p=23 m= 9 inst= 3650 big=3650 applic= 213 success=  56 FAIL=157 greedyA=  56 greedyB=  51 dead int/ext=970/1925 iii=11827 tail=0
+  p=23 m=10 inst= 4144 big=2461 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=23 m=11 inst= 3650 big=3062 applic=   0 success=   0 FAIL=  0 greedyA=   0 greedyB=   0 dead int/ext=0/0 iii=0 tail=0
+  p=23 m=12 inst= 2845 big=0
+  p=23 m=13 inst= 1684 big=0
+  p=23 m=14 inst=  904 big=0
+  p=23 m=15 inst=  336 big=0
+  p=23 m=16 inst=  129 big=0
+  p=23 m=17 inst=   24 big=0
+  p=23 m=18 inst=   10 big=0
+  p=23 m=20 inst=   11 big=0
+
+TOTALS per p:
+  p=13: inst=70 big=29 applic=1 success=1 FAIL=0 greedyA=1 greedyB=1 DFS dead-end nodes int=0 ext=6 iii-fail=0 tail-fail=0
+  p=17: inst=589 big=412 applic=48 success=48 FAIL=0 greedyA=48 greedyB=48 DFS dead-end nodes int=0 ext=476 iii-fail=231 tail-fail=6
+  p=19: inst=1978 big=1348 applic=208 success=208 FAIL=0 greedyA=208 greedyB=208 DFS dead-end nodes int=113 ext=4026 iii-fail=5077 tail-fail=29
+  p=23: inst=24183 big=15574 applic=2190 success=2033 FAIL=157 greedyA=2033 greedyB=2015 DFS dead-end nodes int=10060 ext=83381 iii-fail=184822 tail-fail=225
+
+Weighted (by A-orbit size) totals:
+  p=13: inst=494 big=308 applic=12 success=12 FAIL=0
+  p=17: inst=8152 big=6592 applic=768 success=768 FAIL=0
+  p=19: inst=32673 big=24024 applic=3624 success=3624 FAIL=0
+  p=23: inst=520333 big=342408 applic=47960 success=44506 FAIL=3454
+
+big but NOT applicable (every big zsf R has |E_B(R)|<2): 14916; by (p,k,m): [((13, 2, 3), 4), ((13, 2, 4), 4), ((13, 2, 5), 8), ((13, 2, 6), 4), ((13, 2, 7), 6), ((13, 3, 3), 2), ((17, 2, 3), 10), ((17, 2, 4), 20), ((17, 2, 5), 40), ((17, 2, 6), 70), ((17, 2, 7), 88), ((17, 2, 8), 68), ((17, 2, 9), 58), ((17, 3, 3), 10), ((19, 2, 3), 14), ((19, 2, 4), 35), ((19, 2, 5), 70), ((19, 2, 6), 172), ((19, 2, 7), 226), ((19, 2, 8), 299), ((19, 2, 9), 300), ((19, 3, 3), 24), ((23, 2, 3), 24), ((23, 2, 4), 84), ((23, 2, 5), 168), ((23, 2, 6), 664), ((23, 2, 7), 839), ((23, 2, 8), 2565), ((23, 2, 9), 3437), ((23, 2, 10), 2461), ((23, 2, 11), 3062), ((23, 3, 3), 64), ((23, 3, 7), 16)]
+  max |E_B(R)| over big zsf R, distribution by (p,m): [((13, 3, 0), 6), ((13, 4, 0), 4), ((13, 5, 0), 8), ((13, 6, 0), 4), ((13, 7, 0), 6), ((17, 3, 0), 20), ((17, 4, 0), 20), ((17, 5, 0), 40), ((17, 6, 0), 70), ((17, 7, 0), 66), ((17, 7, 1), 22), ((17, 8, 0), 68), ((17, 9, 0), 58), ((19, 3, 0), 38), ((19, 4, 0), 35), ((19, 5, 0), 70), ((19, 6, 0), 172), ((19, 7, 0), 156), ((19, 7, 1), 70), ((19, 8, 0), 299), ((19, 9, 0), 300), ((23, 3, 0), 88), ((23, 4, 0), 84), ((23, 5, 0), 168), ((23, 6, 0), 664), ((23, 7, 0), 534), ((23, 7, 1), 321), ((23, 8, 0), 2293), ((23, 8, 1), 272), ((23, 9, 0), 2359), ((23, 9, 1), 1078), ((23, 10, 0), 2461), ((23, 11, 0), 3062)]
+  structurally impossible (m - floor((m-k+2)/2) - 1 < 2, i.e. B\R too small to hold d plus 2 extenders): 1491
+  E-RELAXED (drop |E_B(R)|>=2): applicable=14916 success=295 FAIL=14621 internal dead-end nodes=439415
+  E-relaxed by (p,m):  [((13, 3, True), 6), ((13, 4, True), 4), ((13, 5, False), 8), ((13, 6, False), 4), ((13, 7, False), 6), ((17, 3, True), 20), ((17, 4, True), 20), ((17, 5, False), 40), ((17, 6, False), 70), ((17, 7, False), 88), ((17, 8, False), 68), ((17, 9, False), 58), ((19, 3, True), 38), ((19, 4, True), 35), ((19, 5, False), 70), ((19, 6, False), 172), ((19, 7, False), 226), ((19, 8, False), 299), ((19, 9, False), 300), ((23, 3, True), 88), ((23, 4, True), 84), ((23, 5, False), 168), ((23, 6, False), 664), ((23, 7, False), 855), ((23, 8, False), 2565), ((23, 9, False), 3437), ((23, 10, False), 2461), ((23, 11, False), 3062)]
+   E-relaxed FAIL p=13 A=(1, 2, 3, 4, 6, 11, 12) C=(1, 12) k=2 m=5 zmax=3
+   E-relaxed FAIL p=13 A=(1, 2, 3, 4, 6, 11, 12) C=(2, 11) k=2 m=5 zmax=3
+   E-relaxed FAIL p=13 A=(1, 2, 3, 4, 7, 10, 12) C=(1, 12) k=2 m=5 zmax=3
+   E-relaxed FAIL p=13 A=(1, 2, 3, 4, 7, 10, 12) C=(3, 10) k=2 m=5 zmax=3
+   E-relaxed FAIL p=13 A=(1, 2, 3, 4, 8, 10, 11) C=(2, 11) k=2 m=5 zmax=3
+   E-relaxed FAIL p=13 A=(1, 2, 3, 4, 8, 10, 11) C=(3, 10) k=2 m=5 zmax=3
+   E-relaxed FAIL p=13 A=(1, 2, 3, 5, 6, 10, 12) C=(1, 12) k=2 m=5 zmax=3
+   E-relaxed FAIL p=13 A=(1, 2, 3, 5, 6, 10, 12) C=(3, 10) k=2 m=5 zmax=3
+   E-relaxed FAIL p=13 A=(1, 2, 3, 4, 5, 6, 7, 11) C=(2, 11) k=2 m=6 zmax=4
+   E-relaxed FAIL p=13 A=(1, 2, 3, 4, 5, 6, 7, 11) C=(6, 7) k=2 m=6 zmax=4
+  p=13 A=(1, 2, 3, 8, 12) C=(1, 12) k=2 m=3 zmax=2 maxE=0
+  p=13 A=(1, 2, 3, 9, 11) C=(2, 11) k=2 m=3 zmax=2 maxE=0
+  p=13 A=(1, 2, 4, 7, 12) C=(1, 12) k=2 m=3 zmax=2 maxE=0
+  p=13 A=(1, 2, 4, 9, 10) C=(4, 9) k=2 m=3 zmax=2 maxE=0
+  p=13 A=(1, 2, 3, 4, 5, 11) C=(2, 11) k=2 m=4 zmax=3 maxE=0
+  p=13 A=(1, 2, 3, 4, 6, 10) C=(3, 10) k=2 m=4 zmax=3 maxE=0
+  p=13 A=(1, 2, 3, 4, 7, 9) C=(4, 9) k=2 m=4 zmax=3 maxE=0
+  p=13 A=(1, 2, 3, 5, 6, 9) C=(1, 3, 9) k=3 m=3 zmax=2 maxE=0
+
+BIG-TAIL CONSTRUCTION FAILURES: 157; by (p,k,m): [((23, 2, 9), 157)]
+  failures: #admissible R dist: [(1, 128), (2, 6), (3, 11), (4, 2), (6, 8), (8, 2)]  zmax dist: [(6, 157)]
+  failures with NO purely-internal dead-end node anywhere in the DFS: 84 ; with no dead-end node at all (every complete prefix killed by (iii)): 47 ; with zero (iii)-passing leaves and zero tail failures: 157
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14) C=(9, 14) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=10/2 iii-fail=18 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12) C=(11, 12) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=12/0 iii-fail=24 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 8, 16, 19, 21) C=(4, 19) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=0/6 iii-fail=28 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 21) C=(5, 18) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=0/0 iii-fail=48 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 8, 17, 19, 20) C=(3, 20) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=0/0 iii-fail=48 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 9, 16, 17, 22) C=(6, 17) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=7/1 iii-fail=19 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 9, 16, 17, 22) C=(7, 16) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=7/1 iii-fail=19 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 10, 15, 17, 22) C=(1, 22) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=0/6 iii-fail=36 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 10, 15, 17, 22) C=(6, 17) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=8/0 iii-fail=24 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 10, 16, 17, 21) C=(6, 17) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=8/0 iii-fail=24 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 10, 16, 17, 21) C=(7, 16) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=8/0 iii-fail=24 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 11, 14, 17, 22) C=(6, 17) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=8/0 iii-fail=24 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 11, 15, 16, 22) C=(7, 16) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=7/1 iii-fail=19 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 11, 15, 17, 21) C=(6, 17) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=7/1 iii-fail=19 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 12, 13, 17, 22) C=(6, 17) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=8/0 iii-fail=24 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 12, 14, 16, 22) C=(7, 16) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=8/0 iii-fail=24 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 12, 14, 17, 21) C=(6, 17) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=8/0 iii-fail=24 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 12, 15, 16, 21) C=(7, 16) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=8/0 iii-fail=24 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 7, 13, 14, 16, 21) C=(7, 16) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=7/1 iii-fail=19 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 8, 9, 15, 17, 22) C=(8, 15) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=7/1 iii-fail=19 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 8, 9, 16, 17, 21) C=(6, 17) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=0/0 iii-fail=40 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 8, 10, 12, 19, 22) C=(1, 22) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=6/2 iii-fail=14 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 8, 10, 12, 20, 21) C=(3, 20) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=6/2 iii-fail=14 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 8, 10, 14, 18, 21) C=(5, 18) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=7/1 iii-fail=19 tail-fail=0
+  p=23 A=(1, 2, 3, 4, 5, 6, 8, 10, 14, 19, 20) C=(3, 20) k=2 m=9 zmax=6 #admissible R=1 triples=8 dead int/ext=7/1 iii-fail=19 tail-fail=0
+
+PURELY-INTERNAL DEAD-END NODES in prefix DFS (applicable instances): total=10173; all remaining B-labels (P and R) collide = 0; only remaining P-labels collide (some R-label free) = 10173
+  by (p,k,m): [((19, 2, 7), 6), ((23, 2, 7), 135), ((23, 2, 9), 103), ((23, 3, 8), 44)]
+  ex p=19 A=(1, 2, 3, 4, 5, 6, 7, 12, 17) C=(7, 12) k=2 m=7 R=[1, 3, 4, 5] prefix=[6, 2] x=8 remainingP=[17] labels_left l=5 (2l=10 vs m-k+2=7) visited=[0, 6, 8] F=[7, 13] allB_blocked=False
+  ex p=19 A=(1, 2, 3, 4, 5, 6, 8, 11, 17) C=(8, 11) k=2 m=7 R=[1, 3, 4, 5] prefix=[6, 17] x=4 remainingP=[2] labels_left l=5 (2l=10 vs m-k+2=7) visited=[0, 4, 6] F=[8, 14] allB_blocked=False
+  ex p=19 A=(1, 2, 3, 4, 5, 6, 9, 10, 17) C=(9, 10) k=2 m=7 R=[1, 3, 4, 5] prefix=[6, 2] x=8 remainingP=[17] labels_left l=5 (2l=10 vs m-k+2=7) visited=[0, 6, 8] F=[9, 15] allB_blocked=False
+  ex p=19 A=(1, 2, 3, 5, 7, 8, 15, 17, 18) C=(1, 18) k=2 m=7 R=[3, 5, 7, 8] prefix=[15, 2] x=17 remainingP=[17] labels_left l=5 (2l=10 vs m-k+2=7) visited=[0, 15, 17] F=[1, 16] allB_blocked=False
+  ex p=19 A=(1, 2, 3, 6, 7, 8, 15, 16, 18) C=(3, 16) k=2 m=7 R=[2, 6, 7, 8] prefix=[15, 1] x=16 remainingP=[18] labels_left l=5 (2l=10 vs m-k+2=7) visited=[0, 15, 16] F=[3, 18] allB_blocked=False
+  ex p=19 A=(1, 2, 3, 8, 9, 11, 12, 13, 17) C=(2, 17) k=2 m=7 R=[1, 3, 9, 12] prefix=[13, 11] x=5 remainingP=[8] labels_left l=5 (2l=10 vs m-k+2=7) visited=[0, 5, 13] F=[2, 15] allB_blocked=False
+
+Greedy(a) failures on witness triple: 0; greedy(b) failures: 18
+Greedy(a) run outcomes (all runs, all successes): {'ok': 2290, 'iii': 1519, 'ext_stuck': 5}
+Admissible (R,d,C-order) triples examined: 274878; with a valid prefix (DFS): 168265
+
+Sample witnesses (smallest successes per p):
+  p=13 A=(1, 2, 3, 5, 7, 9, 12) C=(1, 12) R=[2, 3, 5] d=7 Corder=(1, 12) P=[7, 9] tail=[2, 5, 3] F=[1, 8] Aord=[1, 7, 12, 9, 2, 5, 3]
+  p=17 A=(1, 2, 3, 4, 5, 6, 13) C=(4, 13) R=[1, 2, 3] d=5 Corder=(4, 13) P=[5, 6] tail=[1, 2, 3] F=[4, 9] Aord=[4, 5, 13, 6, 1, 2, 3]
+  p=17 A=(1, 2, 3, 4, 5, 7, 12) C=(5, 12) R=[1, 2, 3] d=4 Corder=(5, 12) P=[4, 7] tail=[1, 2, 3] F=[5, 9] Aord=[5, 4, 12, 7, 1, 2, 3]
+  p=19 A=(1, 2, 3, 4, 5, 6, 17) C=(2, 17) R=[1, 3, 4] d=5 Corder=(2, 17) P=[5, 6] tail=[1, 3, 4] F=[2, 7] Aord=[2, 5, 17, 6, 1, 3, 4]
+  p=19 A=(1, 2, 3, 4, 5, 7, 16) C=(3, 16) R=[1, 2, 4] d=5 Corder=(3, 16) P=[5, 7] tail=[1, 2, 4] F=[3, 8] Aord=[3, 5, 16, 7, 1, 2, 4]
+  p=23 A=(1, 2, 3, 4, 5, 9, 22) C=(1, 22) R=[2, 3, 4] d=5 Corder=(1, 22) P=[5, 9] tail=[2, 3, 4] F=[1, 6] Aord=[1, 5, 22, 9, 2, 3, 4]
+  p=23 A=(1, 2, 3, 4, 5, 10, 21) C=(2, 21) R=[1, 3, 4] d=5 Corder=(2, 21) P=[5, 10] tail=[1, 3, 4] F=[2, 7] Aord=[2, 5, 21, 10, 1, 3, 4]
+total time 10.1s
