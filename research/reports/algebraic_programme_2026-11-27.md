@@ -1817,3 +1817,15 @@ Script `experiments/certify/common_mass_checks.py`; log alongside. This is the r
 **Checked by hand.** Theorem 68 (quotient reduction via minimality and canonical lifts mod d; zero-residue blocks separated by a phase when Z_U + Z_V < T). Theorem 69 (half-mass): Case I reduces U mod d to a two-negative set (Theorem 47; width ≤ d − 2); Case II has exactly two compatible splits, each forbidding ≤ u + v phases with u, v < d/2. Theorem 70 collects necessary conditions correctly.
 
 **Correction to §116/§118.** Theorem 66 is now received and its proof verified; Theorem 76's dependence on it is sound.
+
+## 120. Congruence-separated expansion and single-resource cores (report of 2026-11-30)
+
+Script `experiments/certify/congruence_checks.py`; log alongside.
+
+**Checked by hand.** Theorem 84 (scaling a BW cycle of C/d by d leaves d − 1 units of slack; expanded internal vertices lie in [h + min(0,c), h + max(0,c) + d − 1] with nonzero, block-disjoint residues, so the width stays ≤ max C − min C − 1 ≤ P+N−1). Theorem 85 (the two paths occupy [h, h+d−1] and [h+c, h+c+d−1], disjoint since |c| ≥ d; non-start vertices in [1, d−1] have nonzero residues). Corollary 85.1 (decreasing alternating path r_1, −r_2, r_3, … is simple in [0, r_1]). Corollary 85.2 (cut a min-rooted BW cycle of D at any vertex). Theorem 86 (pseudoforest orientation: trees spare one vertex, unicyclic components none). Theorem 87: feasible cores are the independent sets of the bicircular matroid, so greedy is optimal. Theorems 88, 89, 91 (averaging; disjoint pair intervals vs s negative boundaries; union bound + disjoint resources + Theorem 86).
+
+**Verified by computation.** Corollary 85.1 on 1,500 random instances (C/d balanced with max |x| ≤ 6, d ≤ 9, random pair sets {±r}, r < d; BW cycle of C/d by DFS, expansion by Theorem 85): all valid BW cycles. The 64-element example (d = 17, 17·{233, 232, −1..−30} ∪ {±1..±16}, p = 4481): my construction (Theorem 47 core + alternating path) gives a valid integer BW cycle of width 3,978 (as reported), simple mod 4481, labels distinct mod p, p prime. Theorems 86–87 on 3,000 random multigraphs with loops, parallel edges and occupied vertices: 0 mismatches against brute force. Theorem 92: with V = (1,2,3,4,6) fixed no phase works; with (1,2,3,6,4) seven phases work; the stated ordering is simple.
+
+**Not re-run.** Theorem 90 arithmetic tree family (92 and 476 labels).
+
+**Consequence for the induction.** A minimum BW counterexample admits no split A = C ⊔ D with C ⊆ dℤ nonempty and max D − min D ≤ d (Corollary 85.2, using minimality for both C/d and D), and in particular no split into multiples of d plus inverse pairs of magnitude < d.
