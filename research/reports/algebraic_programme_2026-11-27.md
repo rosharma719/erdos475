@@ -2026,3 +2026,12 @@ Script `experiments/certify/array_prefix_verify.py`; log alongside. All claims P
 - Theorem 143: over (a,b,c,d), 936 generic split-breaking length-5 prefixes; 18 unordered 4-packings, each with 146 plain subset-sum and 4 doubled cross differences (as claimed); none with all plain. Example packing (cells): (1,2,6,7,3), (2,8,6,1,5), (7,1,6,8,4), (8,7,6,2,9).
 - Theorem 148: 4,320 random instances; the criterion matches exhaustive enumeration always.
 - Multi-array (2–4 copies, scales 101^i mod 10007): rearrangeable (DFS); the Theorem 146 construction itself was not rebuilt.
+
+## 136. Prefix–remainder census (subagent experiment)
+
+Script `experiments/certify/prefix_remainder_test.py`; logs `prefix_remainder_test.log`, `prefix_remainder_test_ext.log`. All zero-sum A ⊆ F_p^× up to dilation, p ∈ {11,13,17} (6 ≤ n ≤ 10) and p = 19 (all n ≥ 6); every minimum atom C, connector d, C-ordering and prefix by DFS; witnesses rebuilt and checked.
+
+- **Strict lemma (R zero-sum-free, |R| ≥ k+1, Theorem 148 conditions, remainder ordering avoiding F): false for small B.** 170 of 527 (A, C) orbits fail in the requested range, all with m ≤ 6 (one exception: A = F_13^×, m = 10, capacity slack exactly 0). Smallest: p = 11, A = {1,2,3,8,9,10}, C = {1,10} (B = {2,3,8,9} has no zero-sum-free 3-subset); p = 11, A = {1,2,3,4,5,8,10}, C = {1,10} fails although a zero-sum-free 3-set exists with capacity slack 3; smallest k = 3: p = 13, A = {1,2,3,5,6,9}, C = {1,3,9}. At p = 19 failures occur up to n = 9 and none for n ≥ 10. The category "(i)–(iv) hold, (v) fails" never occurs.
+- **Relaxed lemma (|R| ≥ 1) = plain absorption** (|R| = 1 makes (ii), (iii) automatic). It holds in every non-degenerate instance through p = 19: there is always a connector d, a C-ordering and a simple ordering of B starting with d avoiding F. Only failures: m = 0 (A itself an atom, trivially rearrangeable).
+
+**Consequence.** The core statement 𝒮(B) ∩ ℱ(B, C, d) ≠ ∅ for some (d, C-order) is verified exhaustively through p = 19 and remains the induction step. The zero-sum-free tail of size k+1 is available only for larger complements (empirically n ≥ 10); a proof via Theorem 148 must treat small m separately (finite range).

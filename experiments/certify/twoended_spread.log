@@ -1,0 +1,78 @@
+
+######## twoended_spread.py ALL  R=200 restarts  2026-11-30 16:13:57
+
+== X: p=13, |A| in [4,12], 33 dilation classes: 778 instance reps (weighted total 5064)
+  EXACT: valid ordering exists for 5064/5064 = 1.0000 weighted instances
+  TWO-ended: success 5064/5064 = 1.0000; among feasible 5064/5064 = 1.0000; 1st-try 0.7107; avg restarts 1.77 (max 43); (A,C) with NO successful (d,order): 0 of 70 [of which some (d,order) feasible: 0]
+  ONE-ended: success 5064/5064 = 1.0000; among feasible 5064/5064 = 1.0000; 1st-try 0.8041; avg restarts 1.43 (max 28); (A,C) with NO successful (d,order): 0 of 70 [of which some (d,order) feasible: 0]
+   |A|  m  inst(w)   exact   TWO     ONE    avgR2  avgR1
+     4  2-2      120  1.0000  1.0000  1.0000   1.00   1.00
+     5  3-3      288  1.0000  1.0000  1.0000   1.00   1.00
+     6  3-4     1008  1.0000  1.0000  1.0000   1.08   1.13
+     7  5-5     1080  1.0000  1.0000  1.0000   1.12   1.17
+     8  6-6     1296  1.0000  1.0000  1.0000   1.73   1.30
+     9  7-7      672  1.0000  1.0000  1.0000   2.22   1.49
+    10  8-8      480  1.0000  1.0000  1.0000   3.25   2.01
+    12 10-10     120  1.0000  1.0000  1.0000   8.27   6.57
+   hardest for TWO: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) C=(3, 10) d=2 order=(10, 3) F=[10, 12] restarts=43; per-run prob TWO 0.1140 ONE 0.1770
+   hardest for TWO: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) C=(3, 10) d=12 order=(3, 10) F=[2, 3] restarts=41; per-run prob TWO 0.0915 ONE 0.1455
+   hardest for TWO: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) C=(3, 10) d=7 order=(3, 10) F=[3, 10] restarts=35; per-run prob TWO 0.1230 ONE 0.1585
+   hardest for ONE: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) C=(3, 10) d=11 order=(10, 3) F=[8, 10] restarts=28; per-run prob TWO 0.1050 ONE 0.1660
+   hardest for ONE: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) C=(1, 12) d=7 order=(1, 12) F=[1, 8] restarts=27; per-run prob TWO 0.1215 ONE 0.1595
+   hardest for ONE: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) C=(1, 12) d=11 order=(12, 1) F=[10, 12] restarts=25; per-run prob TWO 0.1190 ONE 0.1480
+  feasible-but-greedy-failed instances: TWO 0, ONE 0 (reps)
+  [time 0.3s]
+
+== X: p=17, |A| in [4,16], 257 dilation classes: 8580 instance reps (weighted total 117824)
+  EXACT: valid ordering exists for 117824/117824 = 1.0000 weighted instances
+  TWO-ended: success 117824/117824 = 1.0000; among feasible 117824/117824 = 1.0000; 1st-try 0.7018; avg restarts 1.61 (max 141); (A,C) with NO successful (d,order): 0 of 589 [of which some (d,order) feasible: 0]
+  ONE-ended: success 117824/117824 = 1.0000; among feasible 117824/117824 = 1.0000; 1st-try 0.7734; avg restarts 1.40 (max 68); (A,C) with NO successful (d,order): 0 of 589 [of which some (d,order) feasible: 0]
+   |A|  m  inst(w)   exact   TWO     ONE    avgR2  avgR1
+     4  2-2      224  1.0000  1.0000  1.0000   1.00   1.00
+     5  3-3      960  1.0000  1.0000  1.0000   1.00   1.00
+     6  3-4     6784  1.0000  1.0000  1.0000   1.04   1.03
+     7  4-5    13888  1.0000  1.0000  1.0000   1.09   1.03
+     8  5-6    19104  1.0000  1.0000  1.0000   1.23   1.13
+     9  7-7    22400  1.0000  1.0000  1.0000   1.38   1.25
+    10  8-8    22912  1.0000  1.0000  1.0000   1.61   1.40
+    11  9-9    16704  1.0000  1.0000  1.0000   1.87   1.57
+    12 10-10    9760  1.0000  1.0000  1.0000   2.44   1.92
+    13 11-11    3520  1.0000  1.0000  1.0000   3.06   2.25
+    14 12-12    1344  1.0000  1.0000  1.0000   4.27   3.60
+    16 14-14     224  1.0000  1.0000  1.0000  17.39  12.70
+   hardest for TWO: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16) C=(5, 12) d=4 order=(12, 5) F=[12, 16] restarts=141; per-run prob TWO 0.0575 ONE 0.0775
+   hardest for TWO: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16) C=(4, 13) d=9 order=(4, 13) F=[4, 13] restarts=83; per-run prob TWO 0.0640 ONE 0.0890
+   hardest for TWO: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16) C=(7, 10) d=9 order=(10, 7) F=[2, 10] restarts=73; per-run prob TWO 0.0615 ONE 0.0825
+   hardest for ONE: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16) C=(2, 15) d=4 order=(2, 15) F=[2, 6] restarts=68; per-run prob TWO 0.0665 ONE 0.0695
+   hardest for ONE: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16) C=(8, 9) d=5 order=(9, 8) F=[9, 14] restarts=62; per-run prob TWO 0.0665 ONE 0.0820
+   hardest for ONE: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16) C=(5, 12) d=7 order=(12, 5) F=[2, 12] restarts=53; per-run prob TWO 0.0575 ONE 0.0885
+  feasible-but-greedy-failed instances: TWO 0, ONE 0 (reps)
+  [time 0.8s]
+
+== X: p=19, |A| in [4,18], 800 dilation classes: 32792 instance reps (weighted total 537552)
+  EXACT: valid ordering exists for 537552/537552 = 1.0000 weighted instances
+  TWO-ended: success 537552/537552 = 1.0000; among feasible 537552/537552 = 1.0000; 1st-try 0.6869; avg restarts 1.62 (max 119); (A,C) with NO successful (d,order): 0 of 1978 [of which some (d,order) feasible: 0]
+  ONE-ended: success 537552/537552 = 1.0000; among feasible 537552/537552 = 1.0000; 1st-try 0.7607; avg restarts 1.41 (max 101); (A,C) with NO successful (d,order): 0 of 1978 [of which some (d,order) feasible: 0]
+   |A|  m  inst(w)   exact   TWO     ONE    avgR2  avgR1
+     4  2-2      288  1.0000  1.0000  1.0000   1.00   1.00
+     5  3-3     1512  1.0000  1.0000  1.0000   1.00   1.00
+     6  3-4    13968  1.0000  1.0000  1.0000   1.02   1.02
+     7  4-5    36072  1.0000  1.0000  1.0000   1.05   1.03
+     8  5-6    58752  1.0000  1.0000  1.0000   1.14   1.08
+     9  6-7    80352  1.0000  1.0000  1.0000   1.27   1.16
+    10  8-8    97920  1.0000  1.0000  1.0000   1.40   1.27
+    11  9-9    97200  1.0000  1.0000  1.0000   1.60   1.39
+    12 10-10   76320  1.0000  1.0000  1.0000   1.89   1.57
+    13 11-11   45144  1.0000  1.0000  1.0000   2.28   1.85
+    14 12-12   21168  1.0000  1.0000  1.0000   2.94   2.33
+    15 13-13    6552  1.0000  1.0000  1.0000   3.77   3.36
+    16 14-14    2016  1.0000  1.0000  1.0000   5.91   4.68
+    18 16-16     288  1.0000  1.0000  1.0000  24.81  17.46
+   hardest for TWO: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18) C=(9, 10) d=16 order=(10, 9) F=[7, 10] restarts=119; per-run prob TWO 0.0510 ONE 0.0635
+   hardest for TWO: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18) C=(6, 13) d=9 order=(13, 6) F=[3, 13] restarts=108; per-run prob TWO 0.0355 ONE 0.0625
+   hardest for TWO: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18) C=(2, 17) d=11 order=(2, 17) F=[2, 13] restarts=104; per-run prob TWO 0.0490 ONE 0.0625
+   hardest for ONE: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18) C=(9, 10) d=11 order=(10, 9) F=[2, 10] restarts=101; per-run prob TWO 0.0425 ONE 0.0525
+   hardest for ONE: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18) C=(1, 18) d=4 order=(18, 1) F=[3, 18] restarts=92; per-run prob TWO 0.0500 ONE 0.0605
+   hardest for ONE: A=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18) C=(6, 13) d=12 order=(13, 6) F=[6, 13] restarts=84; per-run prob TWO 0.0390 ONE 0.0675
+  feasible-but-greedy-failed instances: TWO 0, ONE 0 (reps)
+  [time 2.0s]
