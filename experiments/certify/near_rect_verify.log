@@ -1,0 +1,73 @@
+=== Claim 1: difference exclusion (exhaustive p in {11,13}, n<=9) ===
+  p=11: zero-sum A=92, (A,minimum atom C) pairs with B nonempty=120, subset-sum violations=0, (X-X) violations=0
+  p=13: zero-sum A=308, (A,minimum atom C) pairs with B nonempty=458, subset-sum violations=0, (X-X) violations=0
+  RESULT: PASS
+### random instances: N=4000, primes=(13, 17, 19), kmax=6
+Random instances: 4000 p counts {13: 761, 17: 1428, 19: 1811} k counts {2: 1922, 3: 2078} m counts {2: 91, 3: 1183, 4: 952, 5: 602, 6: 368, 7: 294, 8: 302, 9: 208}
+=== Claim 2: local cone escape ===
+  (instance,edge) pairs tested=19103, edges with an admissible h in {-2..2}^k=15632, constructed cycles simple=344640, non-simple=0
+  RESULT: PASS
+=== Claim 3: aggregate criterion sum_S D_V(sum S) < km/2 ===
+  instances=4000, inequality holds=3631, absorbed=3631, failed=0, condition/cycle mismatches=0
+  RESULT: PASS
+=== Claim 4: low-energy theorem E(X,V) < km ===
+  COUNTEREXAMPLE 13 [4, 2, 6, 11, 10, 1, 9, 3, 12, 7] [2, 11] [6, 10, 12, 9, 3, 4, 7, 1] order (2, 11) E= 10 km= 16
+  COUNTEREXAMPLE 13 [3, 11, 10, 4, 8, 9, 12, 1, 2, 5] [2, 11] [5, 12, 3, 4, 8, 9, 10, 1] order (2, 11) E= 10 km= 16
+  COUNTEREXAMPLE 13 [2, 10, 11, 1, 3, 5, 7, 12, 8, 6] [6, 7] [5, 2, 12, 8, 10, 1, 3, 11] order (6, 7) E= 12 km= 16
+  COUNTEREXAMPLE 13 [4, 12, 6, 8, 7, 11, 2, 5, 10] [6, 7] [2, 5, 10, 4, 8, 11, 12] order (6, 7) E= 8 km= 14
+  COUNTEREXAMPLE 13 [3, 7, 4, 2, 11, 10, 1, 9, 5] [3, 10] [1, 9, 7, 5, 11, 4, 2] order (3, 10) E= 10 km= 14
+  COUNTEREXAMPLE 13 [2, 12, 11, 4, 1, 7, 9, 8, 6, 5] [1, 12] [4, 2, 8, 6, 9, 7, 5, 11] order (1, 12) E= 10 km= 16
+  COUNTEREXAMPLE 17 [13, 3, 16, 9, 2, 5, 12, 11, 10, 4] [4, 13] [12, 9, 5, 16, 3, 2, 11, 10] order (4, 13) E= 12 km= 16
+  COUNTEREXAMPLE 13 [7, 12, 6, 8, 2, 5, 11, 10, 4] [2, 11] [10, 6, 5, 7, 12, 4, 8] order (2, 11) E= 8 km= 14
+  COUNTEREXAMPLE 13 [5, 9, 7, 6, 12, 10, 1, 11, 4] [1, 12] [6, 10, 11, 4, 5, 7, 9] order (1, 12) E= 8 km= 14
+  COUNTEREXAMPLE 13 [11, 4, 1, 7, 6, 10, 9, 3, 2, 12] [3, 10] [11, 12, 6, 4, 7, 1, 2, 9] order (3, 10) E= 12 km= 16
+  COUNTEREXAMPLE 19 [11, 17, 13, 12, 2, 4, 6, 16, 14] [6, 13] [2, 11, 17, 4, 12, 16, 14] order (6, 13) E= 8 km= 14
+  COUNTEREXAMPLE 19 [12, 8, 14, 2, 16, 17, 6, 11, 1, 18, 9] [1, 18] [11, 2, 14, 9, 16, 17, 6, 8, 12] order (1, 18) E= 12 km= 18
+  COUNTEREXAMPLE 13 [5, 12, 6, 7, 4, 1, 8, 9, 3, 10] [5, 8] [6, 1, 4, 3, 7, 9, 12, 10] order (5, 8) E= 10 km= 16
+  COUNTEREXAMPLE 19 [17, 12, 11, 5, 4, 10, 15, 3, 7, 2, 9] [7, 12] [15, 3, 10, 2, 11, 9, 4, 5, 17] order (7, 12) E= 10 km= 18
+  COUNTEREXAMPLE 13 [2, 6, 7, 4, 11, 8, 9, 3, 5, 10] [6, 7] [10, 9, 2, 8, 11, 3, 5, 4] order (6, 7) E= 10 km= 16
+  COUNTEREXAMPLE 17 [8, 16, 7, 15, 4, 11, 6, 13, 9, 3, 10] [4, 13] [7, 6, 8, 16, 3, 10, 9, 11, 15] order (4, 13) E= 12 km= 18
+  COUNTEREXAMPLE 13 [11, 2, 4, 10, 7, 1, 9, 5, 3] [4, 9] [10, 7, 2, 3, 5, 1, 11] order (4, 9) E= 10 km= 14
+  COUNTEREXAMPLE 17 [5, 13, 9, 4, 12, 1, 7, 2, 10, 6, 16] [4, 13] [5, 7, 9, 16, 10, 12, 2, 6, 1] order (4, 13) E= 12 km= 18
+  COUNTEREXAMPLE 13 [8, 9, 12, 7, 4, 3, 11, 10, 1] [3, 10] [1, 8, 11, 4, 12, 7, 9] order (3, 10) E= 10 km= 14
+  COUNTEREXAMPLE 13 [8, 10, 9, 7, 1, 6, 2, 4, 5] [5, 8] [9, 7, 1, 4, 6, 10, 2] order (5, 8) E= 10 km= 14
+  COUNTEREXAMPLE 17 [4, 15, 7, 10, 8, 14, 6, 13, 11, 2, 12] [4, 13] [11, 12, 14, 10, 6, 7, 15, 8, 2] order (4, 13) E= 14 km= 18
+  COUNTEREXAMPLE 13 [9, 8, 10, 1, 7, 6, 11] [6, 7] [9, 10, 1, 8, 11] order (6, 7) E= 6 km= 10
+  COUNTEREXAMPLE 13 [11, 9, 2, 4, 1, 3, 10, 12] [1, 12] [9, 3, 11, 4, 10, 2] order (1, 12) E= 10 km= 12
+  COUNTEREXAMPLE 19 [1, 8, 14, 17, 15, 18, 12, 10] [1, 18] [8, 17, 12, 10, 15, 14] order (1, 18) E= 6 km= 12
+  COUNTEREXAMPLE 13 [5, 8, 2, 9, 3, 1, 11, 4, 10, 12] [5, 8] [9, 11, 1, 4, 3, 12, 2, 10] order (5, 8) E= 10 km= 16
+  (instance,cyclic order) pairs with E<km=6078, insertable=6048 (of which without reversal=6048), failed=30
+  failures by k={2: 30}, min E/(km) among failures=0.5
+  weaker threshold E<km/2: pairs=5654, failed=0
+  RESULT: FAIL
+=== Claim 5: inverse-pair example p=13 ===
+  B vertices: [0, 2, 5, 1, 6] simple: True
+  min atoms of A: (2, [(1, 12)])
+  ordered (u,v) cut choices=20, valid=0
+  any insertion of 1,12 into (2,3,9,5,7) as cyclic sequence: valid=0
+  ordering [1, 3, 12, 9, 7, 5, 2] vertices [0, 1, 4, 3, 12, 6, 11] simple: True
+  RESULT: PASS
+### random instances: N=1500, primes=(23, 29, 31), kmax=5
+Random instances: 1500 p counts {29: 495, 23: 478, 31: 527} k counts {2: 626, 3: 854, 4: 20} m counts {2: 19, 3: 259, 4: 271, 5: 242, 6: 228, 7: 188, 8: 171, 9: 122}
+=== Claim 2: local cone escape ===
+  (instance,edge) pairs tested=8259, edges with an admissible h in {-2..2}^k=7624, constructed cycles simple=167979, non-simple=0
+  RESULT: PASS
+=== Claim 3: aggregate criterion sum_S D_V(sum S) < km/2 ===
+  instances=1500, inequality holds=1449, absorbed=1449, failed=0, condition/cycle mismatches=0
+  RESULT: PASS
+=== Claim 4: low-energy theorem E(X,V) < km ===
+  COUNTEREXAMPLE 23 [13, 4, 16, 11, 15, 6, 3, 8, 19, 20] [4, 19] [16, 3, 8, 11, 20, 6, 13, 15] order (4, 19) E= 12 km= 16
+  COUNTEREXAMPLE 29 [9, 25, 23, 10, 18, 4, 17, 24, 15, 7, 22] [4, 25] [18, 7, 17, 9, 24, 23, 10, 22, 15] order (4, 25) E= 12 km= 18
+  (instance,cyclic order) pairs with E<km=2454, insertable=2452 (of which without reversal=2452), failed=2
+  failures by k={2: 2}, min E/(km) among failures=0.6666666666666666
+  weaker threshold E<km/2: pairs=2352, failed=0
+  RESULT: FAIL
+p=7: k=2 counterexamples (B orders up to rotation) = 0
+p=11 C=[1, 10] B-order=[2, 3, 7, 9, 4, 8] V=[0, 2, 5, 1, 10, 3] E=8 km=12
+p=11 C=[1, 10] B-order=[2, 4, 8, 9, 3, 7] V=[0, 2, 6, 3, 1, 4] E=8 km=12
+p=11 C=[1, 10] B-order=[2, 7, 3, 9, 4, 8] V=[0, 2, 9, 1, 10, 3] E=10 km=12
+p=11: k=2 counterexamples (B orders up to rotation) = 30
+p=13 C=[1, 12] B-order=[2, 3, 9, 5, 7] V=[0, 2, 5, 1, 6] E=6 km=10
+p=13 C=[1, 12] B-order=[2, 7, 5, 9, 3] V=[0, 2, 9, 1, 10] E=6 km=10
+p=13 C=[1, 12] B-order=[4, 8, 6, 11, 10] V=[0, 4, 12, 5, 3] E=6 km=10
+p=13: k=2 counterexamples (B orders up to rotation) = 612

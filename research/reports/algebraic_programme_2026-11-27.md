@@ -1997,3 +1997,14 @@ Scripts `experiments/certify/local_absorb.py`, `local_repair.py`; logs alongside
 Every failing fixed V at p = 11, 13 (642 orders) is repaired by a single swap that keeps the ordering simple: 618 by one cyclic-adjacent transposition, 24 by one arbitrary transposition, none needing more.
 
 Extension (n ≤ 10, `local_absorb_ext.log`): p = 17: 6,456 pairs, exact and cone-style local absorption always exist; fixed simple V fail 23,200 / 1,855,952 (1.25%). p = 19: 20,118 pairs, always exist; fixed V fail 53,190 / 9,204,222 (0.58%). The failing fraction decreases with p. (One-swap repair not yet run at p ≥ 17.)
+
+## 133. Verification of the near-rectification report (subagent audit)
+
+Scripts `experiments/certify/near_rect_verify.py`, `near_rect_claim4_min.py`; log `near_rect_verify.log`. Exact arithmetic mod p.
+
+- **Difference exclusion: PASS.** Exhaustive at p = 11 (120 (A, C) pairs) and p = 13 (458): no proper subset of a minimum atom sums into B ∪ −B.
+- **Local cone escape: PASS.** 19,103 (instance, edge) pairs with p ∈ {13,17,19} (plus 23, 29, 31); 15,632 had an integer certificate h ∈ {−2..2}^k; all 344,640 + 167,979 constructed cycles simple. Proof re-read: the cut j = |C₊| + |C₀| ∈ [1, k−1]; prefixes up to j have positive h-weight, as do prefixes beyond j.
+- **Aggregate criterion: PASS (weak test).** Whenever the inequality held (3,631 + 1,449 instances) absorption succeeded; at these sizes the inequality almost always holds.
+- **Low-energy theorem: FAIL as stated.** E(X, V) < km does not suffice. Counterexamples all have k = 2, e.g. the report's own p = 13 example (C = {1,12}, B-order (2,3,9,5,7): E = 6 < km = 10, no insertion), p = 17, A = {13,3,16,7,10,11,8}, C = {7,10}; exhaustive k = 2 search: 30 at p = 11, 612 at p = 13. Cause: each v with v + c ∈ V kills two edges, so the double count loses a factor 2. With threshold **E < km/2**, 0 failures in 5,654 + 2,352 qualifying pairs (k ≤ 3, plus 20 with k = 4; coverage for k ≥ 4 thin).
+- **Inverse-pair example: PASS.** All 20 cut choices and every placement of 1, 12 into (2,3,9,5,7) fail; (1,3,12,9,7,5,2) is valid.
+- **Necessary conditions |D| ≥ k and ordered-pair separation: PASS** (positive spanning of a (k−1)-space needs ≥ k vectors; h = e_a − e_b is an escape otherwise).
