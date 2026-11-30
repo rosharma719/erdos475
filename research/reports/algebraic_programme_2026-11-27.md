@@ -1614,3 +1614,16 @@ An inclusion-minimal covering family has no proper covering subfamily, so a full
 Script: `experiments/certify/r9_k2.py` (n = 9: 246 split variables, 20160 covering clauses, 3339 forcing-pair exclusions, lower-shadow packing as at-most-one constraints, which are implied by the pair exclusions and so sound). Kissat 4.0.4: UNSAT in 2071 s (CaDiCaL run stopped once Kissat finished).
 
 Hence every covering family of splits of a 9-element set contains a forcing pair, so R(9) = 2. Sequence so far: R(5..9) = 2, 2, 3, 2, 2. By the sharpened transfer theorem (§97, Theorem 1: pair certificates have clearing denominator 1), every zero-sum set of size 9 in every F_p (indeed in every abelian group) has a valid cyclic ordering; this is an independent certificate for n = 9. Caveat: the UNSAT result is a solver verdict without a stored DRAT proof; a proof-logging rerun would make it independently checkable.
+
+## 106. Modular projection repair beyond distinct coordinates (report of 2026-11-30)
+
+**Checked by hand:**
+- Theorem 20 (unequal-total two-block decomposition, p odd): correct after one wording fix. If sum U = sum W = u = c_1, the endpoint d moved from W to U must be chosen with d != -u (not "d != u": u is not in W at all, since elements are distinct and c_1 = u is in U). The two endpoints of W are distinct, so at most one of them is -u, and such a d exists. Then U' = (u, d) has prefix sums 0, u, u+d (distinct), W' is a contiguous piece of a simple list, and the totals differ by 2d != 0.
+- Theorem 21 (one projected collision repaired by placing the two blocks on opposite arcs and choosing the assignment with nonzero displacement) and Theorem 22 (no kernel vector with a zero coordinate whose nonzero coordinates are distinct except for one value appearing twice): arguments sound.
+- Corollary 26.1 (a kernel code of dimension r contains a vector of support <= n - r + 1, so support >= 11 forces dim V <= n - 10): standard; correct given Theorem 26.
+
+**Verified exactly:** Theorem 27 example on 6 elements (splits {1,2,3}, {1,2,4}, {2,5}, {1,3,4,5}, {2,3,4,5}): det of the augmented matrix = -4, covers all 60 circular orders, and every split has a private ordering (inclusion-minimal), so it has no rank-deficient covering subfamily. (Same phenomenon as §104.) Since det = +-4, it cannot have a nonzero kernel over any odd F_p, so it does not bear on the arithmetic version.
+
+**Not reproduced:** Theorem 23 (greedy multiple-collision repair; the 4(L-1) count of equations per slot was not re-derived line by line), Theorem 24, Theorem 25 (multiplicity-sensitive cutoff, max 2^4 Delta_5 = 80 at support 10), and the computer-assisted Theorem 26 (233,400,383 normalised assignments, supports <= 9 and support 10 with >= 6 zeros all excluded). The C++ enumeration and outputs are in the report's archive, not in this repo; they would need an independent rerun.
+
+**Status.** Strong new necessary conditions on the modular kernel of a minimal counterexample (if Theorem 26 holds: minimum distance >= 11, dim <= n - 10). The one-dimensional kernel case V = <a> (every kernel vector full-support with distinct coordinates, no reservoir) is untouched and is where any proof must now act. Open.
