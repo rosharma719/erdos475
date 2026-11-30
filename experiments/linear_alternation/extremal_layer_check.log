@@ -1,0 +1,3 @@
+[(2)] max over n<=60, l, q of |sin(pi q l/n)/sin(pi q/n)| / bound: 1.000000000000
+[layer bound] violations: 0/14960; max |Q_n| / bound over samples: 1.000000
+[equality] geometric n=9: |Q|/bound = 1.000000000

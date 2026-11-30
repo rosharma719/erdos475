@@ -2324,3 +2324,11 @@ Digest: `research/reports/incoming/2026-11-30_AB_boundary_jet.md`. Script `exper
 - **Growth.** log|A₀| grows quadratically in n (63 decimal digits at n = 18), so A₀ is not P-recursive. No linear recurrence with polynomial coefficients exists, which closes the test proposed in §158.
 - **The proposed ideal-inclusion induction** is equivalent to its own conclusion for principal ideals of Z.
 - **Conclusion for the algebraic route.** The obstruction is fully explicit: the gcd of two specific integers, I_k and J_k. These integers have quadratic-exponential size and large, structureless prime factors. No rank-to-rank identity is known, and the standard tools for structured sequences do not apply. Treat this line as stalled.
+
+## 160. Report AC: sharp complex extremal bound for chord layers (numerical checks)
+
+Digest: `research/reports/incoming/2026-11-30_AC_extremal_chord.md`. Script `experiments/linear_alternation/extremal_layer_check.py`, log alongside.
+
+- **Spectral inequality and layer bound:** PASS. 0 violations; geometric equality confirmed.
+- **Rank 8:** A₀ = 966 is divisible by 23, so a single-coefficient induction is impossible.
+- **Reading.** Correct and sharp over C, but it does not touch the modular gcd question (§159), as the report acknowledges. No change to the status of the algebraic route.
