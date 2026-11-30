@@ -1791,3 +1791,13 @@ Script `experiments/certify/hybrid_checks.py`; log alongside.
 **Checked by hand.** Theorem 78 proof (forward closure + contrapositive). Theorem 80 (deletion induction: Z(S∖i) − Z(S) ≤ Σ_j p_ij Z(S∖{i,j}) by independence of E_ij from the other blocks, then Z(S∖{i,j}) ≤ Z(S∖i)/a_j); Corollary 80.1 with a_i = 1/2 gives the 1/4 budget (existence only; the k/4 repair bound still needs the 4/27 condition). Theorem 81 (union bound with the reachability-expanded kernel). Chain gadget: q binary blocks on q+1 heights, pigeonhole failure exactly when both endpoints are occupied (probability 1/16).
 
 **Not re-run.** The arithmetic realization (Theorem 82) and the 40/388/768-element families. As the report notes, universal existence of a Theorem 83 decomposition with singleton blocks allowed is equivalent to the existence of a successful phase-balanced ordering, so the open step is a constructive selection theorem; and threshold constructions still cannot reach symmetric sets (§115 handles those via the ladder).
+
+## 118. Check of Theorem 66 (renewal bound q_B(t) ≤ 27/m)
+
+Statement checked (as used by Theorems 75–76; the report stating Theorem 66 was not received): for m distinct positive integers B with total M and 0 < t < M, q_B(t) = Pr(a uniform random ordering of B has a prefix of sum t) ≤ min(1, 27/m). Exact formula q_B(t) = Σ_{S ⊆ B, ΣS = t} 1/C(m, |S|) (distinct equal-sum subsets cannot both be prefixes). Script `experiments/certify/theorem66_check.py`; log alongside.
+
+- Exhaustive over all subsets of {1..n}, n ≤ 16: max m·q = 2.498 (B = {1..12, 15}, t = 78).
+- Adversarial local search (m ≤ 30, labels < 4m): max m·q = 2.306.
+- B = {1..m}: the maximum is at t = m (or M − m); exact rationals q = 143/630, 9583/77520, 151621/1781325 for m = 10, 20, 30; m·q = 2.70, 2.713, 2.7165, 2.7178 for m = 300, 1,000, 3,000, 10,000 — tending to e. Heuristic: k-part distinct partitions of m number ≈ m^{k−1}/(k!(k−1)!), each hit with probability ≈ k!/m^k, giving Σ_k 1/(m(k−1)!) = e/m.
+
+**Verdict.** No violation; the bound holds in every test with constant ≤ e·(1+o(1)) observed, an order of magnitude below 27, and the extremal constant appears to be at least e (approached by {1..m}). Not a proof of Theorem 66; its proof (not seen here) still needs checking.

@@ -1,0 +1,28 @@
+exhaustive m-subsets of [1..n], n<=16: max m*q = 2.498 at (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15) t = 78
+B = {1..m}:
+  m=10: max_t q = 0.22698 at t=10 (M=55); 27/m = 2.70000; sqrt(m)*q = 0.7178; violates: False
+  m=20: max_t q = 0.12362 at t=20 (M=210); 27/m = 1.35000; sqrt(m)*q = 0.5528; violates: False
+  m=40: max_t q = 0.06478 at t=40 (M=820); 27/m = 0.67500; sqrt(m)*q = 0.4097; violates: False
+  m=60: max_t q = 0.04389 at t=1770 (M=1830); 27/m = 0.45000; sqrt(m)*q = 0.3400; violates: False
+  m=74: max_t q = 0.03579 at t=2701 (M=2775); 27/m = 0.36486; sqrt(m)*q = 0.3079; violates: False
+  m=80: max_t q = 0.03317 at t=80 (M=3240); 27/m = 0.33750; sqrt(m)*q = 0.2967; violates: False
+  m=100: max_t q = 0.02666 at t=4950 (M=5050); 27/m = 0.27000; sqrt(m)*q = 0.2666; violates: False
+  m=150: max_t q = 0.01789 at t=11175 (M=11325); 27/m = 0.18000; sqrt(m)*q = 0.2191; violates: False
+  m=200: max_t q = 0.01346 at t=200 (M=20100); 27/m = 0.13500; sqrt(m)*q = 0.1904; violates: False
+  m=300: max_t q = 0.00900 at t=44850 (M=45150); 27/m = 0.09000; sqrt(m)*q = 0.1559; violates: False
+exact {1..10} t=10: q=143/630 = 0.226984, m*q=2.2698
+exact {1..20} t=20: q=9583/77520 = 0.123620, m*q=2.4724
+exact {1..30} t=30: q=151621/1781325 = 0.085117, m*q=2.5535
+m=6: best m*q so far 2.1000
+m=8: best m*q so far 2.2857
+m=10: best m*q so far 2.2857
+m=12: best m*q so far 2.2857
+m=15: best m*q so far 2.2857
+m=20: best m*q so far 2.3056
+m=25: best m*q so far 2.3056
+m=30: best m*q so far 2.3056
+adversarial search: max m*q = 2.3056 at [2, 4, 6, 7, 11, 13, 15, 17, 20, 22, 24, 26, 28, 30, 37, 41, 48, 50, 52, 78] t = 78
+B={1..300}, t=m: m*q = 2.70086
+B={1..1000}, t=m: m*q = 2.71303
+B={1..3000}, t=m: m*q = 2.71653
+B={1..10000}, t=m: m*q = 2.71776
