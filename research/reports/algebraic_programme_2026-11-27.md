@@ -2217,3 +2217,15 @@ Digests: `research/reports/incoming/2026-11-30_Q_annihilator_boundary.md` and `�
   - Next: cont B_9 (rank 10), and a test of whether a single fixed Artin coordinate of B_m stays a unit (2-power) across m.
 
 **§151 update (rank 10).** The background run completed m = 9: cont(Q_9) = 1 (matches γ_9 from §60), cont(B_9) = 1, cont(tB_9) = 1. So the boundary criterion certifies Q_10 ≠ 0 in every characteristic. This is the first rank beyond the report's computations. The conjecture cont(B_m) | 2 holds for m ≤ 9.
+
+## 152. Report S: boundary packets via alternation; generic boundary transfer impossible (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_S_boundary_packets.md`. Scripts `experiments/linear_alternation/alternation_packet_check.py` and `packet_pattern_scan.py`, logs alongside.
+
+- **Alternation detector (Theorem 1):** reproduces the §151 Artin-basis contents for m = 4..9. cont B: 2, 1, 2, 2, 2, 1; cont T: 2, 2, 2, 6, 6, 1.
+- **Theorem 3 star identity:** checked by hand.
+- **Theorem 4 dimensions:** dim (R_10)₃ = 155, as stated.
+- **Alt(Δ(S)) = 0:** confirmed for m = 3..7.
+- **Pattern scan:** no simple cubic marker stays a unit across m = 5..9. Individual coordinates carry the same large primes as the old linear packet (17, 73, …). Route A therefore has the same structure as the original CN packet: survival comes from a gcd across markers, not from any single coordinate.
+- **Coverage:** the rank 9–12 certificates confirm, but do not extend, the coverage already recorded (linear packet through m = 14).
+- **Reading.** Theorem 4 and report L's Theorem 6 both show that any proof must use the product structure of Q_m. The uniform statement still missing is a gcd/saturation theorem for an explicit integer packet. This is the same type of statement that has resisted every reformulation since §19.

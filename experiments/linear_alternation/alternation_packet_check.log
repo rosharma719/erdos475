@@ -1,0 +1,12 @@
+[disc] m=3: Alt(Delta(S)) at a = 0
+[disc] m=4: Alt(Delta(S)) at a = 0
+[disc] m=5: Alt(Delta(S)) at a = 0
+[disc] m=6: Alt(Delta(S)) at a = 0
+[disc] m=7: Alt(Delta(S)) at a = 0
+[dim] dim (R_10)_3 = 155
+[alt] m=4 (chord rank 5): 20 cubic markers (10 nonzero), primes used 3: gcd (cont B_m) = 2, gcd over x1|M (cont T_m) = 2
+[alt] m=5 (chord rank 6): 35 cubic markers (35 nonzero), primes used 3: gcd (cont B_m) = 1, gcd over x1|M (cont T_m) = 2
+[alt] m=6 (chord rank 7): 56 cubic markers (48 nonzero), primes used 4: gcd (cont B_m) = 2, gcd over x1|M (cont T_m) = 2
+[alt] m=7 (chord rank 8): 84 cubic markers (80 nonzero), primes used 5: gcd (cont B_m) = 2, gcd over x1|M (cont T_m) = 6
+[alt] m=8 (chord rank 9): 120 cubic markers (120 nonzero), primes used 5: gcd (cont B_m) = 2, gcd over x1|M (cont T_m) = 6
+[alt] m=9 (chord rank 10): 165 cubic markers (165 nonzero), primes used 6: gcd (cont B_m) = 1, gcd over x1|M (cont T_m) = 1
