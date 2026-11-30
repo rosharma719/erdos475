@@ -6,3 +6,4 @@ all m=6 sets 118 sweep succeeds 118 fails 0 eg [] 0.0s
 all m=7 sets 380 sweep succeeds 380 fails 0 eg [] 1.6s
 all m=8 sets 1261 sweep succeeds 1261 fails 0 eg [] 34.6s
 all m=9 sets 4278 sweep succeeds 4278 fails 0 eg [] 359.0s
+all m=10 sets 14752 sweep succeeds 14752 fails 0 eg [] 639.2s
