@@ -1801,3 +1801,19 @@ Statement checked (as used by Theorems 75–76; the report stating Theorem 66 wa
 - B = {1..m}: the maximum is at t = m (or M − m); exact rationals q = 143/630, 9583/77520, 151621/1781325 for m = 10, 20, 30; m·q = 2.70, 2.713, 2.7165, 2.7178 for m = 300, 1,000, 3,000, 10,000 — tending to e. Heuristic: k-part distinct partitions of m number ≈ m^{k−1}/(k!(k−1)!), each hit with probability ≈ k!/m^k, giving Σ_k 1/(m(k−1)!) = e/m.
 
 **Verdict.** No violation; the bound holds in every test with constant ≤ e·(1+o(1)) observed, an order of magnitude below 27, and the extremal constant appears to be at least e (approached by {1..m}). Not a proof of Theorem 66; its proof (not seen here) still needs checking.
+
+## 119. Common-mass theorem and renewal bound (report containing Theorems 65–70, now received)
+
+Script `experiments/certify/common_mass_checks.py`; log alongside. This is the report cited as "Theorem 66" in §116–§118.
+
+**Theorem 66 (q_E(t) ≤ 653/(25(n+12)) ≤ 27/n): proof checked line by line; correct.** Forward overshoot injection (swap X_k with a larger unused c; inverse via first crossing and a = t − Σ_{<k}), backward version, G(S) = L/k + R/(n−k), Markov for G ≥ n/6; for G < n/6 and k ≤ n/2: k < n/6 and the identity τ − x/2 − (τ−x)(1−x)/(1−2x) = x(1/2 − τ)/(1−2x) give average normalized rank ≥ 5/6; deletion + unique completion gives the factor 1/(n−k+1); Hoeffding without replacement; 2(k−1)δ_k² = 2(k−2)/9 + 1/(18(k−1)); Σ e^{−2j/9} ≤ 101/20; total 353/(25n) + 12(1−q)/n. Exact computation over all subsets with max element ≤ 13 (309,902 targets): inequality (3) J ≤ 2(1−q) never violated; rank restriction (7) never violated (for k > n/2 the complement, in original ranks, is the small bad set); max n·q = 73/30, at the report's example. With §118 (max ≈ e for {1..m}), the constant 27 is loose by a factor ~10.
+
+**Theorems 65, 67: checked.** Compatibility probability rs/(C(r,a)C(s,b)), conditional weight ≤ (r+s)/(rs)·rs... grouped by common mass gives E[C] ≤ ((r+s)/2) Σ_{t∈M} q_U(t)q_V(t) ≤ 729(r+s)M/(2rs).
+
+**Family A_m.** gcd(X, Y) = 6 for m = 12, 24, 36, 48, 60, 3660; at m = 3660: gcd(a, b) = 1, bound 197721/198616 ≈ 0.9955, P+N−1 = 8,183,599,874, modulus 8,183,599,891 prime. Independent reproduction: random circular orders and a random half-integer phase gave a collision-free phase walk on the first attempt (width 8,129,768,634 ≤ P+N−1; my random seed, so width differs from the report's 8,065,877,566).
+
+**First-moment obstruction reproduced exactly.** U = {41,44,45,48,49,52}, V = {42,43,46,47,50,51}: E[C] over all circular orders and phases = 131/100; the stated ordering is simple, width 97 ≤ 102.
+
+**Checked by hand.** Theorem 68 (quotient reduction via minimality and canonical lifts mod d; zero-residue blocks separated by a phase when Z_U + Z_V < T). Theorem 69 (half-mass): Case I reduces U mod d to a two-negative set (Theorem 47; width ≤ d − 2); Case II has exactly two compatible splits, each forbidding ≤ u + v phases with u, v < d/2. Theorem 70 collects necessary conditions correctly.
+
+**Correction to §116/§118.** Theorem 66 is now received and its proof verified; Theorem 76's dependence on it is sound.
