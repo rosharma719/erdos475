@@ -2190,3 +2190,13 @@ Digest: `research/reports/incoming/2026-11-30_O_reserve_exhaustion_dense.md`. Sc
   - The absorber is imported from BBKMM; the candidate novelty is L2 (mixing with arbitrary dense labels).
   - As noted in §147, this line cannot close the all-primes problem. It is archived as an alternative asymptotic architecture.
   - The all-primes work stays on the deterministic G_f induction and the algebraic leading-layer test.
+
+## 150. Report P: balanced greedy, degree-three templates (asymptotic; partial checks)
+
+Digest: `research/reports/incoming/2026-11-30_P_balanced_greedy_degree3.md`. Script `experiments/certify/balanced_template_check.py`, log alongside.
+
+- **M4 (degree-three chain transform): PASS**, 2,585/2,585 matching-equivalence instances.
+- **M5 (no robust template of degree ≤ 2): PASS**, exhaustive over 14,369 small templates.
+- **M1 (balancing):** exactly doubly stochastic, spectral norm preserved; the [1/2, 3/2] ratio holds within the small-τ hypothesis.
+- **M2, M3, M6:** not audited.
+- **Reading.** p₀ = C α⁻⁸⁰ ε⁻³³⁶ is polynomial, but still about 10⁴¹⁶ at α = ε = 0.1. This line still cannot close the all-primes problem (§147, §149). The asymptotic architecture is now complete up to audit and should be frozen.

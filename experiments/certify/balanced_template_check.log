@@ -1,0 +1,11 @@
+[M4] matching-equivalence under deletions: 2585/2585; robust templates among samples: 116; max new slot degree 3
+[M5] degree<=2 templates checked: 14369; robust ones found (should be 0): 0
+[M1] p=101 m=54 tau=0.427 rowerr=2.2e-16 colerr=8.9e-16 Q/P in [0.551,1.796] |PiPPi|=0.487 |PiQPi|=0.508
+[M1] p=211 m=111 tau=0.315 rowerr=2.2e-16 colerr=7.8e-16 Q/P in [0.739,1.496] |PiPPi|=0.340 |PiQPi|=0.353
+[M1] p=211 m=165 tau=0.102 rowerr=2.2e-16 colerr=8.9e-16 Q/P in [0.900,1.108] |PiPPi|=0.165 |PiQPi|=0.166
+[M1] p=101 m=62 tau=0.336 rowerr=2.2e-16 colerr=6.7e-16 Q/P in [0.775,1.549] |PiPPi|=0.327 |PiQPi|=0.333
+[M1] p=151 m=68 tau=0.280 rowerr=2.2e-16 colerr=6.7e-16 Q/P in [0.742,1.317] |PiPPi|=0.254 |PiQPi|=0.259
+[M1] p=101 m=65 tau=0.270 rowerr=2.2e-16 colerr=8.9e-16 Q/P in [0.754,1.238] |PiPPi|=0.271 |PiQPi|=0.273
+[M1] p=151 m=97 tau=0.310 rowerr=2.2e-16 colerr=6.7e-16 Q/P in [0.797,1.465] |PiPPi|=0.282 |PiQPi|=0.284
+[M1] p=151 m=107 tau=0.258 rowerr=2.2e-16 colerr=6.7e-16 Q/P in [0.780,1.374] |PiPPi|=0.366 |PiQPi|=0.371
+[M1] doubly stochastic with Q/P in [1/2,3/2]: 22/30; max tau 0.446
