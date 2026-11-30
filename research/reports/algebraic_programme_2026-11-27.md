@@ -1862,3 +1862,15 @@ None of the natural anchor-on-an-unmatched-label invariants survives, so S* does
 **Multi-median compression.** Not achieved; §121 shows the single-median mechanism succeeds on only 14.6% of high-dispersion sets.
 
 None of the three steps is completed; the conjecture remains open.
+
+## 123. Multi-band compression (report of 2026-11-30)
+
+Script `experiments/certify/multiband_checks.py`; log alongside.
+
+**Checked by hand.** Theorem 98 (bases x + s_i above the old path; troughs strictly increasing with gaps d_i + L_i − L_{i+1} > 0, top trough x + D − H_k < x − w; width D + L_1). Theorem 99 (inverse-pair bands jump below the whole path, then exchange + negate restores the invariant; an untouched path keeps width < J ≤ R; closure identity x − y + u − v = 0, intervals separated by u > w_Y, width u + w_X < u + v). Theorem 100 (uncrossing). Theorems 101–103 (monotone DP; unmatched tails add S). Theorem 105 (connector case analysis: u ∈ {6, 7} forces width ≥ 13; u = 1 forces Y empty but a negative label stays unmatched; reflection likewise).
+
+**Verified by computation.** Theorem 98 on 3,936 random admissible instances: simple, disjoint from the old path, ends at the maximum, width exactly D + L_1. Theorem 104 family, k = 20 (n = 122): my implementation of the Theorem 99 construction with the stated matchings gives a simple integer cycle of width 561 (as reported, W = 581), simple mod the prime 587, labels distinct mod p; min canonical mass over all 586 dilations 7,276 and no dilation passes the global median test (both as reported). Theorem 105 ordering (1,6,−2,−3,7,−5,−4): simple, width 9. The F_23 ordering: correct set, sum 0, vertices distinct mod 23.
+
+**Not re-run.** The 63,332- and 4,533-instance audits and the sampled modular audit (algorithms' candidate-matching families not reimplemented).
+
+**Status.** Multi-band compression removes both restrictions of §121 under explicit clearance inequalities; Theorem 105 shows that single-pair interval-separated closure cannot be universal. The open step is closure with overlapping intervals (condition 𝒱_X ∩ (v + 𝒱_Y) = ∅), which is again equivalent in strength to the remaining conjecture unless made constructive.
