@@ -1665,3 +1665,25 @@ Scripts: `experiments/certify/boundary_compression_checks.py` (independent imple
 - Theorem 33 as stated for kernel vectors of minimal counterexamples inherits the Theorem 17 framework (zero-projection labels absorbed by minimality); the direct canonical-lift theorems (35–37) need no induction except the n = 6 exception.
 
 **Status.** Theorems 33–38 are consistent with all exact checks. The forbidden canonical-mass band now grows like √(2n), but μ_* can be of order p² (F_p^×, §107), so two boundary switches cannot close the one-dimensional kernel case. Open: structural guarantee of Theorem 38 anchors; multi-arm rectification with bounded reservation sets.
+
+## 109. Alternating block ladder; sets with at most four unmatched elements (report of 2026-11-30)
+
+Scripts: `experiments/certify/ladder_checks.py` (independent implementation of the Theorem 39 ladder and the |C(A)| ≤ 4 construction), `bw_twopath.py` (exhaustive two-path and bounded-width searches); logs `ladder_checks.log`, `main_p29_31.log`, `twopath.log`, `bw.log`.
+
+**Main theorem (|A \ (−A)| ≤ 4 ⇒ rearrangeable, every odd prime): proof checked by hand, construction verified exhaustively.**
+- Theorem 39 traced: after an ascending block each path's first edge (its block maximum ≥ L_i > M_{i−1} ≥ old width) clears the old range, so each path stays simple and ends at its own extreme with width P_i or N_i; final block: x + c = y + d from the global zero sum; translated Y lies in [x+c−w_Y, x+c] with c ≥ max u > M_{s−1} ≥ w_Y, so the bands are disjoint and the connector (largest u last) stays in the gap; width c + w_X ≤ M_s + M_{s−1}.
+- Case 3: after dilation by a^{−1} the centered pair sum is exactly −1 (the alternative p−1 forces x = y = m), giving {1, t, −(t+1)}; t, t+1 are not pair magnitudes; dominance holds. Case 4: dilation by (a+b)^{−1}, pair sums exactly ±1, blocks {u+1, −u}, {v, −(v+1)}; the four magnitudes are distinct (equalities give a repeated element or an inverse pair inside C), so the magnitude intervals are disjoint and Theorem 40 applies; width ≤ 2m = p−1.
+- Exhaustive structural enumeration (every core C of size 0, 3, 4 with zero sum and no inverse pair, times every set of inverse pairs on the remaining magnitudes), every output re-checked mod p as a cyclic sequence on the right multiset: p = 5…31, 0 failures (p = 23: 52,735 instances; p = 29: 876,543; p = 31: 2,162,687).
+- Random Theorem 39 instances (unbalanced blocks, dominance, singleton final side): 2,566 tests, 0 failures, width ≤ M_{s−1} + M_s.
+
+**Consequence (unconditional).** Every zero-sum counterexample at any prime has |A \ (−A)| ≥ 5, and ≥ 6 when |A| is even (parity checked). Corollary 40.2 (complements F_p^× \ H with |H \ (−H)| ≤ 4) follows since F_p^× is symmetric.
+
+**Theorem 41 example (r = 29, p = 1009): reproduced.** 87 distinct integers, no inverse pair, sum 0; ladder output integer-simple, width 958, valid mod 1009; minimum canonical mass over all 1,008 dilations 5,800.
+
+**Two-path representability (start 0, both paths in [0, m]).** Counts and failures match the report: m = 1…9 sets 1, 2, 5, 13, 38, 118, 380, 1,261, 4,278; failures 0 through m = 7, 1 at m = 8 ({8, 7, −4, −5, −6}), 4 at m = 9 (including the peel D ∪ {±9}). Theorem 44: D fails at width 8 even with any common start in [0, 8]. Theorem 45 peel D ∪ {±9..±k} fails at width k for k = 9, 10, 11. Theorem 43 (core magnitudes ≤ 7) follows; its integer-sum step needs p > 28, smaller primes being covered by the repo's exhaustive p ≤ 43 verification. Reversal makes the common endpoint the common minimum because both paths start at 0 = min of [0, m] — this is what the subsequent ladder needs.
+
+**Bounded-width conjecture (BW): every balanced set of distinct nonzero integers has a simple cyclic ordering of width ≤ max A − min A − 1.** The reduction to Graham via the canonical lift is correct (P + N = p + r_{n−j} − r_{n−j+1} ≤ p − 1, so width ≤ p − 2). Exhaustive search (all sets with max |x| = m attained by +m): 0 counterexamples for m = 2…13 (m = 12: 182,274 sets, matching the report; m = 13: 650,410 sets, beyond the report). Sharpness for {±1..±m} is clear.
+
+**Not reproduced.** The 598,637-instance audit count (normalisation differs; my own enumeration above supersedes it); the n = 99, 100 examples at p = 151 (sets not specified).
+
+**Status.** Proved here (checked): Graham's conjecture for every zero-sum set with at most four unmatched elements; hence any counterexample has ≥ 5 elements whose negatives are absent. Open: five unmatched elements; BW in general (finite evidence only). BW is the cleanest single statement found so far whose proof would settle the conjecture.
