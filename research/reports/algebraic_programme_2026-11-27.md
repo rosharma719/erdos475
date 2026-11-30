@@ -1689,3 +1689,19 @@ Scripts: `experiments/certify/ladder_checks.py` (independent implementation of t
 **Status.** Proved here (checked): Graham's conjecture for every zero-sum set with at most four unmatched elements; hence any counterexample has ≥ 5 elements whose negatives are absent. Open: five unmatched elements; BW in general (finite evidence only). BW is the cleanest single statement found so far whose proof would settle the conjecture.
 
 **BW sanity check in Z_n.** BW implies that every zero-sum subset of Z_n \ {0} (any n, not only primes) has a cyclic ordering with distinct partial sums. Exhaustive check (`experiments/certify/zn_sanity.py`): true for every n ≤ 20 (26,215 sets at n = 20), so BW is not refuted by its composite-modulus consequence.
+
+## 110. Bounded-width cycle merging (report of 2026-11-30)
+
+Script: `experiments/certify/merging_checks.py`; log `merging_checks.log`.
+
+**Theorem 48 (separable merging): proof checked by hand, verified exhaustively.** Rotating both cycles to start at their minimum and switching at one junction gives b_1..b_{s−1}, c_1, b_s, c_2..c_t; the only new vertex is −b_s + c_1 (or −c_t + b_1), at most P + N, with equality at both junctions impossible since +P lies in only one part. A zero-sum cyclic interval Z has Z∩B, Z∩C zero-sum by separability; each is a cyclic interval of the original B (resp. C) order, hence ∅ or everything; and neither part is contiguous (four colour runs). Exhaustive: all 644 separable zero-sum partitions of balanced sets with max |x| ≤ 8 (count matches the report) merge into a valid BW cycle.
+
+**Theorem 49 (atom-component reduction) and Corollaries 49.1–49.3: checked by hand.** Any zero-sum Z splits into atoms, each inside one component, so every grouping of components is separable; atoms are sequenced by the sign-balancing walk (a repeated vertex would be a proper zero-sum subset).
+
+**Theorem 47 (BW with two positive elements).** Independent implementation of Case I (P, Q first, descending avoiding height P), Case II (balancing walk) and Case III (Lemma 47.1 anchored descending merger, both transfer subcases tried). Exhaustive over all sets {P > Q, −B} with max |x| ≤ 22: 44,055 sets, every output a valid BW cycle. My implementation tries both transfer subcases and checks the output; it supports, but does not separately audit, the proof's specific case selection. Example {232, 233, −1..−30}: width 234, simple mod 269 — reproduced.
+
+**Theorem 50 (single-arc insertion fails).** The cycle (3, 9, 4, 8, 2, 7) in F_11 (vertices {0..5}): all 336 insertions of +1 and −1 (every rotation and pair of positions) give a repeated vertex. The 8-element set is still rearrangeable, e.g. (3, 9, 4, 8, 7, 10, 2, 1).
+
+**BW search total** through m = 14: 3,244,832 sets, 0 counterexamples (matches §109).
+
+**Consequence.** A minimal BW counterexample has ≥ 3 labels of each sign, a connected atom graph with overlapping atoms, and no separable split. Open: merging overlapping atoms (the multi-transfer merger).
