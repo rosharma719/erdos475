@@ -1966,3 +1966,20 @@ Script `experiments/certify/rootdeleted_check.py`; log alongside.
 **New quantitative consequence: checked.** Full rank plus the determinantal bound give p^{n−1−s} ≤ n^{n/2}/2^{n−1}, hence (p ≥ n + 1) s > n/2 − 1 + (n−1)·log 2/log(n+1): for example s > 6.6, 13.3, 26.3, 51.5 at n = 10, 20, 40, 80. The modular rank of a minimal counterexample must be linear in n.
 
 **Example.** A = {1,2,3,4,5,6,7,11} ⊆ F_13: root-deleted ranks (7, 6) (full rank, one modular drop), yet (1,2,3,4,5,7,11,6) is valid (vertices 0,1,3,6,10,2,9,7). Full rank with a modular drop is necessary but not sufficient for a counterexample.
+
+## 131. Multi-atom absorption: split-breaking prefixes (report of 2026-11-30)
+
+Script `experiments/certify/multiatom_checks.py`; log alongside.
+
+**Checked by hand.** Lemma 133 (a zero-sum interval avoiding G_0 would contain the alternating pattern d, g_i, e, g_i′, i.e. four membership transitions). Lemma 134 (two deficient translates of H inside a non-AP F force H, hence F, to be an AP). Theorem 135 (Condition I via Cauchy–Davenport |E_0 + G| ≥ k + 2; Condition II via the translate argument). Theorem 136 (greedy middle portion with ≥ k + 1 candidates, Theorem 135 for the last two groups avoiding the unique dangerous anchor height, completion by the §129 endgame since more than k labels remain). Theorem 137 Case I (atoms of B are disjoint, so every zero-sum subset of B is a union of atoms; a zero-sum AP of length < p is centred at 0, so no size-k atom is an AP). Theorems 139–141 (constructions and reductions) read.
+
+**Verified by computation.**
+- Lemma 133: 3,000 random interleaved completions; no proper union of groups is a cyclic interval.
+- Lemma 134: 3,994 random instances, never more than one deficient translate.
+- Theorem 135: 5,880 random instances meeting Condition I or II; a valid two-step choice always exists.
+- Section 10 array: rows and columns sum to 0, nine distinct magnitudes, all nine membership classes singletons.
+- End-to-end (my implementation of the Theorem 136 construction: nonprogression C-order, interleaving prefix avoiding F, exact completion avoiding F, insertion): 195 random instances (p ≈ 211–233, k = 3, two or three disjoint atoms of size 3–4 forming all zero-sum relations of B); every output is a simple cyclic ordering of A.
+
+**Source note.** The nine-element boundary case cites the CDFV size-22 result (uncertified, §85). It is covered instead by §105 (zero-sum sizes ≤ 9, all primes) or Hicks–Ollis–Schmitt (|A| ≤ 12).
+
+**Status.** Proved: minimum-atom absorption into any complement whose zero-sum atoms are pairwise disjoint (any number of atoms), and into grouped complements with large membership classes. A counterexample needs persistent overlap with small membership classes after deleting every minimum atom (Theorem 140). The array family shows that this regime is nonempty; the open step is a universal split-breaking prefix for the zero-sum hypergraph.
