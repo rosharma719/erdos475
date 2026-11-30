@@ -1,0 +1,41 @@
+p=1009 delta=0.02 interval     : max|theta|=0.99929  bound 1-kappa=0.99994  ok=True
+p=1009 delta=0.02 AP x7        : max|theta|=0.99929  bound 1-kappa=0.99994  ok=True
+p=1009 delta=0.02 two intervals: max|theta|=0.99837  bound 1-kappa=0.99994  ok=True
+p=1009 delta=0.02 random       : max|theta|=0.60207  bound 1-kappa=0.99994  ok=True
+p=1009 delta=0.05 interval     : max|theta|=0.99580  bound 1-kappa=0.99961  ok=True
+p=1009 delta=0.05 AP x7        : max|theta|=0.99580  bound 1-kappa=0.99961  ok=True
+p=1009 delta=0.05 two intervals: max|theta|=0.99054  bound 1-kappa=0.99961  ok=True
+p=1009 delta=0.05 random       : max|theta|=0.32206  bound 1-kappa=0.99961  ok=True
+p=1009 delta=0.1 interval     : max|theta|=0.98360  bound 1-kappa=0.99846  ok=True
+p=1009 delta=0.1 AP x7        : max|theta|=0.98360  bound 1-kappa=0.99846  ok=True
+p=1009 delta=0.1 two intervals: max|theta|=0.96330  bound 1-kappa=0.99846  ok=True
+p=1009 delta=0.1 random       : max|theta|=0.22086  bound 1-kappa=0.99846  ok=True
+p=1009 delta=0.2 interval     : max|theta|=0.93537  bound 1-kappa=0.99384  ok=True
+p=1009 delta=0.2 AP x7        : max|theta|=0.93537  bound 1-kappa=0.99384  ok=True
+p=1009 delta=0.2 two intervals: max|theta|=0.85807  bound 1-kappa=0.99384  ok=True
+p=1009 delta=0.2 random       : max|theta|=0.17811  bound 1-kappa=0.99384  ok=True
+p=1009 delta=0.4 interval     : max|theta|=0.75638  bound 1-kappa=0.97553  ok=True
+p=1009 delta=0.4 AP x7        : max|theta|=0.75638  bound 1-kappa=0.97553  ok=True
+p=1009 delta=0.4 two intervals: max|theta|=0.50371  bound 1-kappa=0.97553  ok=True
+p=1009 delta=0.4 random       : max|theta|=0.09847  bound 1-kappa=0.97553  ok=True
+p=10007 delta=0.02 interval     : max|theta|=0.99934  bound 1-kappa=0.99994  ok=True
+p=10007 delta=0.02 AP x7        : max|theta|=0.99934  bound 1-kappa=0.99994  ok=True
+p=10007 delta=0.02 two intervals: max|theta|=0.99851  bound 1-kappa=0.99994  ok=True
+p=10007 delta=0.02 random       : max|theta|=0.19413  bound 1-kappa=0.99994  ok=True
+p=10007 delta=0.05 interval     : max|theta|=0.99588  bound 1-kappa=0.99961  ok=True
+p=10007 delta=0.05 AP x7        : max|theta|=0.99588  bound 1-kappa=0.99961  ok=True
+p=10007 delta=0.05 two intervals: max|theta|=0.99075  bound 1-kappa=0.99961  ok=True
+p=10007 delta=0.05 random       : max|theta|=0.12932  bound 1-kappa=0.99961  ok=True
+p=10007 delta=0.1 interval     : max|theta|=0.98362  bound 1-kappa=0.99846  ok=True
+p=10007 delta=0.1 AP x7        : max|theta|=0.98362  bound 1-kappa=0.99846  ok=True
+p=10007 delta=0.1 two intervals: max|theta|=0.96338  bound 1-kappa=0.99846  ok=True
+p=10007 delta=0.1 random       : max|theta|=0.08736  bound 1-kappa=0.99846  ok=True
+p=10007 delta=0.2 interval     : max|theta|=0.93545  bound 1-kappa=0.99384  ok=True
+p=10007 delta=0.2 AP x7        : max|theta|=0.93545  bound 1-kappa=0.99384  ok=True
+p=10007 delta=0.2 two intervals: max|theta|=0.85831  bound 1-kappa=0.99384  ok=True
+p=10007 delta=0.2 random       : max|theta|=0.06142  bound 1-kappa=0.99384  ok=True
+p=10007 delta=0.4 interval     : max|theta|=0.75680  bound 1-kappa=0.97553  ok=True
+p=10007 delta=0.4 AP x7        : max|theta|=0.75680  bound 1-kappa=0.97553  ok=True
+p=10007 delta=0.4 two intervals: max|theta|=0.50451  bound 1-kappa=0.97553  ok=True
+p=10007 delta=0.4 random       : max|theta|=0.04151  bound 1-kappa=0.97553  ok=True
+all within bound: True

@@ -2177,3 +2177,16 @@ Digest: `research/reports/incoming/2026-11-30_N_schubert_descent.md`. Script `ex
   - The conservation theorems legitimize the §62 descent lattice: the full family ρ_n ∂_w loses no prime-power information.
   - The open step "Q_{n−1} ≠ 0 ⇒ t Q_{n−1} J_n ≠ 0" is equivalent to Q_n ≠ 0 by single-swap preservation. It is the §65 product-persistence statement, not a reduction.
   - The genuinely new handle is the u-adic filtration (3), which makes leading-layer extraction quotient-compatible.
+
+## 149. Report O: dense greedy + exact pair-reserve absorption (asymptotic; partial checks)
+
+Digest: `research/reports/incoming/2026-11-30_O_reserve_exhaustion_dense.md`. Script `experiments/certify/dense_gap_check.py`, log alongside.
+
+- **L1 (dense spectral gap):** PASS numerically; intervals are the worst case.
+- **L4 (pair-reserve accounting) and sum-conservation closure:** checked by hand.
+- **L2, L3, L5:** read, not audited.
+- **Reading.**
+  - L5 is a fixed-density asymptotic theorem with p₀ ~ exp(α⁻⁶ ε⁻¹³⁷), in a range already covered by the literature.
+  - The absorber is imported from BBKMM; the candidate novelty is L2 (mixing with arbitrary dense labels).
+  - As noted in §147, this line cannot close the all-primes problem. It is archived as an alternative asymptotic architecture.
+  - The all-primes work stays on the deterministic G_f induction and the algebraic leading-layer test.
