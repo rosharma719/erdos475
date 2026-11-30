@@ -1768,4 +1768,4 @@ Rule R0: h < 0 → take a positive label, h > 0 → take a negative label, h = 0
 | 2–9 | 6,095 | 20 | 0 |
 | 10 | 14,752 | 5 | 0 |
 
-Every failure is a symmetric set A = −A ({±1,±2,±3}, {±a,±b,±(a+b)}, {±1..±m}, {±2,±4,±6,±8}, …), and symmetric sets satisfy BW by the ladder (Theorem 39, width r_{s−1}+r_s ≤ P+N−1). Conjecture S*: every balanced set with A ≠ −A has an R0-cycle. S* together with the ladder implies BW, hence Graham's conjecture; S* contains S (for inverse-free sets h = 0 never forces a choice beyond §113's rule up to reflection). m ≥ 11 run in progress.
+Every failure is a symmetric set A = −A ({±1,±2,±3}, {±a,±b,±(a+b)}, {±1..±m}, {±2,±4,±6,±8}, …), and symmetric sets satisfy BW by the ladder (Theorem 39, width r_{s−1}+r_s ≤ P+N−1). Conjecture S*: every balanced set with A ≠ −A has an R0-cycle. S* together with the ladder implies BW, hence Graham's conjecture; On inverse-free sets S* is implied by S (R0 only adds freedom at h = 0). m ≥ 11 run in progress.
