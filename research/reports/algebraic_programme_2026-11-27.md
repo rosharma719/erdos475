@@ -1923,3 +1923,17 @@ Scripts `experiments/certify/cluster_checks.py`, `atom_pair_check.py`; logs alon
 - **Discrepancy / Steinitz** (arXiv 2608.00140, 2604.13355): BW is a one-dimensional Steinitz statement (prefix sums in a window of width P+N−1) with the extra requirement of distinct prefix sums; constructive prefix-discrepancy methods are a candidate source of techniques.
 
 **Consequence for this programme.** The open part of Graham's conjecture is the finite range of primes below an ineffective threshold, for medium-size sets. Two routes: (i) make the large-p proofs effective and close the gap by computation; (ii) an elementary universal proof (BW / S_asym), which would also give the cyclic-group statement and is not implied by the large-p results.
+
+## 128. Characteristic obstruction and sparse relation criterion (report of 2026-11-30)
+
+Script `experiments/certify/torsion_rank_checks.py`; log alongside.
+
+**Context.** The report's certification concern about Costa–Della Fiore–Fontana–Vena (arXiv 2603.20961, March 2026; rational row-span membership via numerical ranks) is the same issue recorded here in §85 and §87; its effectivization conclusion (explicit but astronomically large thresholds in Pham–Sauermann §5 and Nguyen–Tran–Vu §6) matches §87.
+
+**Theorem A (if rank_ℚ B_A = rank_{F_p} B_A then A is rearrangeable; otherwise p^{r−s} ≤ (r+1)^{(r+1)/2}/2^r and p ≤ (s+2)^{(s+2)/2}/2^{s+1}): proof checked by hand.** A forbidden form f in the ℚ-row span keeps the ℚ-rank of [B; f] equal to r; since the F_p-rank is at most the ℚ-rank and equals s = r, f lies in the F_p-row span, contradicting f(a) ≠ 0. A generic integer kernel vector is then distinct, nonzero and zero-sum, and Kravitz's integer theorem orders it; the same permutation works for A. Smith normal form plus the 0/1 Hadamard bound give the inequalities. This complements Theorem 17 (§103).
+
+**Correction.** The stated consequence p ≤ n^{n/2}/2^{n−1} assumes s ≤ n − 2, but s = n − 1 occurs (e.g. p = 11, A = {9,4,7,5,3,8,6,2}: r = s = 7 = n − 1; also p = 13, n = 9: r = 9, s = 8). From s ≤ n − 1 one gets p ≤ (n+1)^{(n+1)/2}/2^n.
+
+**Theorem B (sparse relation criterion): checked.** Interval probability n/C(n,k), the union bound and the three-term Bonferroni lower bound are valid; the bound with a maximum inverse-pair matching is ≥ 1/4 for all n = 6…20 (exact closed form (2n²−11n+18)/(6(n−1)(n−3)) for even n confirmed) and agrees with exact enumeration for n ≤ 9 (0.267, 0.333, 0.295, 0.343). Corollary (binary vectors in an s-dimensional subspace ≤ 2^s, hence rearrangeable if 24(2^s − 1) < (n−1)(n−2)) correct.
+
+**Status.** Every zero-sum counterexample needs a rank drop r > s and at least (n−1)(n−2)/24 + 1 zero-sum bipartitions (≥ 2^s ≥ that bound), with p bounded explicitly in terms of r − s and s. The residual "torsion-rich interval-covering relation systems" is equivalent to the conjecture; not resolved.

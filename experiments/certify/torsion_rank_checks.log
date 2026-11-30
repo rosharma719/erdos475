@@ -1,0 +1,21 @@
+Thm B: n | Bonferroni bound | closed form (even n) | exact (n<=9) | >= 1/4
+6 0.26666666666666666 True 0.26666666666666666 True
+7 0.3333333333333333 None 0.3333333333333333 True
+8 0.2761904761904762 True 0.29523809523809524 True
+9 0.3333333333333333 None 0.34285714285714286 True
+10 0.2857142857142857 True None True
+11 0.3333333333333333 None None True
+12 0.29292929292929293 True None True
+13 0.3333333333333333 None None True
+14 0.29836829836829837 True None True
+15 0.3333333333333333 None None True
+16 0.30256410256410254 True None True
+17 0.3333333333333333 None None True
+18 0.3058823529411765 True None True
+19 0.3333333333333333 None None True
+20 0.30856553147574817 True None True
+s = n-1 example: 11 [9, 4, 7, 5, 3, 8, 6, 2] r 7 s 7
+s = n-1 example: 13 [9, 3, 12, 10, 4, 8, 1, 7, 11] r 9 s 8
+s = n-1 example: 17 [6, 8, 12, 9, 11, 7, 13, 4, 15] r 8 s 8
+s = n-1 example: 19 [17, 15, 8, 9, 11, 1, 7, 14, 13] r 9 s 8
+max (s, r) by n: {4: (1, 1), 5: (2, 2), 6: (4, 4), 7: (5, 5), 8: (7, 7), 9: (8, 9)}
