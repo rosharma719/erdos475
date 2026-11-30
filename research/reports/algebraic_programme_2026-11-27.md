@@ -2381,3 +2381,14 @@ Scripts `experiments/certify/p31_combination_test.py` and `p31_descent_merge.py`
   - Removing one atom lowers μ + ν from 2.77 to below 2 in every case.
   - The absorption step is a per-cycle certificate, not yet a theorem.
   - Next: run this pipeline as a census over all inverse-free zero-sum sets at p = 23..31, to find where (if anywhere) it fails.
+
+## 164. Report AF: sharp fixed-cycle inverse-pair absorption (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_AF_inverse_pair_absorption.md`. Script `experiments/certify/inverse_pair_check.py`, log alongside.
+
+- **r(a) < m/2 ⇒ insertion:** PASS, 36,875/36,875.
+- **Constructed exceptional (alternating) configurations:** total failure of insertion in 3,000/3,000. One adjacent transposition then allows insertion in 3,000/3,000.
+- **Reading.**
+  - Part (1) is the k = 2 case of report K's support criterion.
+  - k = 2 absorption over cycles was already settled (§129).
+  - The equality classification is new and sharp; the escape step remains unproved.

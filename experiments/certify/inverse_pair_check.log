@@ -1,0 +1,6 @@
+[i]   r(a) < m/2: wrap insertion succeeds 36875/36875
+[ii]  r(a) = m/2: 1206 cases; wrap fails 0, all of them alternating 0
+[iii] exceptional: no placement anywhere 0/0
+[iv]  exceptional: one adjacent transposition then wrap insertion works 0/0
+[iii'] constructed exceptional configurations: 3000; no placement of a, -a anywhere: 3000
+[iv']  one adjacent transposition of B then some placement works: 3000/3000
