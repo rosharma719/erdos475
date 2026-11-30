@@ -204,6 +204,16 @@ def greedy_once(Plist, d, h, SR, Fset, p, Rlist, rng):
 
 def analyse(args):
     A, C, p, w = args
+    r = analyse_E(A, C, p, w, 2)
+    if r["big"] and not r["applicable"]:
+        r0 = analyse_E(A, C, p, w, 0)
+        r["relaxE"] = dict(applicable=r0["applicable"], success=r0["success"],
+                           int_dead=r0["int_dead"], witness=r0["witness"])
+    r["maxE_bigR"] = r.get("maxE_bigR")
+    return r
+
+
+def analyse_E(A, C, p, w, Emin):
     k = len(C)
     Cs = set(C)
     B = [a for a in A if a not in Cs]
@@ -221,16 +231,20 @@ def analyse(args):
     zmask = {mk: S for mk, _, S in subs}
     full = (1 << m) - 1
     cands = []
+    maxE = -1
     for mk, sz, S in subs:
         if 2 * sz <= thr2:
             continue
         E = sum(1 for i in range(m) if not mk >> i & 1 and not (S >> ((-B[i]) % p)) & 1)
-        if E < 2:
+        if mk != full:
+            maxE = max(maxE, E)
+        if E < Emin:
             continue
         if mk == full:
             continue
         cands.append((mk, sz, S))
     res["nR"] = len(cands)
+    res["maxE_bigR"] = maxE
     if not cands:
         return res
     res["applicable"] = True
@@ -399,8 +413,20 @@ def main():
     nap = [(p, r) for p, r in allres if r["big"] and not r["applicable"]]
     log(f"big but NOT applicable (every big zsf R has |E_B(R)|<2): {len(nap)}; by (p,k,m):",
         sorted(Counter((p, r['k'], r['m']) for p, r in nap).items()))
+    log("  max |E_B(R)| over big zsf R, distribution by (p,m):",
+        sorted(Counter((p, r['m'], r['maxE_bigR']) for p, r in nap).items()))
+    log("  structurally impossible (m - floor((m-k+2)/2) - 1 < 2, i.e. B\\R too small to hold d plus 2 extenders):",
+        sum(1 for p, r in nap if r['m'] - ((r['m'] - r['k'] + 2) // 2 + 1) < 3))
+    ra = [(p, r) for p, r in nap if r['relaxE']['applicable']]
+    rs_ = [(p, r) for p, r in ra if r['relaxE']['success']]
+    log(f"  E-RELAXED (drop |E_B(R)|>=2): applicable={len(ra)} success={len(rs_)} FAIL={len(ra)-len(rs_)} "
+        f"internal dead-end nodes={sum(r['relaxE']['int_dead'] for p, r in ra)}")
+    log("  E-relaxed by (p,m): ", sorted(Counter((p, r['m'], r['relaxE']['success']) for p, r in ra).items()))
+    for p, r in sorted([x for x in ra if not x[1]['relaxE']['success']],
+                       key=lambda x: (x[0], len(x[1]['A']), x[1]['A'], x[1]['C']))[:10]:
+        log(f"   E-relaxed FAIL p={p} A={r['A']} C={r['C']} k={r['k']} m={r['m']} zmax={r['zmax']}")
     for p, r in sorted(nap, key=lambda x: (x[0], len(x[1]['A']), x[1]['A'], x[1]['C']))[:8]:
-        log(f"  p={p} A={r['A']} C={r['C']} k={r['k']} m={r['m']} zmax={r['zmax']}")
+        log(f"  p={p} A={r['A']} C={r['C']} k={r['k']} m={r['m']} zmax={r['zmax']} maxE={r['maxE_bigR']}")
 
     # failures
     fails = sorted([(p, r) for p, r in allres if r["applicable"] and not r["success"]],

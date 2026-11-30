@@ -2047,3 +2047,12 @@ Script `experiments/certify/twoended_spread.py`; log alongside.
 **Vertex spread.** Over all simple orderings of random B′ (|B′| = 5..9, p up to 101): vertices in B′, −B′ (cycle) / σ − B′ (path), and d + B′ (first label fixed) are visited with probability ≈ 1/|B′|; generic vertices with ≈ c·max(1/|B′|, |B′|/p), c ≈ 2–3. A union bound over an adversarial forbidden set of size 3 fails for p ≤ 23.
 
 **Reading.** Hardness of ABS comes from density (m close to p), not from F; the dense end is exactly where the §109/§125 dense theorems apply. A probabilistic proof of ABS must handle low-depth forbidden vertices (F ∩ (B′ ∪ −B′ ∪ (d + B′))) by the free choice of d and C-ordering, and use spread for the rest.
+
+## 138. Window counterexamples and tail lemmas (subagent verification)
+
+Script `experiments/certify/window_counterex_verify.py`; log alongside. All PASS.
+- Theorem 150 (endpoint inequality) re-derived; no violation in 628 window-admissible prefixes.
+- p = 17, A = {1,2,3,4,5,11,12,13}: minimum atoms exactly {4,13}, {5,12}; both endpoint sequences match (minimum 17, so the window lemma fails for every dilation); exact-spectrum certificate valid, final ordering (4,2,13,5,3,1,11,12) simple.
+- p = 23, A = {1,2,3,7,8,10,11,14,17,19}: inverse-free, minimum atoms exactly the five triples; deleting any one leaves two intersecting minimum atoms; endpoint minima 24, 24, 26, 26, 24 (window lemma fails); certificate valid (C-order (3,1,19), d = 10), final ordering simple.
+- p = 101 Theorem 153 example: C = {13, 88} the unique minimum atom; the window trap and exact-spectrum set {84,89,90,92,93,98} confirmed; no window-valid prefix from 2 exists; prefix (2,1,−5,−11,−7) satisfies Theorem 148; final ordering simple.
+- Theorem 154 (extendible endpoints): 24,340 split-breaking prefixes, 0 violations; proof checked. Theorem 149 (tail shortening): proof checked; 14,084 extensions, 0 failures.
