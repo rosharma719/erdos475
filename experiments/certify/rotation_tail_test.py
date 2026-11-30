@@ -197,6 +197,34 @@ def tasks_for(p, nmax):
                 yield (p, A, C)
 
 
+def brute_tmin(sig, C, p, variant, tmax):
+    """independent brute force: build every candidate ordering of A and test simplicity directly."""
+    m = len(sig); k = len(C)
+    def simple(seq):
+        v = 0; seen = set()
+        for x in seq:
+            v = (v + x) % p
+            if v in seen: return False
+            seen.add(v)
+        return True
+    for t in range(0, tmax + 1):
+        for r in range(m):
+            rot = sig[r:] + sig[:r]        # rot = (b_1, ..., b_m)
+            if variant == 'PRE':
+                cands = [(rot[:m - t] + tuple(pw), 0) for pw in itertools.permutations(rot[m - t:])]
+            elif variant == 'FOL':
+                cands = [(rot[:1] + tuple(pw) + rot[1 + t:], 0) for pw in itertools.permutations(rot[1:1 + t])]
+            else:  # WIN: window rot[0..t], host any position in it
+                cands = [(tuple(pw) + rot[t + 1:], h) for pw in itertools.permutations(rot[:t + 1]) for h in range(t + 1)]
+            for L, h in cands:
+                for co in itertools.permutations(C):
+                    for j in range(1, k):
+                        seq = L[:h] + co[:j] + (L[h],) + co[j:] + L[h + 1:]
+                        if simple(seq):
+                            return t
+    return None
+
+
 def isolated_example():
     p = 13; C = (6, 7); sig = (9, 8, 12, 11, 1, 3, 2, 4, 10, 5)
     B = tuple(sorted(sig)); A = tuple(sorted(B + C))
@@ -235,13 +263,37 @@ def isolated_example():
         if found:
             print(f"   PRE witness (t={t}): rotation {rot}, final simple ordering of A: {found}")
             break
+    for v in ['PRE', 'FOL', 'WIN']:
+        print(f"   brute-force cross-check t_min[{v}] = {brute_tmin(sig, C, p, v, 7)}")
     print(flush=True)
+
+
+def crosscheck(n_samples=400, seed=1):
+    """random sample of (p=13, A, C, sigma): fast t_min == independent brute force."""
+    import random
+    rnd = random.Random(seed)
+    tasks = list(tasks_for(13, 11))
+    bad = 0; done = 0
+    for _ in range(n_samples):
+        p, A, C = rnd.choice(tasks)
+        B = tuple(x for x in A if x not in C)
+        ords = simple_orders(B, p)
+        sig = rnd.choice(ords)
+        ctx = Ctx(B, C, p)
+        for v in ['PRE', 'FOL', 'WIN']:
+            a = ctx.tmin(sig, v); b = brute_tmin(sig, C, p, v, min(len(sig) - 1, TCAP))
+            b = 99 if b is None else b
+            done += 1
+            if a != b:
+                bad += 1; print("MISMATCH", A, C, sig, v, a, b)
+    print(f"== cross-check (random p=13 samples, |A|<=11): {done} (sigma,variant) pairs, mismatches {bad}\n", flush=True)
 
 
 def main():
     budget = float(sys.argv[1]) if len(sys.argv) > 1 else 1500
     T0 = time.time()
     isolated_example()
+    crosscheck()
     plan = [tuple(map(int, s.split(":"))) for s in sys.argv[2].split(",")] if len(sys.argv) > 2 else [(11, 10), (13, 12), (17, 11), (17, 12), (19, 10)]
     done_n = {}
     for p, nmax in plan:

@@ -1,0 +1,142 @@
+
+=== Claim 1: p = 11 example and exhaustive table ===
+   F=[1, 8] P-vertices=(0, 7, 9, 4) Q-vertices=(0, 2, 5) u=4 v=5 R=[3, 4, 5]
+     r=3: u+r=7 (V), v-r=2 (V)
+     r=4: u+r=8 (F), v-r=1 (F)
+     r=5: u+r=9 (V), v-r=0 (V)
+   facts: {'labels_ok': True, 'P_simple': True, 'Q_simple': True, 'meet_only_0': True, 'avoid_F': True, 'sumR': True, 'R_zsf': True, 'blocked': True, 'R_match': True, 'F_match': True}
+[PASS] 1a p=11 example (vertices, F, R zsf, complete blockage) 
+   Convention: B ranges over zero-sum subsets of F_11^x \ {1,10}; C = {1,10}; both
+   C-orders; every d in B; forward arm starts with d; both arms nonempty;
+   R zero-sum-free with |R| >= 3. Grouped by m = |B| ('complement size').
+   m=3: admissible=0 blocked=0
+   m=4: admissible=0 blocked=0
+   m=5: admissible=80 blocked=0  (claimed 80/0)
+   m=6: admissible=440 blocked=0  (claimed 440/0)
+   m=7: admissible=0 blocked=0  (claimed 0/0)
+   m=8: admissible=2652 blocked=22  (claimed 2652/22)
+[PASS] 1b p=11 exhaustive table 80/0, 440/0, 0/0, 2652/22 
+   blocked states at m=8 (order, d, P, Q, u, v, R):
+     ((1, 10), 3, (3,), (6, 7, 2, 5), 3, 2, (4, 8, 9))
+     ((1, 10), 3, (3,), (6, 8, 9, 4), 3, 6, (2, 5, 7))
+     ((1, 10), 3, (3, 2, 5, 9), (4,), 8, 7, (6, 7, 8))
+     ((1, 10), 4, (4,), (2, 3, 9, 6), 4, 2, (5, 7, 8))
+     ((1, 10), 4, (4,), (2, 7, 6, 8), 4, 10, (3, 5, 9))
+     ((1, 10), 4, (4, 2, 3), (9, 5), 9, 8, (6, 7, 8))
+     ((1, 10), 4, (4, 5, 9, 6), (8,), 2, 3, (2, 3, 7))
+     ((1, 10), 7, (7, 2, 6), (9, 8), 4, 5, (3, 4, 5))
+     ((1, 10), 7, (7, 3), (6, 2, 5), 10, 9, (4, 8, 9))
+     ((1, 10), 8, (8,), (5, 7, 6, 2), 8, 2, (3, 4, 9))
+     ((1, 10), 8, (8, 7), (9, 6, 2), 4, 5, (3, 4, 5))
+     ((10, 1), 3, (3,), (6, 4, 5, 9), 3, 9, (2, 7, 8))
+     ((10, 1), 3, (3, 4), (2, 5, 9), 7, 6, (6, 7, 8))
+     ((10, 1), 4, (4, 8), (5, 9, 6), 1, 2, (2, 3, 7))
+     ((10, 1), 4, (4, 9, 5), (2, 3), 7, 6, (6, 7, 8))
+     ((10, 1), 7, (7,), (9, 4, 5, 3), 7, 1, (2, 6, 8))
+     ((10, 1), 7, (7,), (9, 8, 2, 5), 7, 9, (3, 4, 6))
+     ((10, 1), 7, (7, 6, 2, 5), (3,), 9, 8, (4, 8, 9))
+     ((10, 1), 7, (7, 9, 8), (2, 6), 2, 3, (3, 4, 5))
+     ((10, 1), 8, (8,), (5, 3, 2, 7), 8, 5, (4, 6, 9))
+     ((10, 1), 8, (8,), (5, 4, 9, 6), 8, 9, (2, 3, 7))
+     ((10, 1), 8, (8, 9, 6, 2), (7,), 3, 4, (3, 4, 5))
+
+=== Claim 2: p = 43 instance ===
+   |A|=20 |B|=17 sum A mod p=0 sum B mod p=0
+   inverse-free=True; min zero-sum size=3; zero-sum 3-subsets of A: [(1, 2, 40), (1, 12, 30), (1, 15, 27), (1, 18, 24), (2, 11, 30), (2, 14, 27), (2, 18, 23), (7, 9, 27), (7, 12, 24), (7, 14, 22), (7, 39, 40), (8, 11, 24), (8, 12, 23), (8, 38, 40), (9, 10, 24), (9, 11, 23), (9, 12, 22), (9, 37, 40), (9, 38, 39), (10, 11, 22), (10, 15, 18), (10, 37, 39), (11, 14, 18), (11, 37, 38), (18, 30, 38), (22, 24, 40), (22, 27, 37), (23, 24, 39)]
+[PASS] 2a A zero-sum, inverse-free, C a minimum atom (other size-3 atoms: 27)
+   C-orders giving F={2,42,23} with d=24: [(2, 40, 1)]; F is AP: False
+[PASS] 2b d=24, C-order gives F={2,42,23}, non-AP 
+   F=[2, 23, 42] P-vertices=(0, 24, 32, 27, 6, 29, 25, 9) Q-vertices=(0, 34, 20, 10, 16, 4, 17) u=9 v=17 R=[7, 11, 15, 18]
+     r=7: u+r=16 (V), v-r=10 (V)
+     r=11: u+r=20 (V), v-r=6 (V)
+     r=15: u+r=24 (V), v-r=2 (F)
+     r=18: u+r=27 (V), v-r=42 (F)
+   facts: {'labels_ok': True, 'P_simple': True, 'Q_simple': True, 'meet_only_0': True, 'avoid_F': True, 'sumR': True, 'R_zsf': True, 'blocked': True, 'R_match': True, 'F_match': True}
+[PASS] 2c P, Q valid; R={7,11,15,18} zsf; completely blocked 
+   rearrangement DFS (0.00s): [1, 2, 7, 8, 9, 10, 11, 12, 14, 18, 15, 24, 22, 23, 30, 37, 38, 39, 40, 27]
+   partial sums: [1, 3, 10, 18, 27, 37, 5, 17, 31, 6, 21, 2, 24, 4, 34, 28, 23, 19, 16, 0]
+[PASS] 2d A rearrangeable (DFS witness found and checked) 
+   ABS for C=(1, 2, 40): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS with the report's own d=24, F={2,42,23}: True
+   ABS for C=(1, 12, 30): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(1, 15, 27): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(1, 18, 24): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(2, 11, 30): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(2, 14, 27): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(2, 18, 23): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(7, 9, 27): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(7, 12, 24): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(7, 14, 22): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(7, 39, 40): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(8, 11, 24): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(8, 12, 23): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(8, 38, 40): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(9, 10, 24): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(9, 11, 23): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(9, 12, 22): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(9, 37, 40): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(9, 38, 39): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(10, 11, 22): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(10, 15, 18): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(10, 37, 39): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(11, 14, 18): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(11, 37, 38): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(18, 30, 38): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(22, 24, 40): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(22, 27, 37): 102/102 (C-order, d) pairs admit a valid ordering of B
+   ABS for C=(23, 24, 39): 102/102 (C-order, d) pairs admit a valid ordering of B
+[PASS] 2e ABS satisfiable for (A, C={1,2,40}) 
+
+=== Claim 3: p = 83 instance ===
+   The report's p=83 code (the set A, arms P and Q, and the definition of W_0) was
+   NOT available to this verifier; only C, R, F were given. Partial checks only.
+   sum C mod 83 = 0; (C-order, d) giving F={80,81,46}: [((80, 1, 2), 48)]
+   R zero-sum-free: True; sum R = 34 (= v - u)
+   C u R inverse-free: True; R u C has no zero-sum pair; zero-sum 3-subsets of C u R: [(1, 2, 80)]
+[PASS] 3a (partial) C zero-sum, F consistent with d=48 and C-order (80,1,2), R zsf 
+[NOT CHECKED] 3b P, Q, A, W_0 not supplied -- cannot run the report's code
+
+=== Claim 4: remainder-existence theorem, exhaustive p in {11,13,17} ===
+   p=11: (A,C) instances with m>=2k: 85; exceptional (k=2,m=4,two inverse pairs): 30 (of which actually having a zsf 3-subset: 0)
+     existence violations (non-exceptional, no zsf (k+1)-subset): 0
+     k=2: min fraction of zsf (k+1)-subsets = 0.3000; fraction-bound violations = 0
+   p=13: (A,C) instances with m>=2k: 408; exceptional (k=2,m=4,two inverse pairs): 60 (of which actually having a zsf 3-subset: 0)
+     existence violations (non-exceptional, no zsf (k+1)-subset): 0
+     k=2: min fraction of zsf (k+1)-subsets = 0.3000; fraction-bound violations = 0
+   p=17: (A,C) instances with m>=2k: 7520; exceptional (k=2,m=4,two inverse pairs): 168 (of which actually having a zsf 3-subset: 0)
+     existence violations (non-exceptional, no zsf (k+1)-subset): 0
+     k=2: min fraction of zsf (k+1)-subsets = 0.3000; fraction-bound violations = 0
+[PASS] 4a existence of zsf (k+1)-subset (exception k=2,m=4) 
+   (fraction bound 1/(m-k+2): see per-k lines; threshold on k was unspecified)
+   NOTE: only k=2 occurs with m>=2k for p<=17 (k>=3 needs inverse-free |A|>=9 > (p-1)/2),
+   so k>=3 is untested by this exhaustive range.
+
+=== Claim 5: candidate separation and depth inequality ===
+   118366 random zsf R: |L n M| > 1 with |R|>=3: 0; with |R|=2: 28660 (|R|=2 always gives |L n M|=2: L=M)
+[PASS] 5a |L n M| <= 1 for zsf R with |R| >= 3 []
+   blocked states tested: p=11 exhaustive 22, random (p in 11,13,17; 1427 (A,C)) 15060
+[PASS] 5b 3l <= m+f-1+delta on all completely blocked states []
+
+=== Claim 6: two-forbidden-height closure ===
+   p=17: 60 random zsf R (|R| 3..8) tested
+   p=19: 60 random zsf R (|R| 3..8) tested
+   p=23: 60 random zsf R (|R| 3..8) tested
+   p=29: 60 random zsf R (|R| 3..8) tested
+   random: 240 R, 16074 forbidden sets; exhaustive p=17 |R| in (3,4): 49328 (R, pair) tests
+[PASS] 6 two-forbidden-height closure failures=0 e.g. []
+
+=== Summary ===
+  PASS: 1a p=11 example (vertices, F, R zsf, complete blockage)
+  PASS: 1b p=11 exhaustive table 80/0, 440/0, 0/0, 2652/22
+  PASS: 2a A zero-sum, inverse-free, C a minimum atom
+  PASS: 2b d=24, C-order gives F={2,42,23}, non-AP
+  PASS: 2c P, Q valid; R={7,11,15,18} zsf; completely blocked
+  PASS: 2d A rearrangeable (DFS witness found and checked)
+  PASS: 2e ABS satisfiable for (A, C={1,2,40})
+  PASS: 3a (partial) C zero-sum, F consistent with d=48 and C-order (80,1,2), R zsf
+  NOT CHECKED: 3b P,Q assertions, blockage, |W_0|=35, |W_0 n (52-W_0)|=14, other atoms
+  PASS: 4a existence of zsf (k+1)-subset (exception k=2,m=4)
+  PASS: 5a |L n M| <= 1 for zsf R with |R| >= 3
+  PASS: 5b 3l <= m+f-1+delta on all completely blocked states
+  PASS: 6 two-forbidden-height closure
+total time 122.4s

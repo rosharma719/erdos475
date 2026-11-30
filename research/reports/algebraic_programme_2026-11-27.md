@@ -2074,3 +2074,13 @@ Script `experiments/certify/big_tail_test.py`; log alongside. Exhaustive up to d
 - Prefix stage is easy where an admissible R exists: randomized greedy finds a valid prefix in 100% of successes (no internal stalls).
 
 **Reading.** The big-tail route is limited to small m and is killed by interval-like Σ(R); it is not a universal route to ABS. Control of h + Σ(R) (non-interval spectra) would be required.
+
+## 141. Rotation–window absorption census (subagent experiment)
+
+Script `experiments/certify/rotation_tail_test.py`; log alongside. Exhaustive up to dilation: p = 11, 13 (all |A|), p = 17 (|A| ≤ 14), p = 19 (|A| ≤ 12); every minimum atom C and every simple cyclic ordering σ of B. RTA_t: rotate, freely reorder the t labels before the host label, insert C around the host. Variants: FOL (window after the host; mirror of PRE, same totals), WIN (any t+1 consecutive labels, insertion around any of them). Independent brute force agreed on 1,200 random checks.
+
+- k ≥ 3 (all m ≤ 6 available): every σ succeeds at t = 0.
+- k = 2: max t_min grows with m — PRE 2, 3, 3, 4, 5, 6 for m = 5, 6, 7, 8, 10, 11–12; WIN reaches 5 (p = 13, m = 10). Smallest case beyond k+1: p = 11, A = F_11^×, C = {1,10}, σ = (2,3,5,4,9,8,6,7) (PRE 5). Global PRE max 6: p = 13, A = F_13^×, σ = (2,3,4,7,5,11,8,6,10,9). The isolated example needs PRE 4 / WIN 4.
+- Hard σ concentrate where A is dense (A = F_p^× or close, C = {±x}): e.g. at p = 13, m = 10, 11,652 of 25,992 σ fail at t = 0.
+
+**Reading.** A window bound depending only on k is false in the dense k = 2 regime, which is the regime already covered by the ladder (§109) and dense-core theorems (§125). Whether t_min stays bounded outside the solved regimes is open.
