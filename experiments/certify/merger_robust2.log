@@ -1,0 +1,6 @@
+2 splittable 1 robust 2-swap merge ok 1 fails [] 0.0s
+3 splittable 3 robust 2-swap merge ok 3 fails [] 0.0s
+4 splittable 10 robust 2-swap merge ok 10 fails [] 0.0s
+5 splittable 33 robust 2-swap merge ok 32 fails [(5, 1, 2, 3, 4, -1, -2, -3, -4, -5)] 0.1s
+6 splittable 107 robust 2-swap merge ok 106 fails [(6, 1, 2, 3, 4, 5, -1, -2, -3, -4, -5, -6)] 1.0s
+7 splittable 363 robust 2-swap merge ok 360 fails [(7, 1, 3, 4, 5, 6, -1, -3, -4, -5, -6, -7), (7, 2, 3, 4, 5, 6, -2, -3, -4, -5, -6, -7), (7, 1, 2, 3, 4, 5, 6, -1, -2, -3, -4, -5, -6, -7)] 19.5s

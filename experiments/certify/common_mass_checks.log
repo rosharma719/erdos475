@@ -1,0 +1,7 @@
+(a) targets checked 309902; (3) violations 0; rank-restriction (7) violations 0; max n*q = 73/30 = 2.4333
+(b) m=12: gcd(X,Y)=6
+(b) m=24: gcd(X,Y)=6
+(b) m=36: gcd(X,Y)=6
+(b) m=48: gcd(X,Y)=6
+(b) m=60: gcd(X,Y)=6
+(b) m=3660: gcd(X,Y)=6; gcd(a,b)=1; first-moment bound 197721/198616 = 0.9955; P+N-1 = 8183599874; 8183599891 prime True

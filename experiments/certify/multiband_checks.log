@@ -1,0 +1,5 @@
+Thm104 k=20: n 122 sum 0 inverse-free True multiset ok True integer simple True width 561 W 581 p prime True simple mod p True labels distinct mod p True
+   min canonical mass over all dilations 7276 ; dilations passing the global median test 0
+Thm105 ordering vertices [0, 1, 7, 5, 2, 9, 4] distinct True width 9 W 11
+F_23 ordering: set True sum mod 23 0 vertices [0, 3, 8, 15, 1, 12, 2, 14, 5, 21, 16, 10, 7, 6, 4] distinct True
+Thm98 random tests 3936 failures 0

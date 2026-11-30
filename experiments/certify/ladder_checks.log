@@ -1,0 +1,14 @@
+== main theorem |C(A)|<=4: exhaustive structural enumeration ==
+5 {0: 3} failures 0 0.0s
+7 {0: 7, 3: 2} failures 0 0.0s
+11 {0: 31, 3: 40, 4: 20} failures 0 0.0s
+13 {0: 63, 3: 128, 4: 96} failures 0 0.0s
+17 {0: 255, 3: 1024, 4: 1280} failures 0 0.1s
+19 {0: 511, 3: 2688, 4: 4032} failures 0 0.2s
+23 {0: 2047, 3: 16896, 4: 33792} failures 0 1.2s
+== Theorem 41 example r=29, p=1009 ==
+n 87 distinct True inverse pairs 0 sum 0
+integer simple True width 958 valid mod p True
+min canonical mass over dilations 5800
+== random Theorem 39 instances ==
+tests 2566 failures 0

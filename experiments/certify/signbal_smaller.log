@@ -1,0 +1,15 @@
+3 1 smaller class sorted: desc fails 0 asc fails 0 both fail 0 [] 0.0s
+4 2 smaller class sorted: desc fails 0 asc fails 0 both fail 0 [] 0.0s
+5 4 smaller class sorted: desc fails 0 asc fails 0 both fail 0 [] 0.0s
+6 10 smaller class sorted: desc fails 0 asc fails 0 both fail 0 [] 0.0s
+7 26 smaller class sorted: desc fails 0 asc fails 0 both fail 0 [] 0.0s
+8 65 smaller class sorted: desc fails 0 asc fails 0 both fail 0 [] 0.0s
+9 165 smaller class sorted: desc fails 0 asc fails 3 both fail 0 [] 0.0s
+10 435 smaller class sorted: desc fails 0 asc fails 3 both fail 0 [] 0.0s
+11 1159 smaller class sorted: desc fails 0 asc fails 13 both fail 0 [] 0.0s
+12 3088 smaller class sorted: desc fails 1 asc fails 12 both fail 0 [] 0.0s
+13 8301 smaller class sorted: desc fails 1 asc fails 24 both fail 0 [] 0.1s
+14 22534 smaller class sorted: desc fails 1 asc fails 23 both fail 0 [] 0.4s
+15 61550 smaller class sorted: desc fails 4 asc fails 41 both fail 0 [] 1.4s
+16 168900 smaller class sorted: desc fails 4 asc fails 42 both fail 0 [] 5.0s
+17 465774 smaller class sorted: desc fails 6 asc fails 78 both fail 0 [] 18.4s

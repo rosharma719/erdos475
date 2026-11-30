@@ -1,0 +1,6 @@
+closure 2 splittable 1 closed 1 fails [] truncated fams 0 0.0s
+closure 3 splittable 3 closed 3 fails [] truncated fams 0 0.0s
+closure 4 splittable 10 closed 9 fails [([4, 1, 2, 3, -1, -2, -3, -4], 1)] truncated fams 0 0.0s
+closure 5 splittable 33 closed 32 fails [([5, 1, 2, 3, 4, -1, -2, -3, -4, -5], 1)] truncated fams 0 0.2s
+closure 6 splittable 107 closed 100 fails [([6, 4, -1, -2, -3, -4], 4), ([6, 5, -1, -2, -3, -5], 5), ([6, 2, 5, -1, -3, -4, -5], 5), ([6, 4, 5, -1, -2, -3, -4, -5], 5)] truncated fams 0 10.6s
+closure 7 splittable 363 closed 322 fails [([7, 5, -1, -2, -4, -5], 5), ([7, 6, -1, -2, -4, -6], 6), ([7, 2, 6, -1, -3, -5, -6], 6), ([7, 3, 6, -1, -4, -5, -6], 6)] truncated fams 83 744.6s

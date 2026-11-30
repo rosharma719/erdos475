@@ -1,0 +1,13 @@
+3 1 {'V asc': 0, 'V desc': 0, 'U asc(reflected)': 0, 'U desc(reflected)': 0}
+4 2 {'V asc': 0, 'V desc': 0, 'U asc(reflected)': 0, 'U desc(reflected)': 0}
+5 4 {'V asc': 0, 'V desc': 0, 'U asc(reflected)': 0, 'U desc(reflected)': 0}
+6 10 {'V asc': 0, 'V desc': 0, 'U asc(reflected)': 0, 'U desc(reflected)': 0}
+7 26 {'V asc': 4, 'V desc': 0, 'U asc(reflected)': 0, 'U desc(reflected)': 0}
+8 65 {'V asc': 5, 'V desc': 1, 'U asc(reflected)': 0, 'U desc(reflected)': 1}
+9 165 {'V asc': 24, 'V desc': 5, 'U asc(reflected)': 1, 'U desc(reflected)': 1}
+10 435 {'V asc': 34, 'V desc': 10, 'U asc(reflected)': 5, 'U desc(reflected)': 4}
+11 1159 {'V asc': 101, 'V desc': 33, 'U asc(reflected)': 8, 'U desc(reflected)': 7}
+12 3088 {'V asc': 166, 'V desc': 87, 'U asc(reflected)': 21, 'U desc(reflected)': 18}
+13 8301 {'V asc': 345, 'V desc': 210, 'U asc(reflected)': 41, 'U desc(reflected)': 53}
+14 22534 {'V asc': 592, 'V desc': 400, 'U asc(reflected)': 76, 'U desc(reflected)': 114}
+15 61550 {'V asc': 1438, 'V desc': 1277, 'U asc(reflected)': 138, 'U desc(reflected)': 268}

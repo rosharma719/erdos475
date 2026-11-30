@@ -1,0 +1,18 @@
+H1 2 H exists fails: 0 [] | splittable 1 robust-merge ok 1 fails eg [] 0.0s
+H1 3 H exists fails: 0 [] | splittable 3 robust-merge ok 3 fails eg [] 0.0s
+H1 4 H exists fails: 0 [] | splittable 10 robust-merge ok 9 fails eg [[4, 1, 2, 3, -1, -2, -3, -4]] 0.0s
+H1 5 H exists fails: 0 [] | splittable 33 robust-merge ok 31 fails eg [[5, 1, 3, -2, -3, -4], [5, 1, 2, 3, 4, -1, -2, -3, -4, -5]] 0.0s
+H1 6 H exists fails: 0 [] | splittable 107 robust-merge ok 99 fails eg [[6, 1, 4, -2, -4, -5], [6, 4, -1, -2, -3, -4], [6, 5, -1, -2, -3, -5]] 0.2s
+H1 7 H exists fails: 0 [] | splittable 363 robust-merge ok 321 fails eg [[7, 1, 4, -3, -4, -5], [7, 1, 5, -2, -5, -6], [7, 2, 4, -3, -4, -6]] 2.3s
+H2 2 H exists fails: 0 [] | splittable 1 robust-merge ok 1 fails eg [] 0.0s
+H2 3 H exists fails: 0 [] | splittable 3 robust-merge ok 3 fails eg [] 0.0s
+H2 4 H exists fails: 0 [] | splittable 10 robust-merge ok 9 fails eg [[4, 1, 2, 3, -1, -2, -3, -4]] 0.0s
+H2 5 H exists fails: 0 [] | splittable 33 robust-merge ok 32 fails eg [[5, 1, 2, 3, 4, -1, -2, -3, -4, -5]] 0.0s
+H2 6 H exists fails: 0 [] | splittable 107 robust-merge ok 97 fails eg [[6, 4, -1, -2, -3, -4], [6, 5, -1, -2, -3, -5], [6, 1, 3, 4, -2, -3, -4, -5]] 0.2s
+H2 7 H exists fails: 0 [] | splittable 363 robust-merge ok 316 fails eg [[7, 5, -1, -2, -4, -5], [7, 6, -1, -2, -4, -6], [7, 1, 2, 5, -4, -5, -6]] 2.6s
+H3 2 H exists fails: 0 [] | splittable 1 robust-merge ok 1 fails eg [] 0.0s
+H3 3 H exists fails: 1 [[3, 1, 2, -1, -2, -3]] | splittable 2 robust-merge ok 2 fails eg [] 0.0s
+H3 4 H exists fails: 6 [[4, 1, -2, -3], [4, 2, -1, -2, -3]] | splittable 5 robust-merge ok 5 fails eg [] 0.0s
+H3 5 H exists fails: 21 [[5, 1, -2, -4], [5, 2, -3, -4]] | splittable 14 robust-merge ok 13 fails eg [[5, 2, 3, 4, -2, -3, -4, -5]] 0.0s
+H3 6 H exists fails: 71 [[6, 1, -2, -5], [6, 1, -3, -4]] | splittable 43 robust-merge ok 38 fails eg [[6, 1, 2, 3, 4, -1, -4, -5, -6], [6, 1, 2, 3, 4, -2, -3, -5, -6], [6, 1, 2, 3, 5, -2, -4, -5, -6]] 0.1s
+H3 7 H exists fails: 269 [[7, 1, -2, -6], [7, 1, -3, -5]] | splittable 106 robust-merge ok 89 fails eg [[7, 1, 2, 5, -4, -5, -6], [7, 2, 4, 5, -3, -4, -5, -6], [7, 3, 4, 6, -3, -4, -6, -7]] 0.4s

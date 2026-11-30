@@ -1665,3 +1665,224 @@ Scripts: `experiments/certify/boundary_compression_checks.py` (independent imple
 - Theorem 33 as stated for kernel vectors of minimal counterexamples inherits the Theorem 17 framework (zero-projection labels absorbed by minimality); the direct canonical-lift theorems (35–37) need no induction except the n = 6 exception.
 
 **Status.** Theorems 33–38 are consistent with all exact checks. The forbidden canonical-mass band now grows like √(2n), but μ_* can be of order p² (F_p^×, §107), so two boundary switches cannot close the one-dimensional kernel case. Open: structural guarantee of Theorem 38 anchors; multi-arm rectification with bounded reservation sets.
+
+## 109. Alternating block ladder; sets with at most four unmatched elements (report of 2026-11-30)
+
+Scripts: `experiments/certify/ladder_checks.py` (independent implementation of the Theorem 39 ladder and the |C(A)| ≤ 4 construction), `bw_twopath.py` (exhaustive two-path and bounded-width searches); logs `ladder_checks.log`, `main_p29_31.log`, `twopath.log`, `bw.log`.
+
+**Main theorem (|A \ (−A)| ≤ 4 ⇒ rearrangeable, every odd prime): proof checked by hand, construction verified exhaustively.**
+- Theorem 39 traced: after an ascending block each path's first edge (its block maximum ≥ L_i > M_{i−1} ≥ old width) clears the old range, so each path stays simple and ends at its own extreme with width P_i or N_i; final block: x + c = y + d from the global zero sum; translated Y lies in [x+c−w_Y, x+c] with c ≥ max u > M_{s−1} ≥ w_Y, so the bands are disjoint and the connector (largest u last) stays in the gap; width c + w_X ≤ M_s + M_{s−1}.
+- Case 3: after dilation by a^{−1} the centered pair sum is exactly −1 (the alternative p−1 forces x = y = m), giving {1, t, −(t+1)}; t, t+1 are not pair magnitudes; dominance holds. Case 4: dilation by (a+b)^{−1}, pair sums exactly ±1, blocks {u+1, −u}, {v, −(v+1)}; the four magnitudes are distinct (equalities give a repeated element or an inverse pair inside C), so the magnitude intervals are disjoint and Theorem 40 applies; width ≤ 2m = p−1.
+- Exhaustive structural enumeration (every core C of size 0, 3, 4 with zero sum and no inverse pair, times every set of inverse pairs on the remaining magnitudes), every output re-checked mod p as a cyclic sequence on the right multiset: p = 5…31, 0 failures (p = 23: 52,735 instances; p = 29: 876,543; p = 31: 2,162,687).
+- Random Theorem 39 instances (unbalanced blocks, dominance, singleton final side): 2,566 tests, 0 failures, width ≤ M_{s−1} + M_s.
+
+**Consequence (unconditional).** Every zero-sum counterexample at any prime has |A \ (−A)| ≥ 5, and ≥ 6 when |A| is even (parity checked). Corollary 40.2 (complements F_p^× \ H with |H \ (−H)| ≤ 4) follows since F_p^× is symmetric.
+
+**Theorem 41 example (r = 29, p = 1009): reproduced.** 87 distinct integers, no inverse pair, sum 0; ladder output integer-simple, width 958, valid mod 1009; minimum canonical mass over all 1,008 dilations 5,800.
+
+**Two-path representability (start 0, both paths in [0, m]).** Counts and failures match the report: m = 1…9 sets 1, 2, 5, 13, 38, 118, 380, 1,261, 4,278; failures 0 through m = 7, 1 at m = 8 ({8, 7, −4, −5, −6}), 4 at m = 9 (including the peel D ∪ {±9}). Theorem 44: D fails at width 8 even with any common start in [0, 8]. Theorem 45 peel D ∪ {±9..±k} fails at width k for k = 9, 10, 11. Theorem 43 (core magnitudes ≤ 7) follows; its integer-sum step needs p > 28, smaller primes being covered by the repo's exhaustive p ≤ 43 verification. Reversal makes the common endpoint the common minimum because both paths start at 0 = min of [0, m] — this is what the subsequent ladder needs.
+
+**Bounded-width conjecture (BW): every balanced set of distinct nonzero integers has a simple cyclic ordering of width ≤ max A − min A − 1.** The reduction to Graham via the canonical lift is correct (P + N = p + r_{n−j} − r_{n−j+1} ≤ p − 1, so width ≤ p − 2). Exhaustive search (all sets with max |x| = m attained by +m): 0 counterexamples for m = 2…14 (m = 12: 182,274 sets, matching the report; m = 13: 650,410; m = 14: 2,339,736 — beyond the report). Sharpness for {±1..±m} is clear.
+
+**Not reproduced.** The 598,637-instance audit count (normalisation differs; my own enumeration above supersedes it); the n = 99, 100 examples at p = 151 (sets not specified).
+
+**Status.** Proved here (checked): Graham's conjecture for every zero-sum set with at most four unmatched elements; hence any counterexample has ≥ 5 elements whose negatives are absent. Open: five unmatched elements; BW in general (finite evidence only). BW is the cleanest single statement found so far whose proof would settle the conjecture.
+
+**BW sanity check in Z_n.** BW implies that every zero-sum subset of Z_n \ {0} (any n, not only primes) has a cyclic ordering with distinct partial sums. Exhaustive check (`experiments/certify/zn_sanity.py`): true for every n ≤ 20 (26,215 sets at n = 20), so BW is not refuted by its composite-modulus consequence.
+
+## 110. Bounded-width cycle merging (report of 2026-11-30)
+
+Script: `experiments/certify/merging_checks.py`; log `merging_checks.log`.
+
+**Theorem 48 (separable merging): proof checked by hand, verified exhaustively.** Rotating both cycles to start at their minimum and switching at one junction gives b_1..b_{s−1}, c_1, b_s, c_2..c_t; the only new vertex is −b_s + c_1 (or −c_t + b_1), at most P + N, with equality at both junctions impossible since +P lies in only one part. A zero-sum cyclic interval Z has Z∩B, Z∩C zero-sum by separability; each is a cyclic interval of the original B (resp. C) order, hence ∅ or everything; and neither part is contiguous (four colour runs). Exhaustive: all 644 separable zero-sum partitions of balanced sets with max |x| ≤ 8 (count matches the report) merge into a valid BW cycle.
+
+**Theorem 49 (atom-component reduction) and Corollaries 49.1–49.3: checked by hand.** Any zero-sum Z splits into atoms, each inside one component, so every grouping of components is separable; atoms are sequenced by the sign-balancing walk (a repeated vertex would be a proper zero-sum subset).
+
+**Theorem 47 (BW with two positive elements).** Independent implementation of Case I (P, Q first, descending avoiding height P), Case II (balancing walk) and Case III (Lemma 47.1 anchored descending merger, both transfer subcases tried). Exhaustive over all sets {P > Q, −B} with max |x| ≤ 22: 44,055 sets, every output a valid BW cycle. My implementation tries both transfer subcases and checks the output; it supports, but does not separately audit, the proof's specific case selection. Example {232, 233, −1..−30}: width 234, simple mod 269 — reproduced.
+
+**Theorem 50 (single-arc insertion fails).** The cycle (3, 9, 4, 8, 2, 7) in F_11 (vertices {0..5}): all 336 insertions of +1 and −1 (every rotation and pair of positions) give a repeated vertex. The 8-element set is still rearrangeable, e.g. (3, 9, 4, 8, 7, 10, 2, 1).
+
+**BW search total** through m = 14: 3,244,832 sets, 0 counterexamples (matches §109).
+
+**Consequence.** A minimal BW counterexample has ≥ 3 labels of each sign, a connected atom graph with overlapping atoms, and no separable split. Open: merging overlapping atoms (the multi-transfer merger).
+
+## 111. Which merger statements are true? (exhaustive tests, 2026-11-30)
+
+Scripts `experiments/certify/merger_variants.py`, `merger_robust.py`, `merger_invariant.py`, `merger_robust2.py`; logs alongside. "Switch merge": rotate cycles of B and C (zero-sum split A = B ⊔ C), concatenate, swap the two edges at one junction (either order). Width bound is W = max A − min A − 1 throughout.
+
+| statement | result (all balanced sets with a proper zero-sum split, max abs value m) |
+|---|---|
+| V1: some split and SOME cycles of B, C (width ≤ W) switch-merge to a BW cycle of A | **true for every set, m ≤ 8** (1,227 sets at m = 8) |
+| V2: every (atom, rest) split merges for some cycles | false (first: {±1, ±2, ±3}; {±a, ±b, ±(a+b)} families) |
+| V3: every split merges for some cycles | false (same sets) |
+| V1′: some split such that EVERY pair of cycles (width ≤ W) merges | false from m = 4 ({±1..±4}); 35 failures of 363 at m = 7 |
+| same with invariant H1 (min vertex followed by max A) or H2 (max A or min A adjacent to min vertex) | false (8 / 47 failures at m = 6 / 7) |
+| H3 (both extremes adjacent to extreme vertices) | H3-cycles do not always exist (269 sets at m = 7) |
+| robust merge with up to two adjacent swaps anywhere, BW cycles of parts at their own widths | false only on near-full symmetric sets ({±1..±5}, {±1..±6}, three at m = 7) |
+
+**Reading.** (i) Every splittable BW instance through m = 8 has a witness that is a one-switch merge of cycles of the two parts — the merger exists. (ii) It cannot be proved as a statement about arbitrary part cycles, even with two swaps or with natural boundary invariants: the part cycles have to be chosen (or built jointly, as in Lemma 47.1). (iii) The robust-merge failures with two swaps are dense symmetric sets, which satisfy BW by the ladder (Theorem 39, width r_{s−1} + r_s = P + N − 1); local merging and the global ladder fail in complementary places.
+
+## 112. Multi-path merging, sign-group interleaving, inverse-free sign balancing (report of 2026-11-30)
+
+Scripts `experiments/certify/signbal_checks.py`, `invfree_signbal.py`, plus the option-1/option-2 tests `joint_sweep*.py`, `richness*.py`; logs alongside.
+
+**Reproduced exactly.** Theorem 54: the only proper zero-sum blocks of {−5,−4,−1,2,3,5} containing −5 are {−5,5}, {−5,2,3}; (2,−1,3,5,−4,−5) is a BW cycle (vertices 0,2,1,4,9,5). Theorem 57 example: group sums 1000, spectrum intersection {0,1000,2000}, all equalities by whole groups, stated ordering BW-valid, width 742 ≤ W = 900. Five-group obstruction: 0 of 7,776 orderings give disjoint descending paths. Theorem 53: my own implementation of the Theorem 51 sweep on the k = 3, 4 constructions gives simple cycles of widths 6,442,667 and 80,697,725 (as reported), inverse-free, n = 159, 384; moduli prime.
+
+**Checked by hand.** Theorem 51 (highest-first sweep; at most f forbidden heights; endgame blocked only if the other paths' endpoints give a saturating matching). Theorem 55 (balancing walk preserves both circular sign orders, so a zero-sum cyclic interval is compatible with both). Theorem 56 (a proper zero-sum Z has proper nonempty positive projection; doubled representative pattern has ≥ 4 transitions; insertion never decreases transitions).
+
+**Inverse-free sign-balancing conjecture** (every balanced inverse-free integer set has a simple cycle obeying h < 0 → positive, h ≥ 0 → negative; width ≤ P+N−1 automatically; would give Graham for all inverse-free zero-sum subsets of every Z_n, since canonical lifts of inverse-free sets are inverse-free). Independent exhaustive search: counts match the report (708 for m ≤ 10; 1,159; 3,088; 8,301; 22,534; 61,550; 168,900; 465,774; 1,290,544 for m = 11…18), 0 failures through m = 18.
+
+**Own tests (option 1/2).** P⁺ (each positive label can leave the minimum vertex of some BW cycle) holds through m = 13 but is not closed under 1-switch merges (41 failures at m = 7). The joint k-run greedy sweep (searched order and run assignment, greedy within runs) succeeds on every set with k = 2, 3 positive labels through m = 12, and on every balanced set (any k, fewer-label side taken as positives) through m = 10 (14,752 sets at m = 10; the m = 11 run hit the background time limit).
+
+Extension: inverse-free sign balancing also holds for m = 19 (3,590,021 sets, 0 failures). Deterministic greedy versions (no backtracking; choose largest / smallest / closest-to-0 admissible label) fail often (m = 14: 11,048 / 7,110 / 8,030 of 22,534; `greedy_signbal.py`): any proof must be an existence (exchange) argument, not analysis of a fixed greedy rule.
+
+## 113. Attempt on Theorem S (inverse-free sign balancing), 2026-11-30
+
+**Status: not proved.** Findings that constrain any proof:
+
+1. *Exact reformulation.* A = U ⊔ (−V), U ∩ V = ∅, ΣU = ΣV = T. For orders with prefix sums U_i, V_j the sign-balancing walk is the merge of the two prefix-sum lists (step in i iff U_i < V_j); visited states (i, j) have height U_i − V_j, and a collision is an interval of the U-order and an interval of the V-order with equal sums, both endpoints visited. S: some pair of orders has injective merge differences.
+2. *Evidence.* 0 failures through m = 21 (43,604,892 inverse-free balanced sets in total; 28,067,944 at m = 21; `invfree_signbal.py`, log `invfree_signbal_ext.log`).
+3. *Refuted proof routes.* Fixed greedy rules fail (§112). Local descent has bad local minima for every tested move set and potential (`signbal_landscape.py`): adjacent swaps / all transpositions × collision count / first-collision position — e.g. m = 9, 2,181 / 3,181 / 299 / 435 locally minimal non-solution states. So no "no bad local minima" exchange proof with these potentials.
+4. *Stronger statement found (S′).* Sort the sign class with fewer elements (V on ties); some order of the larger class then works, with the smaller class sorted ascending or descending: 0 failures through m = 17 (`signbal_smaller.py`). Descending alone fails only 6 times at m = 17 (465,774 sets), all with |U| = |V| = 4, e.g. {−10, −5, −4, −3, 1, 2, 7, 12}; ascending alone fails 78 times. Sorting the larger class, or the class containing max |x|, fails (`signbal_rule.py`).
+
+S′ reduces S to a one-sided problem: the smaller class's prefix sums are a fixed, monotone-gap point set, and only the larger class's order is chosen. This is the form to attack next (for example, by induction on the larger class, inserting its largest element).
+
+## 114. Movable-phase rectification (report of 2026-11-30)
+
+Script `experiments/certify/phase_checks.py` (independent phase-sweep simulator, exact; half-integer phases in doubled units); log `phase_checks.log`.
+
+**Theorems 58–59: verified exactly.** For every balanced set with max |x| ≤ 7 (inverse pairs allowed), three random circular order pairs each, every half-integer phase (24,222 phase walks): width ≤ P+N−1 always; the per-phase collision count equals the number of compatible splits Z whose arc I_Z = (d − min(u_i,u_i′), d + min(v_j,v_j′)) mod T contains θ (d = U_i − V_j) — 0 mismatches; Σ_θ C(θ) = Σ_Z w(Z) for every order pair.
+
+**Examples reproduced.** (1, 5, −2, 8, −3, −4, −5): vertices 0, 1, 6, 4, 12, 9, 5, width 12 = W. Exact E[collisions] over all orders and phases: 27/28 for U = {1,5,8}, V = {2,3,4,5} (as stated); 16/21 for the inverse-free U = {3,4,7}, V = {1,2,5,6}. Theorem 64: orders (8,3,7), (4,6,2,5,1) have no collision-free phase; with (4,6,2,1,5), doubled phases 1 and 35 work; the stated ordering is simple (width 10 ≤ 13).
+
+**Checked by hand.** Theorem 60 (uniform circular orders: contiguity probabilities r/C(r,a), s/C(s,b); conditional expected weight via m_U, m_V); Corollary 60.1; Theorem 61 (interleaving leaves only singleton-block intervals or their complements; orientation via S_U + S_V < T; the ending-boundary state needs overlapping incoming cells, impossible for disjoint blocks); Theorem 63 (distinct subset sums + no X+Y = T force identical singleton intervals; phase with min(θ, T−θ) > max E prevents self-overlap). Constructions 62 and 6.1 not re-run.
+
+**Relation to §113.** A phase walk, shifted by 1/2, is exactly an integer cycle obeying h < 0 → positive, h ≥ 0 → negative, with no requirement that it visit 0. The S search of §113 found such cycles visiting 0, so the uncovered-phase conjecture (Section 10 of the report) holds for all inverse-free sets with max |x| ≤ 21; it is implied by S and slightly weaker. Theorem 59 gives a fast exact test per order pair (union of O(|U|²|V|²) arcs).
+
+## 115. Relaxed sign rule covers inverse pairs (2026-11-30)
+
+Rule R0: h < 0 → take a positive label, h > 0 → take a negative label, h = 0 → either; cycle simple and width ≤ P+N−1 (checked explicitly). Exhaustive over all balanced sets (`experiments/certify/relaxed_rule.py`, `relaxed_sym.py`; logs alongside):
+
+| m | sets | R0 failures | non-symmetric failures |
+|---|---|---|---|
+| 2–9 | 6,095 | 20 | 0 |
+| 10 | 14,752 | 5 | 0 |
+
+Every failure is a symmetric set A = −A ({±1,±2,±3}, {±a,±b,±(a+b)}, {±1..±m}, {±2,±4,±6,±8}, …), and symmetric sets satisfy BW by the ladder (Theorem 39, width r_{s−1}+r_s ≤ P+N−1). Conjecture S*: every balanced set with A ≠ −A has an R0-cycle. S* together with the ladder implies BW, hence Graham's conjecture; On inverse-free sets S* is implied by S (R0 only adds freedom at h = 0).
+
+Extension (`relaxed_nonsym.py`, symmetric sets skipped since the ladder covers them): m = 11, 12, 13 — 50,541 / 180,226 / 646,314 non-symmetric balanced sets, 0 R0 failures. S* therefore holds for every non-symmetric balanced set with max |x| ≤ 13.
+
+## 116. Independent mass-block resampling (report of 2026-11-30)
+
+Script `experiments/certify/block_resampling_checks.py`; log alongside.
+
+**Reproduced.** Repaired Theorem 64 example: (3, −5, 8, −1, −4, −6, 7, −2) uses the right multiset, vertices 0, 3, −2, 6, 5, 1, −5, 2 distinct, width 11 ≤ 13. Independent brute force over the pair block {8, 3} (both orientations) with V = (4,6,2,5,1) fixed and all phases: solutions at θ = 6.5 and 7.5, both with U order (3, 8, 7).
+
+**Checked by hand.** Theorem 71 (with V and θ fixed, each overlay cell lies in one positive cell; heights depend only on the containing block's permutation; width as Theorem 58). Theorem 72 (conflicts are pairwise between blocks, so the exact condition is a 2-SAT instance). Theorem 73 (event order changes only at integer phases u − v mod T). Theorem 74: Pr(h ∈ X_i | G_i) ≤ ρ_i(h)/(1−κ_i); union bound gives β_ij; LLL with x = (9/4)β, neighbourhood product ≥ (2/3)² = 4/9; Moser–Tardos Σ x/(1−x) ≤ (3/2)Σx ≤ (27/8)·(k/2)·(4/27) = k/4. Formulas (4)–(5) (probability the first |S| labels are S is 1/C(m,|S|); last label uniform in S).
+
+**Caveats.** Theorem 76 rests on "Theorem 66" (q_B(t) ≤ 27/m), from a report not received here. Sanity check only: over 600+ random blocks and {1..m}, m ≤ 12, max m·max_t q_B(t) = 2.37, consistent with (far below) 27. The pair-repair audit (708 sets, seeded orders) and the Theorem 77 family (k = 20, 40, huge integers) were not re-run. Theorem 74 is conditional on small local energies; no universal decomposition is known, and phase constructions cannot cover symmetric sets like {±1,±2,±3}. Note §115: with the h = 0 relaxation, symmetric sets are the only failures through m = 13 and are covered by the ladder.
+
+## 117. Deterministic absorption + probabilistic repair (report of 2026-11-30)
+
+Script `experiments/certify/hybrid_checks.py`; log alongside.
+
+**Verified by exhaustive comparison.** Theorem 78 (forced literals S extend a satisfiable 2-SAT formula iff no ℓ ⇝ ¬m for ℓ, m ∈ S): 2,880 random tests, 0 mismatches against brute force. Theorem 79 (hybrid projection: chosen random-block profiles extend iff each is admissible and every pair is compatible, compatibility including indirect implication-path conflicts): 4,725 external-profile checks on random abstract systems, 0 mismatches against enumeration of all binary assignments; 235 of the failures are caused only by indirect pairwise conflicts (no direct overlap), confirming that the projected constraints are genuinely new but never more than pairwise.
+
+**Checked by hand.** Theorem 78 proof (forward closure + contrapositive). Theorem 80 (deletion induction: Z(S∖i) − Z(S) ≤ Σ_j p_ij Z(S∖{i,j}) by independence of E_ij from the other blocks, then Z(S∖{i,j}) ≤ Z(S∖i)/a_j); Corollary 80.1 with a_i = 1/2 gives the 1/4 budget (existence only; the k/4 repair bound still needs the 4/27 condition). Theorem 81 (union bound with the reachability-expanded kernel). Chain gadget: q binary blocks on q+1 heights, pigeonhole failure exactly when both endpoints are occupied (probability 1/16).
+
+**Not re-run.** The arithmetic realization (Theorem 82) and the 40/388/768-element families. As the report notes, universal existence of a Theorem 83 decomposition with singleton blocks allowed is equivalent to the existence of a successful phase-balanced ordering, so the open step is a constructive selection theorem; and threshold constructions still cannot reach symmetric sets (§115 handles those via the ladder).
+
+## 118. Check of Theorem 66 (renewal bound q_B(t) ≤ 27/m)
+
+Statement checked (as used by Theorems 75–76; the report stating Theorem 66 was not received): for m distinct positive integers B with total M and 0 < t < M, q_B(t) = Pr(a uniform random ordering of B has a prefix of sum t) ≤ min(1, 27/m). Exact formula q_B(t) = Σ_{S ⊆ B, ΣS = t} 1/C(m, |S|) (distinct equal-sum subsets cannot both be prefixes). Script `experiments/certify/theorem66_check.py`; log alongside.
+
+- Exhaustive over all subsets of {1..n}, n ≤ 16: max m·q = 2.498 (B = {1..12, 15}, t = 78).
+- Adversarial local search (m ≤ 30, labels < 4m): max m·q = 2.306.
+- B = {1..m}: the maximum is at t = m (or M − m); exact rationals q = 143/630, 9583/77520, 151621/1781325 for m = 10, 20, 30; m·q = 2.70, 2.713, 2.7165, 2.7178 for m = 300, 1,000, 3,000, 10,000 — tending to e. Heuristic: k-part distinct partitions of m number ≈ m^{k−1}/(k!(k−1)!), each hit with probability ≈ k!/m^k, giving Σ_k 1/(m(k−1)!) = e/m.
+
+**Verdict.** No violation; the bound holds in every test with constant ≤ e·(1+o(1)) observed, an order of magnitude below 27, and the extremal constant appears to be at least e (approached by {1..m}). Not a proof of Theorem 66; its proof (not seen here) still needs checking.
+
+## 119. Common-mass theorem and renewal bound (report containing Theorems 65–70, now received)
+
+Script `experiments/certify/common_mass_checks.py`; log alongside. This is the report cited as "Theorem 66" in §116–§118.
+
+**Theorem 66 (q_E(t) ≤ 653/(25(n+12)) ≤ 27/n): proof checked line by line; correct.** Forward overshoot injection (swap X_k with a larger unused c; inverse via first crossing and a = t − Σ_{<k}), backward version, G(S) = L/k + R/(n−k), Markov for G ≥ n/6; for G < n/6 and k ≤ n/2: k < n/6 and the identity τ − x/2 − (τ−x)(1−x)/(1−2x) = x(1/2 − τ)/(1−2x) give average normalized rank ≥ 5/6; deletion + unique completion gives the factor 1/(n−k+1); Hoeffding without replacement; 2(k−1)δ_k² = 2(k−2)/9 + 1/(18(k−1)); Σ e^{−2j/9} ≤ 101/20; total 353/(25n) + 12(1−q)/n. Exact computation over all subsets with max element ≤ 13 (309,902 targets): inequality (3) J ≤ 2(1−q) never violated; rank restriction (7) never violated (for k > n/2 the complement, in original ranks, is the small bad set); max n·q = 73/30, at the report's example. With §118 (max ≈ e for {1..m}), the constant 27 is loose by a factor ~10.
+
+**Theorems 65, 67: checked.** Compatibility probability rs/(C(r,a)C(s,b)) times conditional weight (m_U + m_V)/T ≤ (r+s)/(rs) gives a per-split contribution ≤ (r+s)/(C(r,a)C(s,b)); grouping by common mass gives E[C] ≤ ((r+s)/2) Σ_{t∈M} q_U(t)q_V(t) ≤ 729(r+s)M/(2rs).
+
+**Family A_m.** gcd(X, Y) = 6 for m = 12, 24, 36, 48, 60, 3660; at m = 3660: gcd(a, b) = 1, bound 197721/198616 ≈ 0.9955, P+N−1 = 8,183,599,874, modulus 8,183,599,891 prime. Independent reproduction: random circular orders and a random half-integer phase gave a collision-free phase walk on the first attempt (width 8,129,768,634 ≤ P+N−1; my random seed, so width differs from the report's 8,065,877,566).
+
+**First-moment obstruction reproduced exactly.** U = {41,44,45,48,49,52}, V = {42,43,46,47,50,51}: E[C] over all circular orders and phases = 131/100; the stated ordering is simple, width 97 ≤ 102.
+
+**Checked by hand.** Theorem 68 (quotient reduction via minimality and canonical lifts mod d; zero-residue blocks separated by a phase when Z_U + Z_V < T). Theorem 69 (half-mass): Case I reduces U mod d to a two-negative set (Theorem 47; width ≤ d − 2); Case II has exactly two compatible splits, each forbidding ≤ u + v phases with u, v < d/2. Theorem 70 collects necessary conditions correctly.
+
+**Correction to §116/§118.** Theorem 66 is now received and its proof verified; Theorem 76's dependence on it is sound.
+
+## 120. Congruence-separated expansion and single-resource cores (report of 2026-11-30)
+
+Script `experiments/certify/congruence_checks.py`; log alongside.
+
+**Checked by hand.** Theorem 84 (scaling a BW cycle of C/d by d leaves d − 1 units of slack; expanded internal vertices lie in [h + min(0,c), h + max(0,c) + d − 1] with nonzero, block-disjoint residues, so the width stays ≤ max C − min C − 1 ≤ P+N−1). Theorem 85 (the two paths occupy [h, h+d−1] and [h+c, h+c+d−1], disjoint since |c| ≥ d; non-start vertices in [1, d−1] have nonzero residues). Corollary 85.1 (decreasing alternating path r_1, −r_2, r_3, … is simple in [0, r_1]). Corollary 85.2 (cut a min-rooted BW cycle of D at any vertex). Theorem 86 (pseudoforest orientation: trees spare one vertex, unicyclic components none). Theorem 87: feasible cores are the independent sets of the bicircular matroid, so greedy is optimal. Theorems 88, 89, 91 (averaging; disjoint pair intervals vs s negative boundaries; union bound + disjoint resources + Theorem 86).
+
+**Verified by computation.** Corollary 85.1 on 1,500 random instances (C/d balanced with max |x| ≤ 6, d ≤ 9, random pair sets {±r}, r < d; BW cycle of C/d by DFS, expansion by Theorem 85): all valid BW cycles. The 64-element example (d = 17, 17·{233, 232, −1..−30} ∪ {±1..±16}, p = 4481): my construction (Theorem 47 core + alternating path) gives a valid integer BW cycle of width 3,978 (as reported), simple mod 4481, labels distinct mod p, p prime. Theorems 86–87 on 3,000 random multigraphs with loops, parallel edges and occupied vertices: 0 mismatches against brute force. Theorem 92: with V = (1,2,3,4,6) fixed no phase works; with (1,2,3,6,4) seven phases work; the stated ordering is simple.
+
+**Not re-run.** Theorem 90 arithmetic tree family (92 and 476 labels).
+
+**Consequence for the induction.** A minimum BW counterexample admits no split A = C ⊔ D with C ⊆ dℤ nonempty and max D − min D ≤ d (Corollary 85.2, using minimality for both C/d and D), and in particular no split into multiples of d plus inverse pairs of magnitude < d.
+
+## 121. Median compression with at most one repair (report of 2026-11-30)
+
+Scripts `experiments/certify/median_compression.py` (independent implementation of the strict-cut case of Theorem 93: median split, Theorem 94 two-colour sweep, final-pair reversal; doubled units), logs `median_compression.log`, `median_example120.log`.
+
+**Checked by hand.** Theorem 93, strict cut: |U_H| = |V_L|, |V_H| = |U_L| and both paths have displacement D; bases lie in [0, D] and peaks in [H, D + w_m] with H > D, so cross-type collisions are impossible; the sweep (advance the lower path) leaves only forced final type-one peaks, and two distinct collisions would contradict monotonicity; reversing the final pair moves its peak to D − H < 0; widths D + w_m and H + w_m are both < max U + max V (each sign class has a high magnitude). Theorem 96 / Corollary 96.1 (translation leaves D unchanged and raises w_{m+1}). Theorem 97 (two-valued kernel vector: arm X has injective projections 0, c, …, rc; each greedy step of arm Y has ≤ 1 forbidden endpoint; zero-projection labels absorbed by minimality as in Theorem 17). Lemma 95 (median tie) read but not implemented.
+
+**Verified by computation.** Every pair of equal-size equal-sum subsets U, V ⊆ {1..14} (up to swapping) with a strict median cut, translated by the Theorem 96 amount when D ≥ w_{m+1}: 352,146 instances (2,193 untranslated), construction always succeeds, never stuck; 107,632 needed the final-pair reversal. 119,610 tie instances skipped. 120-element example (p = 5101): balanced, inverse-free, D = 1800 < w_{m+1} = 1861, construction valid with no repair, min canonical mass over all dilations 19,971, P+N−1 = 3,838 < p.
+
+**Scope.** Equal sign-class sizes and D < w_{m+1} (or translated sets). This gives BW for the concentrated comparable-magnitude regime; it does not cover unequal cardinalities or large dispersion (multi-median compression is open).
+
+**Reach without translation (`median_reach.py`).** All strict-cut equal-size sets from {1..14}: when D < w_{m+1} the construction succeeds 2,193/2,193; when D ≥ w_{m+1} (the typical case, 349,953 sets) it succeeds only 51,056 times (14.6%). First failures: U = {1,2,5}, V = {1,3,4} (D = 4 ≥ w_{m+1} = 3). The dispersion hypothesis is therefore essential to the mechanism, not a proof artefact; the unconditional regime is a small fraction of balanced sets.
+
+**Status of the programme (2026-11-30).** Graham's conjecture (Erdős #475) is not proved here. Proved, checked classes: zero-sum sizes ≤ 9 at all primes (§105, SAT, no DRAT); |A \ (−A)| ≤ 4 (§109); two-positive sets (Theorem 47); half-mass systems (Theorem 69); sparse common-mass spectra (Theorem 65); localized/aligned absorption families (Theorems 61, 63); congruence-separated absorption (Theorems 84–85); concentrated equal-size sets (Theorem 93). Single sufficient statement: S* (§115), verified for all non-symmetric balanced sets with max |x| ≤ 13; no proof.
+
+## 122. Attempt on the three open steps (2026-11-30)
+
+**Inductive strengthenings of S\*** (`experiments/certify/sstar_invariants.py`, `sstar_I1prime.py`; non-symmetric balanced sets only; "first edge" = edge leaving vertex 0):
+
+| candidate | result |
+|---|---|
+| I1: every unmatched label can be the first edge | false from m = 4 ({4,1,2,−3,−4}, x = −3); 99 / 14,240 failures at m = 10 |
+| I2: every label can be the first edge | false (121 at m = 10) |
+| I3: every unmatched label can be the last edge | false (6,218 at m = 10) |
+| I1′: some unmatched label can be the first edge | true through m = 9; false at m = 10 (2 near-symmetric sets, e.g. {10,1,2,4..9,−3..−10}) |
+
+None of the natural anchor-on-an-unmatched-label invariants survives, so S* does not reduce to an induction of this form.
+
+**Median compression with unequal sign sizes.** Pure (+H, −L) pairing needs |U_H| = |V_L| and |V_H| = |U_L|, whose sum forces |U| = |V|; an extension needs blocks with uneven sign counts (new construction, not attempted).
+
+**Multi-median compression.** Not achieved; §121 shows the single-median mechanism succeeds on only 14.6% of high-dispersion sets.
+
+None of the three steps is completed; the conjecture remains open.
+
+## 123. Multi-band compression (report of 2026-11-30)
+
+Script `experiments/certify/multiband_checks.py`; log alongside.
+
+**Checked by hand.** Theorem 98 (bases x + s_i above the old path; troughs strictly increasing with gaps d_i + L_i − L_{i+1} > 0, top trough x + D − H_k < x − w; width D + L_1). Theorem 99 (inverse-pair bands jump below the whole path, then exchange + negate restores the invariant; an untouched path keeps width < J ≤ R; closure identity x − y + u − v = 0, intervals separated by u > w_Y, width u + w_X < u + v). Theorem 100 (uncrossing). Theorems 101–103 (monotone DP; unmatched tails add S). Theorem 105 (connector case analysis: u ∈ {6, 7} forces width ≥ 13; u = 1 forces Y empty but a negative label stays unmatched; reflection likewise).
+
+**Verified by computation.** Theorem 98 on 3,936 random admissible instances: simple, disjoint from the old path, ends at the maximum, width exactly D + L_1. Theorem 104 family, k = 20 (n = 122): my implementation of the Theorem 99 construction with the stated matchings gives a simple integer cycle of width 561 (as reported, W = 581), simple mod the prime 587, labels distinct mod p; min canonical mass over all 586 dilations 7,276 and no dilation passes the global median test (both as reported). Theorem 105 ordering (1,6,−2,−3,7,−5,−4): simple, width 9. The F_23 ordering: correct set, sum 0, vertices distinct mod 23.
+
+**Not re-run.** The 63,332- and 4,533-instance audits and the sampled modular audit (algorithms' candidate-matching families not reimplemented).
+
+**Status.** Multi-band compression removes both restrictions of §121 under explicit clearance inequalities; Theorem 105 shows that single-pair interval-separated closure cannot be universal. The open step is closure with overlapping intervals (condition 𝒱_X ∩ (v + 𝒱_Y) = ∅), which is again equivalent in strength to the remaining conjecture unless made constructive.
+
+## 124. Exact two-path closure (report of 2026-11-30)
+
+Script `experiments/certify/twopath_closure_checks.py`; log alongside.
+
+**Theorem 107 (exact criterion: disjoint monotone paths exist unless F = {a−c, b−c} with c < a < b < d): verified exhaustively.** All disjoint increment sets E, F ⊆ {1..8} with |E|, |F| ≤ 4 and every relative offset with four distinct endpoints: 103,402 configurations, 72 predicted exceptions, 0 mismatches against brute force over all orderings. Theorem 106's proof checked by hand: the only dangerous endgame is Δ = d − b among the last two increments of X; the one-step reservation h + Δ is created safely (Cases A, B); if both of Y's last two choices were blocked, v = b − h = e ∈ E ∩ F, contradiction.
+
+**Theorem 109 / Corollary 109.1 / Theorem 110: checked by hand.** The cycle in Theorem 109 is (in the consistent reading) 0 →R→ S →+Q→ Q+S →(X backward)→ x →+P→ x+P →(Y backward)→ N →−N→ 0, width x + P < P + N. Theorem 110: Case II uses P > Q ≥ N; Case III's reserved height 1 + b cannot trap since T − q ≥ P + 1; the symmetric exception ordering is valid. Statement check: every set {1, Q, P} ∪ (−V), V ⊆ {1..12}, |V| ≤ 8 (62,289 sets) has a BW cycle (by search; the report's specific construction was not reimplemented).
+
+**Examples.** (1, 6, −3, −2, 7, −4, −5): vertices 0, 1, 7, 4, 2, 9, 5, width 9 — resolves the Theorem 105 obstruction. Three-path example (E_i = {3,5}, {1,6}, {2,4}, starts 0, 3, 5): no disjoint construction (confirmed).
+
+**Status.** Two-path closure is exact; three-path fixed-endpoint closure fails. The open step remains a structural reduction of arbitrary balanced sets to two interacting monotone paths.

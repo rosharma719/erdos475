@@ -1,0 +1,13 @@
+Thm44: D two-path at width 8, start 0: False ; any common start in [0,8]: False
+Thm45: D+-(9..9) two-path at width 9: False
+Thm45: D+-(9..10) two-path at width 10: False
+Thm45: D+-(9..11) two-path at width 11: False
+1 sets 1 two-path failures at width m: 0 [] 0.0s
+2 sets 2 two-path failures at width m: 0 [] 0.0s
+3 sets 5 two-path failures at width m: 0 [] 0.0s
+4 sets 13 two-path failures at width m: 0 [] 0.0s
+5 sets 38 two-path failures at width m: 0 [] 0.0s
+6 sets 118 two-path failures at width m: 0 [] 0.0s
+7 sets 380 two-path failures at width m: 0 [] 0.4s
+8 sets 1261 two-path failures at width m: 1 [(8, 7, -4, -5, -6)] 8.3s
+9 sets 4278 two-path failures at width m: 4 [(9, 8, -4, -6, -7), (9, 1, 8, -5, -6, -7), (9, 4, 5, 6, -7, -8, -9), (9, 7, 8, -4, -5, -6, -9)] 179.6s

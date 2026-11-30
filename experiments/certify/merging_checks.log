@@ -1,0 +1,8 @@
+== Theorem 47: exhaustive two-positive sets, max |x| <= M ==
+tests 44055 failures 0 []
+example {232,233,-1..-30}: valid True width 234 mod 269 simple True
+== Theorem 48: separable merging, all balanced sets max <= 8 ==
+separable partitions 644 merged OK 644
+== Theorem 50: single-arc insertion of +-1 into the F_11 cycle (3,9,4,8,2,7) ==
+insertions tried 336 valid 0
+full set {2,3,4,7,8,9,1,10} rearrangeable: [3, 9, 4, 8, 7, 10, 2, 1]

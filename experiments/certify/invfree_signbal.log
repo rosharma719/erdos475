@@ -1,0 +1,14 @@
+3 inverse-free balanced sets 1 failures 0 [] 0.0s
+4 inverse-free balanced sets 2 failures 0 [] 0.0s
+5 inverse-free balanced sets 4 failures 0 [] 0.0s
+6 inverse-free balanced sets 10 failures 0 [] 0.0s
+7 inverse-free balanced sets 26 failures 0 [] 0.0s
+8 inverse-free balanced sets 65 failures 0 [] 0.0s
+9 inverse-free balanced sets 165 failures 0 [] 0.0s
+10 inverse-free balanced sets 435 failures 0 [] 0.0s
+11 inverse-free balanced sets 1159 failures 0 [] 0.0s
+12 inverse-free balanced sets 3088 failures 0 [] 0.0s
+13 inverse-free balanced sets 8301 failures 0 [] 0.1s
+14 inverse-free balanced sets 22534 failures 0 [] 0.2s
+15 inverse-free balanced sets 61550 failures 0 [] 0.5s
+total 97340

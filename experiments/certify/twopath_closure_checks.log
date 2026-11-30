@@ -1,0 +1,4 @@
+Thm107: 103402 endpoint configurations (|E|,|F|<=4, magnitudes<=8), predicted exceptions 72, mismatches vs brute force 0, 1s
+three-path example has a disjoint construction: False
+7-element ordering vertices [0, 1, 7, 4, 2, 9, 5] distinct True width 9
+Thm110 statement: 62289 sets {1,Q,P} u -V with V in {1..12}, |V|<=8: BW failures 0 (1s)

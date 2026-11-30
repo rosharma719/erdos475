@@ -1,0 +1,15 @@
+== Theorem 54 ==
+zero-sum blocks containing -5 (proper): [(-5, 5), (-5, 2, 3)]
+(2,-1,3,5,-4,-5): BW valid True vertices [0, 2, 1, 4, 9, 5]
+== Theorem 57 example ==
+group sums [1000, 1000, 1000, 1000] distinct magnitudes True
+spectrum intersection [0, 1000, 2000]
+all equalities by whole groups: True
+ordering BW valid True width 742 W 900
+== five-group obstruction ==
+totals [60, 102, 70, 82, 74]
+orderings with pairwise disjoint nonzero vertex sets: 0 of 7776
+== Theorem 53 k=3 via my implementation of Theorem 51 ==
+k=3 n=159 inverse-free True sum 0 cycle simple True multiset True width 6442667 W 6521118
+k=4 n=384 inverse-free True sum 0 cycle simple True multiset True width 80697725 W 81248302
+6521131 prime True 81248309 prime True
