@@ -1,0 +1,6 @@
+[P3] exact triple-intersection counts below the stated lower bound: 0/3000
+[lift] index q=2: cutoff 64, primes 16, coset unions 0, failures 0
+[lift] index q=3: cutoff 961, primes 77, coset unions 231, failures 0
+[lift] index q=4: cutoff 7056, primes 443, coset unions 4430, failures 0
+[lift] index q=5: cutoff 32041, primes 854, coset unions 21350, failures 0
+[cycle] lifted cycles rebuilt and verified simple (p<2000, q=3..7): 17316/17316

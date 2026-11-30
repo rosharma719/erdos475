@@ -2245,3 +2245,16 @@ Digest: `research/reports/incoming/2026-11-30_T_two_parameter_strata.md`. Script
   - V(𝔠_n) could still have dimension n − 3 inside A^{n−1}; generic fibers have no multiplicative symmetry. Excluding strata one family at a time does not converge to emptiness.
   - Imposing (root polynomial) | X^{p−1} − 1 makes the problem p-specific, which is finite verification in another form.
   - The deformation programme needs a mechanism that controls generic fibers. None is currently in sight.
+
+## 154. Report U: multiplicative-orbit lifting and prime-field localization (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_U_orbit_lifting.md`. Script `experiments/certify/orbit_lift_check.py`, logs alongside.
+
+- **P3 character-sum bound:** PASS, 0/3,000 violations.
+- **Orbit lifting at indices 3, 4, 5, all primes up to the analytic cutoff:** 231, 4,430 and 21,350 unions, 0 failures. Prime counts are 77, 443, 854, matching the report exactly. Index 6 is running (`orbit_lift_q6.log`); index 7 was not rerun.
+- **Lifted cycles rebuilt and verified simple:** 17,316/17,316.
+- **P1 reducedness, P2, the stabilizer formula and the orbit-size bound:** checked by hand.
+- **Reading.**
+  - Correct, and uniform for sets with a nontrivial multiplicative stabilizer, which is a thin family.
+  - P1 and P7 are exact restatements of Graham at a single (p, n), so they are not uniform in p.
+  - The proposed target dim ℬ_{p,n} < (p − 1)/gcd(n, p − 1) bounds the number of counterexamples. It needs control of generic asymmetric sets, which is the original difficulty.
