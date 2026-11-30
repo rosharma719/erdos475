@@ -1,0 +1,4 @@
+closure2 2 splittable 1 closed 1 fails [] 0.0s
+closure2 3 splittable 3 closed 3 fails [] 0.0s
+closure2 4 splittable 10 closed 10 fails [] 0.4s
+closure2 5 splittable 33 closed 32 fails [([5, 1, 2, 3, 4, -1, -2, -3, -4, -5], 1)] 13.2s
