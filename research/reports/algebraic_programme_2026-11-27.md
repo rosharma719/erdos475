@@ -2165,3 +2165,15 @@ Digest: `research/reports/incoming/2026-11-30_M_greedy_spectral_endgame.md`. Scr
 - **K2: PASS.** Exact Parseval identity; 12,467/12,467 extension steps.
 - **K3–K6:** read, not audited. They cover the dense Fourier-pseudorandom regime only, with an inexplicit p₀.
 - **Strategic note.** Exhaustive verification costs about 2^p and stops near p ≈ 45–60, while the martingale constants give a p₀ far beyond that. So K3–K6 can at best reprove asymptotic results already in the literature (Pham–Sauermann; BBKMM). An all-primes proof needs deterministic statements valid for every p, such as ABS / triple Hall (§137, §146). The probabilistic work is useful only as a source of mechanisms.
+
+## 148. Report N: Schubert-basis descent kernel, content conservation, split filtration (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_N_schubert_descent.md`. Script `experiments/linear_alternation/schubert_descent_check.py`, log alongside.
+
+- **Theorem 1 (exact kernel of the ρ_n ∂_w family):** the kernel dimension equals dim (x^{n−1})_d in every degree, n ≤ 5.
+- **Single-swap content preservation:** holds for m = 4..8.
+- **Split corollaries:** u² q̃, u t q̃ and the monic term u^r t q̃ are nonzero for n ≤ 8.
+- **Reading.**
+  - The conservation theorems legitimize the §62 descent lattice: the full family ρ_n ∂_w loses no prime-power information.
+  - The open step "Q_{n−1} ≠ 0 ⇒ t Q_{n−1} J_n ≠ 0" is equivalent to Q_n ≠ 0 by single-swap preservation. It is the §65 product-persistence statement, not a reduction.
+  - The genuinely new handle is the u-adic filtration (3), which makes leading-layer extraction quotient-compatible.

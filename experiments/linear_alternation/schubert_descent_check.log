@@ -1,0 +1,17 @@
+$ python3 schubert_descent_check.py swap 7 ; ... ker ; ... split ; ... swap 8 (last line)
+[swap] m=4: cont(f)=1, cont(d_i f) for i=1..3: [1, 1, 1]
+[swap] m=5: cont(f)=1, cont(d_i f) for i=1..4: [1, 1, 1, 1]
+[swap] m=6: cont(f)=2, cont(d_i f) for i=1..5: [2, 2, 2, 2, 2]
+[swap] m=7: cont(f)=2, cont(d_i f) for i=1..6: [2, 2, 2, 2, 2, 2]
+[swap] m=8: cont(f)=2, cont(d_i f) for i=1..7: [2, 2, 2, 2, 2, 2, 2]
+[ker] n=3, restrict var 3: (deg, dim ker T, dim (x_top^(n-1))_d): [(1, 0, 0), (2, 1, 1), (3, 1, 1)]
+[ker] n=3, restrict var 1: (deg, dim ker T, dim (x_top^(n-1))_d): [(1, 0, 0), (2, 1, 1), (3, 1, 1)]
+[ker] n=4, restrict var 4: (deg, dim ker T, dim (x_top^(n-1))_d): [(2, 0, 0), (3, 1, 1), (4, 2, 2), (5, 2, 2), (6, 1, 1)]
+[ker] n=4, restrict var 1: (deg, dim ker T, dim (x_top^(n-1))_d): [(2, 0, 0), (3, 1, 1), (4, 2, 2), (5, 2, 2), (6, 1, 1)]
+[ker] n=5, restrict var 5: (deg, dim ker T, dim (x_top^(n-1))_d): [(3, 0, 0), (4, 1, 1), (5, 3, 3), (6, 5, 5), (7, 6, 6), (8, 5, 5), (9, 3, 3), (10, 1, 1)]
+[ker] n=5, restrict var 1: (deg, dim ker T, dim (x_top^(n-1))_d): [(3, 0, 0), (4, 1, 1), (5, 3, 3), (6, 5, 5), (7, 6, 6), (8, 5, 5), (9, 3, 3), (10, 1, 1)]
+[split] n=4 (mod 10007): q~!=0:True, tq~!=0:True, u^2 q~!=0:True, u t q~!=0:True, u^0 t q~ != 0: True
+[split] n=5 (mod 10007): q~!=0:True, tq~!=0:True, u^2 q~!=0:True, u t q~!=0:True
+[split] n=6 (mod 10007): q~!=0:True, tq~!=0:True, u^2 q~!=0:True, u t q~!=0:True, u^1 t q~ != 0: True
+[split] n=7 (mod 10007): q~!=0:True, tq~!=0:True, u^2 q~!=0:True, u t q~!=0:True
+[split] n=8 (mod 10007): q~!=0:True, tq~!=0:True, u^2 q~!=0:True, u t q~!=0:True, u^2 t q~ != 0: True
