@@ -2279,3 +2279,12 @@ Digests: `research/reports/incoming/2026-11-30_V_chord_layer_blocks.md` and `…
   - Theorem 3 shows that independent block alternation can only work through a block of size n − 2. That is exactly the §61 binary certificate (Theorem 4 = P_{m;a,b}).
   - Theorem 2's determinant decomposition is an equivalent restatement of Q ≠ 0.
   - The algebraic programme is back at the binary/boundary packet gcd question (§61, §152).
+
+## 156. Report X: relation-rank obstruction, dense saturation, Bézout criterion (partial checks)
+
+Digest: `research/reports/incoming/2026-11-30_X_relation_rank.md`. Script `experiments/certify/relation_rank_check.py`, log alongside.
+
+- **Theorem Q2 (dense sets have full relation rank):** 75/75 random instances; proof read.
+- **Q1 injectivity and the Q3 counting:** checked by hand.
+- **Theorem Q1 (LLL rank-deficiency sequencing):** read, not audited. It is vacuous for n ≤ 10⁴.
+- **Reading.** Relation rank separates nothing in the dense regime (Theorem Q2) and only acts for n > 10⁴ (Theorem Q1). The Bézout criterion for complement-5 needs low-degree relations that are not known. Connect it to the existing C5/IT(5) work rather than start fresh.
