@@ -1,0 +1,2 @@
+[R4] p=8821 witness: zeta order 5: True; h,omega in H: True; lifted cycle valid: True; cycle length 8815
+[R3] primes p < 10000, 5 | p-1: 306; certified by quotient-skip (R3, all g): 305; uncertified: [8821]

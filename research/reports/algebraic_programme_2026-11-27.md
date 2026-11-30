@@ -2290,3 +2290,13 @@ Digest: `research/reports/incoming/2026-11-30_X_relation_rank.md`. Script `exper
 - **Reading.** Relation rank separates nothing in the dense regime (Theorem Q2) and only acts for n > 10⁴ (Theorem Q1). The Bézout criterion for complement-5 needs low-degree relations that are not known. Connect it to the existing C5/IT(5) work rather than start fresh.
 
 **§155 update (report V, Theorem 4).** The ten-label first-boundary matrix finished. U₁–U₄ fit consistently in (e₁⁴, e₁²e₂, e₂², e₁e₃, e₄), rank C = 4, gcd of maximal minors = 24, exactly as claimed. Report V's four-layer certificate is reproduced.
+
+## 157. Reports Y, Z: Fourier-flow two-marked certificate; complement-five constructions (local checks)
+
+Digests: `research/reports/incoming/2026-11-30_Y_fourier_flow.md` and `…_Z_complement_five.md`. Scripts `experiments/linear_alternation/adjacent_marked_check.py` and `experiments/certify/coset_complement_check.py`, logs alongside.
+
+- **Report Y.** Contents of the adjacent two-marked certificate Φ_{n,1} for n = 4..10 are 1, 1, 4, 28, 6, 2, 12, recomputed by an independent roots-of-unity method. This matches the report exactly. The exterior recurrence and the Fourier-flow/divergence identity are new encodings and were read, not rederived. Their open statement (the flow is never a circulation mod p > n) is the binary-certificate gcd question of §61 in operator form.
+- **Report Z.**
+  - Order-5 coset complements: R3 covers 305/306 primes < 10⁴ with 5 | p − 1, and the R4 witness at p = 8821 is valid. This reproduces R5.
+  - R2 (three low-weight coefficients reduce complement-five to coset holes) was checked by hand.
+  - **Not rerun:** C5 for 127 ≤ p ≤ 179, and IT(5) seeds through height 20. Record them as reported, pending rerun.

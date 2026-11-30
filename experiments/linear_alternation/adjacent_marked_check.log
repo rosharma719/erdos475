@@ -1,0 +1,7 @@
+[Phi] n=4: content 1  (1 primes; coeffs [-1, -1])
+[Phi] n=5: content 1  (1 primes; coeffs [1, 0, -1])
+[Phi] n=6: content 4  (2 primes; coeffs [4, 4, -4, -4])
+[Phi] n=7: content 28  (2 primes; coeffs [-28, -168, -280, -168, -28])
+[Phi] n=8: content 6  (3 primes; coeffs ...)
+[Phi] n=9: content 2  (4 primes; coeffs ...)
+[Phi] n=10: content 12  (6 primes; coeffs ...)
