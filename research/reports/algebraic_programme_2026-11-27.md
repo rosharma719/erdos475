@@ -1912,3 +1912,14 @@ Scripts `experiments/certify/cluster_checks.py`, `atom_pair_check.py`; logs alon
 **Not re-run.** The 254,687-instance portfolio audit (portfolio not reimplemented), Theorem 122 / formula (10) numerically.
 
 **Status.** Two equivalent single targets now: S_asym, i.e. 𝔇(A) < T(r−1)!(s−1)! for non-symmetric A (Target A), or modular connected-cluster non-saturation (Target B). Both are exact, positive, cancellation-free inequalities; neither is proved.
+
+## 127. Literature scan: approaches from other fields (2026-11-30, web search; secondary summaries, primary papers not re-read here)
+
+- **Polynomial method / Combinatorial Nullstellensatz** (Hicks–Ollis–Schmitt, arXiv 1809.02684; follow-up in Arch. Math. 2020): Graham's conjecture for prime p holds for |A| ≤ 12 (and Alspach-type results for k ≥ n − 3). This exceeds this repo's own zero-sum certification (sizes ≤ 9, §105).
+- **Rectification + dissociated-set structure** (Bedert–Kravitz, arXiv 2409.07403): |A| ≤ e^{(log p)^{1/4}}.
+- **Absorption + Freiman–Ruzsa** (Bedert–Bucić–Kravitz–Montgomery–Müyesser, arXiv 2508.18254): large sets |A| ≥ p^{1−c}; F_2^n essentially resolved.
+- **Rainbow subgraphs** (Bucić–Frederickson–Müyesser–Pokrovskiy–Yepremyan, arXiv 2503.01825): asymptotic version in every group (all but o(|A|) partial products distinct).
+- **Fourier anticoncentration on Boolean slices** (Pham–Sauermann, arXiv 2602.15797): with the above, Graham's conjecture holds for all sufficiently large primes; no explicit threshold in the summaries (a news piece's "10^100" is unverified). Follow-ups: arXiv 2608.10015 (Kneserized anticoncentration, reverse absorption), 2610.34424 (finite abelian groups), 2610.40712.
+- **Discrepancy / Steinitz** (arXiv 2608.00140, 2604.13355): BW is a one-dimensional Steinitz statement (prefix sums in a window of width P+N−1) with the extra requirement of distinct prefix sums; constructive prefix-discrepancy methods are a candidate source of techniques.
+
+**Consequence for this programme.** The open part of Graham's conjecture is the finite range of primes below an ineffective threshold, for medium-size sets. Two routes: (i) make the large-p proofs effective and close the gap by computation; (ii) an elementary universal proof (BW / S_asym), which would also give the cyclic-group statement and is not implied by the large-p results.
