@@ -1,0 +1,4 @@
+instance: p 1000003 prime True sum 0 vertices [0, 616159, 971131, 978427, 791215, 812791, 822469, 923215, 31254, 79170] distinct True
+  C sum 0 B sum 0 stated D_3 in B: True
+Lemma 129: tests 2947 sets with >1 progression completion 0
+absorption tests (random p~100-150, k=3..6, m=k..9; B arbitrary, need not be an atom): 4476 no B-order avoiding F: 0 C-order construction failed: 0
