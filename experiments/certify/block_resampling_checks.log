@@ -1,0 +1,3 @@
+repaired Thm64 ordering: multiset True distinct True vertices [0, 3, -2, 6, 5, 1, -5, 2] width 11 <= 13
+pair-repair solutions (U order, phase): [((3, 8, 7), 6.5), ((3, 8, 7), 7.5)]
+max over tested blocks of m * max_t q_B(t): 2.3666666666666667 (claimed <= 27)

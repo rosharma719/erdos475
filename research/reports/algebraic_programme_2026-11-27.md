@@ -1771,3 +1771,13 @@ Rule R0: h < 0 → take a positive label, h > 0 → take a negative label, h = 0
 Every failure is a symmetric set A = −A ({±1,±2,±3}, {±a,±b,±(a+b)}, {±1..±m}, {±2,±4,±6,±8}, …), and symmetric sets satisfy BW by the ladder (Theorem 39, width r_{s−1}+r_s ≤ P+N−1). Conjecture S*: every balanced set with A ≠ −A has an R0-cycle. S* together with the ladder implies BW, hence Graham's conjecture; On inverse-free sets S* is implied by S (R0 only adds freedom at h = 0).
 
 Extension (`relaxed_nonsym.py`, symmetric sets skipped since the ladder covers them): m = 11, 12, 13 — 50,541 / 180,226 / 646,314 non-symmetric balanced sets, 0 R0 failures. S* therefore holds for every non-symmetric balanced set with max |x| ≤ 13.
+
+## 116. Independent mass-block resampling (report of 2026-11-30)
+
+Script `experiments/certify/block_resampling_checks.py`; log alongside.
+
+**Reproduced.** Repaired Theorem 64 example: (3, −5, 8, −1, −4, −6, 7, −2) uses the right multiset, vertices 0, 3, −2, 6, 5, 1, −5, 2 distinct, width 11 ≤ 13. Independent brute force over the pair block {8, 3} (both orientations) with V = (4,6,2,5,1) fixed and all phases: solutions at θ = 6.5 and 7.5, both with U order (3, 8, 7).
+
+**Checked by hand.** Theorem 71 (with V and θ fixed, each overlay cell lies in one positive cell; heights depend only on the containing block's permutation; width as Theorem 58). Theorem 72 (conflicts are pairwise between blocks, so the exact condition is a 2-SAT instance). Theorem 73 (event order changes only at integer phases u − v mod T). Theorem 74: Pr(h ∈ X_i | G_i) ≤ ρ_i(h)/(1−κ_i); union bound gives β_ij; LLL with x = (9/4)β, neighbourhood product ≥ (2/3)² = 4/9; Moser–Tardos Σ x/(1−x) ≤ (3/2)Σx ≤ (27/8)·(k/2)·(4/27) = k/4. Formulas (4)–(5) (probability the first |S| labels are S is 1/C(m,|S|); last label uniform in S).
+
+**Caveats.** Theorem 76 rests on "Theorem 66" (q_B(t) ≤ 27/m), from a report not received here. Sanity check only: over 600+ random blocks and {1..m}, m ≤ 12, max m·max_t q_B(t) = 2.37, consistent with (far below) 27. The pair-repair audit (708 sets, seeded orders) and the Theorem 77 family (k = 20, 40, huge integers) were not re-run. Theorem 74 is conditional on small local energies; no universal decomposition is known, and phase constructions cannot cover symmetric sets like {±1,±2,±3}. Note §115: with the h = 0 relaxation, symmetric sets are the only failures through m = 13 and are covered by the ladder.
