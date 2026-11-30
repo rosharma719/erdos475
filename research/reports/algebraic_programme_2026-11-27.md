@@ -2258,3 +2258,5 @@ Digest: `research/reports/incoming/2026-11-30_U_orbit_lifting.md`. Script `exper
   - Correct, and uniform for sets with a nontrivial multiplicative stabilizer, which is a thin family.
   - P1 and P7 are exact restatements of Graham at a single (p, n), so they are not uniform in p.
   - The proposed target dim ℬ_{p,n} < (p − 1)/gcd(n, p − 1) bounds the number of counterexamples. It needs control of generic asymmetric sets, which is the original difficulty.
+
+**§154 update (index 6).** All 5,111 primes up to the cutoff 107,584, 286,216 coset unions, 0 failures. This matches the report's index-6 row exactly.

@@ -28,7 +28,7 @@ Status: received. The orbit-lifting results were checked locally (see below). Th
   | 4 | 443 | 4,430 | 0 |
   | 5 | 854 | 21,350 | 0 |
 
-  The prime and union counts match the report exactly. Index 6: see `orbit_lift_q6.log`. Index 7 was not rerun.
+  The prime and union counts match the report exactly. Index 6: 5,111 primes, 286,216 unions, 0 failures (matches the report). Index 7 was not rerun.
 - **Lifted cycles rebuilt and verified simple:** 17,316/17,316 (p < 2000, q = 3..7).
 - **P2 and the stabilizer formula:** checked by hand.
   - In P2, the vertices ζ^j v_i are distinct because the v_i lie in distinct cosets.
