@@ -1886,3 +1886,15 @@ Script `experiments/certify/twopath_closure_checks.py`; log alongside.
 **Examples.** (1, 6, −3, −2, 7, −4, −5): vertices 0, 1, 7, 4, 2, 9, 5, width 9 — resolves the Theorem 105 obstruction. Three-path example (E_i = {3,5}, {1,6}, {2,4}, starts 0, 3, 5): no disjoint construction (confirmed).
 
 **Status.** Two-path closure is exact; three-path fixed-endpoint closure fails. The open step remains a structural reduction of arbitrary balanced sets to two interacting monotone paths.
+
+## 125. Dense cores with at most ten holes (report of 2026-11-30)
+
+Script `experiments/certify/densecore_checks.py`; logs `densecore_checks.log`, `densecore_R10_12.log`.
+
+**Theorem 117 (every balanced D ⊆ [−R, R]∖{0} with |D| ≥ 2R − 10 has an R-representation, R ≤ 12): reproduced independently.** Exact memoized two-path search (both paths from 0, simple, in [0, R], common endpoint, labels / negated labels partitioning D), normalized by +R ∈ D: counts 177 (R ≤ 6), 376, 1,189, 3,589, 10,109, 26,389, 63,988 for R = 7…12 (total 105,817, matching the report), 0 failures.
+
+**Example p = 1009, H = {−12, −9, 4, 7, 10}: reproduced.** The stated paths X, Y partition the core, are simple, lie in [0, 12] and end at 9; my implementation of the dense-core extension gives a 1,003-element integer cycle of width 1,007, simple mod 1009; the minimum hole radius over all 1,008 dilations is 12.
+
+**Checked by hand.** Dense-core extension (ladder, Theorems 39/43). Theorem 118 (failed insertion with shift a at edge x→y means x or y ∈ S_a, so S_a is a vertex cover; Σ_a |S_a| = n(n−1)). Theorem 119 (Theorem 45 peeling of {−6,−5,−4,7,8}, verified at widths 8–11 in §109).
+
+**Caveat.** Corollary 117.1 uses |Σ H| ≤ 75 < p to make Σ H = 0 over ℤ; for 25 ≤ p ≤ 73 this needs a separate check (the repo's exhaustive verification covers p ≤ 43, leaving 47 ≤ p ≤ 73).
