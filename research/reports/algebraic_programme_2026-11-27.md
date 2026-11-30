@@ -1758,3 +1758,14 @@ Script `experiments/certify/phase_checks.py` (independent phase-sweep simulator,
 **Checked by hand.** Theorem 60 (uniform circular orders: contiguity probabilities r/C(r,a), s/C(s,b); conditional expected weight via m_U, m_V); Corollary 60.1; Theorem 61 (interleaving leaves only singleton-block intervals or their complements; orientation via S_U + S_V < T; the ending-boundary state needs overlapping incoming cells, impossible for disjoint blocks); Theorem 63 (distinct subset sums + no X+Y = T force identical singleton intervals; phase with min(θ, T−θ) > max E prevents self-overlap). Constructions 62 and 6.1 not re-run.
 
 **Relation to §113.** A phase walk, shifted by 1/2, is exactly an integer cycle obeying h < 0 → positive, h ≥ 0 → negative, with no requirement that it visit 0. The S search of §113 found such cycles visiting 0, so the uncovered-phase conjecture (Section 10 of the report) holds for all inverse-free sets with max |x| ≤ 21; it is implied by S and slightly weaker. Theorem 59 gives a fast exact test per order pair (union of O(|U|²|V|²) arcs).
+
+## 115. Relaxed sign rule covers inverse pairs (2026-11-30)
+
+Rule R0: h < 0 → take a positive label, h > 0 → take a negative label, h = 0 → either; cycle simple and width ≤ P+N−1 (checked explicitly). Exhaustive over all balanced sets (`experiments/certify/relaxed_rule.py`, `relaxed_sym.py`; logs alongside):
+
+| m | sets | R0 failures | non-symmetric failures |
+|---|---|---|---|
+| 2–9 | 6,095 | 20 | 0 |
+| 10 | 14,752 | 5 | 0 |
+
+Every failure is a symmetric set A = −A ({±1,±2,±3}, {±a,±b,±(a+b)}, {±1..±m}, {±2,±4,±6,±8}, …), and symmetric sets satisfy BW by the ladder (Theorem 39, width r_{s−1}+r_s ≤ P+N−1). Conjecture S*: every balanced set with A ≠ −A has an R0-cycle. S* together with the ladder implies BW, hence Graham's conjecture; S* contains S (for inverse-free sets h = 0 never forces a choice beyond §113's rule up to reflection). m ≥ 11 run in progress.
