@@ -1,0 +1,8 @@
+== 24-element example ==
+sums 182 182 n 24 distinct nonzero True sum mod p 0
+min canonical mass over dilations 182 ; dilations with T<p: 0 ; one-switch-qualifying dilations: 0
+canonical lift at lambda=1 equals (U,W): True T 182
+Theorem 38 conditions for (29,26,7,6): True
+stated ordering: multiset ok True int vertices distinct True range -29 121 valid mod p True
+my two-switch construction valid mod p: True
+== Lemma 34.1 brute force (4-sets, sums <= T, T <= 34) ==
