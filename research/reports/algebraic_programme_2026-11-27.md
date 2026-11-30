@@ -1732,7 +1732,7 @@ Scripts `experiments/certify/signbal_checks.py`, `invfree_signbal.py`, plus the 
 
 **Inverse-free sign-balancing conjecture** (every balanced inverse-free integer set has a simple cycle obeying h < 0 → positive, h ≥ 0 → negative; width ≤ P+N−1 automatically; would give Graham for all inverse-free zero-sum subsets of every Z_n, since canonical lifts of inverse-free sets are inverse-free). Independent exhaustive search: counts match the report (708 for m ≤ 10; 1,159; 3,088; 8,301; 22,534; 61,550; 168,900; 465,774; 1,290,544 for m = 11…18), 0 failures through m = 18.
 
-**Own tests (option 1/2).** P⁺ (each positive label can leave the minimum vertex of some BW cycle) holds through m = 13 but is not closed under 1-switch merges (41 failures at m = 7). The joint k-run greedy sweep (searched order and run assignment, greedy within runs) succeeds on every set with k = 2, 3 positive labels through m = 12.
+**Own tests (option 1/2).** P⁺ (each positive label can leave the minimum vertex of some BW cycle) holds through m = 13 but is not closed under 1-switch merges (41 failures at m = 7). The joint k-run greedy sweep (searched order and run assignment, greedy within runs) succeeds on every set with k = 2, 3 positive labels through m = 12, and on every balanced set (any k, fewer-label side taken as positives) through m = 10 (14,752 sets at m = 10; the m = 11 run hit the background time limit).
 
 Extension: inverse-free sign balancing also holds for m = 19 (3,590,021 sets, 0 failures). Deterministic greedy versions (no backtracking; choose largest / smallest / closest-to-0 admissible label) fail often (m = 14: 11,048 / 7,110 / 8,030 of 22,534; `greedy_signbal.py`): any proof must be an existence (exchange) argument, not analysis of a fixed greedy rule.
 
