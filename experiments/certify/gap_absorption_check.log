@@ -1,0 +1,8 @@
+[A] cut-count formula: 51962/51962
+[S] support identity: 5814/5814
+[B] W >= k(2|V-X|-(k+1)m): 5814/5814
+[C] gap inequalities on 32 total-failure fixed cycles: 64/64
+[D] collision-distance band: 28056/28056
+[P31] fixed cycle: 0 successes over 12*6*2 insertions; reversed cycle: 0
+[P31] repaired ordering: multiset ok=True, simple=True
+[P31] stats C=(12,21,29): |V-X|=19, E=46, N=[23, 5, 8], N_k<=N_1: True

@@ -2127,3 +2127,19 @@ Digest: `research/reports/incoming/2026-11-30_J_unrestricted_repair.md`. Script 
   - **Random sets.** Greedy start = a random label whose new partial sum is unused. Success on every sample through c = 0.69 and 98/100 at c = 0.79 (p = 1009); 30/30 at c = 0.3, 0.4 and 0.5 (p = 5003). Mean collisions before repair are 0.1–3.
   - **Structured sets.** Symmetric interval {±1..±n/2}, interval plus balancing element, two dilated intervals, and Bohr-type sets (large Fourier coefficient): every sample succeeds through c = 0.7 (p = 1009) and c = 0.3 (p = 5003). Several constructions were skipped because they produced no valid zero-sum set.
   - **Reading.** Starting the one-round repair from a uniform ordering is the wrong design: it starts with Θ(cn) collisions. A greedy start leaves O(1) collisions, concentrated at the end, and the open problem becomes greedy-process analysis plus endgame absorption, which is the nibble-plus-absorber pattern. This is evidence only; nothing here is proved.
+
+## 145. Report K (audit): cyclic-gap and support absorption (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_K_audit_gap_absorption.md`. Script `experiments/certify/gap_absorption_check.py`, log alongside.
+
+- **Theorem A (exact cut count (g⁺ + g⁻ − k − 1)₊): PASS**, 51,962/51,962.
+- **Support identity: PASS. Theorem B: PASS**, 5,814/5,814.
+- **Theorem C gap inequalities: PASS**, 64/64 on 32 totally failing fixed cycles.
+- **Theorem D collision band: PASS**, 28,056/28,056.
+- **p = 31 fixed-cycle triple failure: reproduced.** The repaired ordering is simple.
+- **Not rerun:** the 107.5M-cycle census, including the mean support ≈ 24.68 > 24 for every atom.
+- **Reading.**
+  - Theorem B is a strict improvement on the cut-averaged energy criterion E < (k−1)m, since |V−X| ≥ km − E/2.
+  - Theorem B is an endgame lemma, valid only for m < 2p/(k+1). Under a Poisson heuristic, |V−X| ≈ p(1 − e^{−km/p}), so the averaged support certificate should cover km/p ≲ 0.87 at k = 3 and km/p ≲ 1.59 as k → ∞.
+  - The p = 31 mean (24.68) beats the Poisson prediction (≈ 21.3), which is consistent with Theorem D pushing collisions onto diagonals.
+- **Status table:** the ABS census extent is p = 23, not 43.
