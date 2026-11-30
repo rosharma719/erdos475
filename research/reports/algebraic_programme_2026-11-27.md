@@ -2260,3 +2260,22 @@ Digest: `research/reports/incoming/2026-11-30_U_orbit_lifting.md`. Script `exper
   - The proposed target dim ℬ_{p,n} < (p − 1)/gcd(n, p − 1) bounds the number of counterexamples. It needs control of generic asymmetric sets, which is the original difficulty.
 
 **§154 update (index 6).** All 5,111 primes up to the cutoff 107,584, 286,216 coset unions, 0 failures. This matches the report's index-6 row exactly.
+
+## 155. Reports V, W: chord-layer block alternation; pair determinant and block-size obstruction (local checks)
+
+Digests: `research/reports/incoming/2026-11-30_V_chord_layer_blocks.md` and `…_W_pair_determinant.md`. Scripts `experiments/linear_alternation/layer_block_check.py` and `pair_determinant_check.py`, logs alongside.
+
+- **Report V.**
+  - Single-layer contents: 1 for n = 5..8.
+  - Alt₅ G₅/Δ₅ = −6e₃ and Alt₈ G₈/Δ₈ = −4172e₁² + 43548e₂, both exact.
+  - Alt₁₀ G₁₀ = 0, as claimed. The ten-label first-boundary matrix: see `layer_block_ten.log` (still running at the time of writing).
+  - The orbit-degree criterion was checked by hand.
+  - Combinatorially, Theorems 2–4 are uniform short-window elimination (no zero-sum cyclic window of length ≤ 3, 4, 5 for n ≥ 14, 44, 196, every p > n).
+- **Report W.**
+  - Pair determinant formula: 272/272.
+  - The p = 17 cancellation example is reproduced exactly.
+  - Block-size obstruction (Theorem 3): arithmetic checked by hand.
+- **Reading.**
+  - Theorem 3 shows that independent block alternation can only work through a block of size n − 2. That is exactly the §61 binary certificate (Theorem 4 = P_{m;a,b}).
+  - Theorem 2's determinant decomposition is an equivalent restatement of Q ≠ 0.
+  - The algebraic programme is back at the binary/boundary packet gcd question (§61, §152).

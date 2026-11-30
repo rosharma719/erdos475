@@ -1,0 +1,4 @@
+[Thm1] Q_2m = +-Delta(v)Delta(w)prod G_i(w_i): 272/272
+[Ex] orientation table: {'000': 2, '001': 2, '010': 7, '011': 9, '100': 6, '101': 1, '110': 10, '111': 7}
+[Ex] unweighted alternation mod 17: 0
+[Ex] extracted C_S at the point, S in lexicographic 0/1 order: [0, 10, 16, 12, 0, 1, 1, 0]
