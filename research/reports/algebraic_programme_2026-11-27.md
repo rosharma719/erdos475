@@ -2300,3 +2300,16 @@ Digests: `research/reports/incoming/2026-11-30_Y_fourier_flow.md` and `…_Z_com
   - Order-5 coset complements: R3 covers 305/306 primes < 10⁴ with 5 | p − 1, and the R4 witness at p = 8821 is valid. This reproduces R5.
   - R2 (three low-weight coefficients reduce complement-five to coset holes) was checked by hand.
   - **Not rerun:** C5 for 127 ≤ p ≤ 179, and IT(5) seeds through height 20. Record them as reported, pending rerun.
+
+## 158. Report AA: Schur support, quadratic criterion; the certificate is the old marker pair (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_AA_schur_quadratic.md`. Script `experiments/linear_alternation/quadratic_criterion_check.py`, log alongside.
+
+- **Identity Φ_{n,1} = ±U𝒜_k:** PASS for n = 4..9.
+- **gcd(A₀, A₁):** 1, 1, 4, 28, 6, 12, 36 for n = 4..10.
+- **Rank 16:** not rerun.
+- **Key observation.** A₀ = α_{n−1,1}, the linear boundary marker. Its value at n = 10 (−359,616,276) is the §60 Bézout entry. The large primes in A₀ (30539, 9989341) recur across the linear, binary and cubic boundary packets.
+  - Every certificate family in the programme is built from the same integers, which carry large primes with no visible pattern.
+  - Survival at each rank comes from coprimality of two or more such integers.
+  - Heuristically, a prime p > n divides K "random" integers with probability ~p^{−K}, so the contents stay small. But this gives no proof mechanism.
+  - The algebraic route has no structural invariant in sight; the uniform statement would need an arithmetic explanation of why these integers never share a large prime.
