@@ -1,0 +1,13 @@
+# Incoming report G (2026-11-30): Simultaneous repair using third moments
+
+Digest (theorem numbering local to the report).
+
+- **Theorem 1 (anchor-based simultaneous repair).** Arbitrary cyclic ordering with vertices v_i; alternative vertex w_i = v_{i−1} + v_{i+1} − v_i (swap of the two labels at position i). Colliding position: shares its value. Unsafe: w_i already occupied, or a cyclic neighbour also colliding. If every collision class has ≤ 1 unsafe position and alternatives of distinct nonadjacent colliding positions differ, one round of disjoint adjacent transpositions (keep one anchor per class) yields a simple ordering.
+- **Rank classification of failure witnesses:** short collisions at distance 2–4 (rank 1); parallel adjacent collisions v_i = v_h, v_{i±1} = v_{h±1} and same-class alternative collisions (rank 2); two unsafe positions in one class (nondegenerate) and alternative collisions across classes (rank 3).
+- **Theorem 2.** Rearrangeable if 3nβ_1 + (5/2)n²β_2 + 5n⁴β_3 < 1 (β_r bounds rank-r witness probability under any distribution); without short intervals ≤ 4: (5/2)n²β_2 + 5n⁴β_3 < 1. Idealized scale: n ≪ p^{3/4} vs n ≪ p^{1/2} for first moment.
+- **Theorem 3 (uniform conditioning cost).** n ≥ 50 (as stated): Pr(no zero-sum interval of length 2,3,4) > e^{−4} via the crossing-bipartition local lemma (x_S = 1.1 q_S); Pr(E | Ω) < e⁴ Pr(E).
+- **Theorem 4 (independent-pool anticoncentration).** Disjoint position groups (P_j, Q_j) with constant coefficient vectors u_j, v_j and independent differences u_j − v_j: Pr(Σ c_i a_i = b) ≤ Π α_j (pool subset-sum anticoncentration bounds).
+- **Theorem 5 (gap-sensitive joint anticoncentration).** Using Pham–Sauermann Corollary 1.4 (max_t Pr(ΣS = t) ≤ 1/p + C√(log M)/(M√s)): with a = 1/p + 64C√(log n)/n, f(d) = a (d ≤ 3) or 1/p + 64C√(log n)/(n√d) (d ≥ 4): Pr(witness) ≤ a^{r−c+1} Π_{j≠ref} f(d_j).
+- **Theorem 6 (effective three-moment rearrangement).** S = n/p + 192C√(log n)/√n; if 4096 e⁴ n (aS + a²S + aS² + S³) < 1 then A is rearrangeable. Covers e.g. p ≥ 100 n^{4/3} for large n; constant C not extracted.
+- **Random zero-sum sets:** Pr(independent system of r extra vertex equations) ≤ 1/((p − 2n + 1) Π_{j=2}^r (p − n + j)); uncertified fraction ε(n,p) = 3n/(p−2n+1) + 5n²/(2(p−2n+1)(p−n+2)) + 5n⁴/((p−2n+1)(p−n+2)(p−n+3)). Example n = 10000, p = 2000003: ≥ 97.84% certified; mean ordinary collision count ≥ 24.86; ≥ 90.63% fail the first-moment certificate but pass repair.
+- Next: (A) exact witness sums instead of 4096; (B) 2-SAT anchor selection (failure ⇔ implication cycle); (C) contraction + Hall-type matching expansion for the dense regime.

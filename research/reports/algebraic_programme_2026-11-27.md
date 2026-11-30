@@ -2094,3 +2094,11 @@ Scripts `experiments/certify/twoended_obstruction_verify.py`, `p83_twoended_chec
 - Remainder existence: no violations (p ≤ 17, k = 2 only exercised; exception k = 2, m = 4 genuinely needed; minimum fraction 0.300 ≥ 1/(m−k+2)).
 - Candidate separation |L ∩ M| ≤ 1 holds for |R| ≥ 3 (fails trivially for |R| = 2); two-ended depth inequality: 0 violations in 15,270 blocked states.
 - Two-forbidden-height closure: 0 failures (16,074 random tests + all 49,328 cases with |R| ∈ {3,4} at p = 17).
+
+## 143. Reports received 2026-11-30 (pending independent verification)
+
+Received, not yet independently audited (verification subagents stopped at the usage limit): roadmap memo; conditional slice spread via the Lu–Székely lopsided local lemma; exact conditioned expected-energy formula and cut-averaged threshold E < (k−1)m (Theorems 164–173); crossing-bipartition local lemma, short-interval elimination for m ≥ 8r³, two-scale absorption; trace-mass absorption L_C ≤ 2 for k ≥ 4, two-level traces, three-direction hole closure, bipartite Fourier intersection, adjacent-cut stability (Theorems 174–180); third-moment simultaneous repair with collision-class anchors (Theorems 1–6 of that report).
+
+Quick check done here (`experiments/certify/p31_quickcheck.log`): Proposition 180's set A = {1,4,6,9,12,13,15,17,20,21,23,24,26,28,29} ⊆ F_31 is zero-sum, inverse-free, has exactly 16 zero-sum triples and no zero-sum pairs; the stated absorption of C = {1,4,26} into (15,6,24,20,17,9,29,28,13,12,23,21) gives a simple ordering (15 distinct vertices, as stated). The 107.5M-cycle energy enumeration was not rerun.
+
+Digests of all seven reports received on 2026-11-30 (window types; roadmap; conditional spread; expected energy; crossing local lemma; trace mass two; third-moment repair) are saved in `research/reports/incoming/2026-11-30_*.md`.
