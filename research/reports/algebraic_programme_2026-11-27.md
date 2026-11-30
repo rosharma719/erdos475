@@ -1829,3 +1829,13 @@ Script `experiments/certify/congruence_checks.py`; log alongside.
 **Not re-run.** Theorem 90 arithmetic tree family (92 and 476 labels).
 
 **Consequence for the induction.** A minimum BW counterexample admits no split A = C ⊔ D with C ⊆ dℤ nonempty and max D − min D ≤ d (Corollary 85.2, using minimality for both C/d and D), and in particular no split into multiples of d plus inverse pairs of magnitude < d.
+
+## 121. Median compression with at most one repair (report of 2026-11-30)
+
+Scripts `experiments/certify/median_compression.py` (independent implementation of the strict-cut case of Theorem 93: median split, Theorem 94 two-colour sweep, final-pair reversal; doubled units), logs `median_compression.log`, `median_example120.log`.
+
+**Checked by hand.** Theorem 93, strict cut: |U_H| = |V_L|, |V_H| = |U_L| and both paths have displacement D; bases lie in [0, D] and peaks in [H, D + w_m] with H > D, so cross-type collisions are impossible; the sweep (advance the lower path) leaves only forced final type-one peaks, and two distinct collisions would contradict monotonicity; reversing the final pair moves its peak to D − H < 0; widths D + w_m and H + w_m are both < max U + max V (each sign class has a high magnitude). Theorem 96 / Corollary 96.1 (translation leaves D unchanged and raises w_{m+1}). Theorem 97 (two-valued kernel vector: arm X has injective projections 0, c, …, rc; each greedy step of arm Y has ≤ 1 forbidden endpoint; zero-projection labels absorbed by minimality as in Theorem 17). Lemma 95 (median tie) read but not implemented.
+
+**Verified by computation.** Every pair of equal-size equal-sum subsets U, V ⊆ {1..14} (up to swapping) with a strict median cut, translated by the Theorem 96 amount when D ≥ w_{m+1}: 352,146 instances (2,193 untranslated), construction always succeeds, never stuck; 107,632 needed the final-pair reversal. 119,610 tie instances skipped. 120-element example (p = 5101): balanced, inverse-free, D = 1800 < w_{m+1} = 1861, construction valid with no repair, min canonical mass over all dilations 19,971, P+N−1 = 3,838 < p.
+
+**Scope.** Equal sign-class sizes and D < w_{m+1} (or translated sets). This gives BW for the concentrated comparable-magnitude regime; it does not cover unequal cardinalities or large dispersion (multi-median compression is open).
