@@ -289,12 +289,12 @@ def random_instance(p, k, m, rng, tries=20000):
             return B, C
     return None
 
-def claim4(seed=475, budget_s=60):
+def claim4(seed=475, budget_s=300):
     log("=" * 70); log("CLAIM 4: depth bounds on random instances")
     rng = random.Random(seed); t0 = time.time()
     stats = dict(inst=0, nodes=0, a_viol=0, a_tight=0, b_hyp=0, b_viol_B=0, b_viol_t=0)
     b_examples = []; a_viol_ex = []; b_viol_ex = []
-    per = {}
+    per = {}; slack = {}
     plist = [29, 31, 37, 41, 43]
     while time.time() - t0 < budget_s:
         p = rng.choice(plist); k = rng.choice([2, 3, 4]); m = rng.randint(max(k, 5), 10)
@@ -329,6 +329,8 @@ def claim4(seed=475, budget_s=60):
                     if alldead:
                         stats["b_hyp"] += 1
                         mB = len(B)
+                        key = (l, k); sl = mB - (3 * l + k - 6)
+                        slack[key] = min(slack.get(key, sl), sl)
                         if mB < 3 * l + k - 6:
                             stats["b_viol_B"] += 1
                             if len(b_viol_ex) < 5: b_viol_ex.append((p, sorted(C), order, sorted(B), d, tuple(P), sorted(rem)))
@@ -348,12 +350,13 @@ def claim4(seed=475, budget_s=60):
     verdict("Claim 4(a) internal-collision bound <= max(0,t-k+2)", stats["a_viol"] == 0)
     log("(b) hypothesis occurrences:", stats["b_hyp"])
     log("(b) violations with m=|B|:", stats["b_viol_B"], " examples:", b_viol_ex)
+    log("(b) min slack |B|-(3l+k-6) by (l,k):", dict(sorted(slack.items())))
     log("(b) violations if m were the prefix length t:", stats["b_viol_t"])
     log("(b) sample hypothesis instances (p,k,|B|,t,l,P,R):", b_examples)
     verdict("Claim 4(b) m=|B| >= 3l+k-6", stats["b_viol_B"] == 0,
             "(vacuous: hypothesis never met)" if stats["b_hyp"] == 0 else "")
 
-def claim4_targeted(seed=4751, budget_s=60):
+def claim4_targeted(seed=4751, budget_s=200):
     """Stress (b): exhaustive over smaller B where the hypothesis is likelier."""
     log("-- Claim 4(b) targeted: small m (5..8), all orders of C and all d")
     rng = random.Random(seed); t0 = time.time(); hyp = viol = inst = 0; minslack = None; ex = []
@@ -387,6 +390,8 @@ def claim4_targeted(seed=4751, budget_s=60):
     verdict("Claim 4(b) targeted (small m)", viol == 0, "(vacuous)" if hyp == 0 else "")
 
 if __name__ == "__main__":
+    log("deadend_counterex_verify.py  (exact arithmetic mod p; seeds fixed)")
     claim1(); claim2(); claim3(); claim4(); claim4_targeted()
     log("=" * 70); log("SUMMARY:")
     for k, v in RESULTS.items(): log(f"  {'PASS' if v else 'FAIL'}: {k}")
+    open(__file__.replace('.py', '.log'), 'w').write("\n".join(OUT) + "\n")

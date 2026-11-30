@@ -2035,3 +2035,15 @@ Script `experiments/certify/prefix_remainder_test.py`; logs `prefix_remainder_te
 - **Relaxed lemma (|R| ≥ 1) = plain absorption** (|R| = 1 makes (ii), (iii) automatic). It holds in every non-degenerate instance through p = 19: there is always a connector d, a C-ordering and a simple ordering of B starting with d avoiding F. Only failures: m = 0 (A itself an atom, trivially rearrangeable).
 
 **Consequence.** The core statement 𝒮(B) ∩ ℱ(B, C, d) ≠ ∅ for some (d, C-order) is verified exhaustively through p = 19 and remains the induction step. The zero-sum-free tail of size k+1 is available only for larger complements (empirically n ≥ 10); a proof via Theorem 148 must treat small m separately (finite range).
+
+## 137. Two-ended greedy and vertex spread (subagent experiment)
+
+Script `experiments/certify/twoended_spread.py`; log alongside.
+
+**ABS holds exhaustively through p = 23.** Every zero-sum A ⊆ F_p^× (p = 13, 17, 19, 23; all sizes; up to dilation, weighted), every minimum atom C, every d and C-ordering: exact search shows some valid F-avoiding simple ordering of B starting with d exists in 100% of (A, C, d, C-order) instances (10,633,040 at p = 23), and every (A, C) has a working choice (70, 589, 1,978, 24,183 pairs).
+
+**Randomized greedy with restarts** (≤ 200): succeeds for all but 3 (two-ended) / 2 (one-ended) of 10.6M instances at p = 23, all in A = F_23^× and all feasible (single-run success ≈ 2–3%). First-try success ≈ 0.66–0.80; average restarts grow with density (≈ 1.0 at |A| = 4, 1.3–1.5 at |A| = 12, 7–9 at |A| = 20, 33–42 at A = F_23^×). Two-ended uniform greedy is slightly worse than one-ended. The p = 29 and p = 43 dead-end instances of the previous report are easy for randomized greedy (single-run success ≈ 78–89%; all (d, C-order) pairs feasible).
+
+**Vertex spread.** Over all simple orderings of random B′ (|B′| = 5..9, p up to 101): vertices in B′, −B′ (cycle) / σ − B′ (path), and d + B′ (first label fixed) are visited with probability ≈ 1/|B′|; generic vertices with ≈ c·max(1/|B′|, |B′|/p), c ≈ 2–3. A union bound over an adversarial forbidden set of size 3 fails for p ≤ 23.
+
+**Reading.** Hardness of ABS comes from density (m close to p), not from F; the dense end is exactly where the §109/§125 dense theorems apply. A probabilistic proof of ABS must handle low-depth forbidden vertices (F ∩ (B′ ∪ −B′ ∪ (d + B′))) by the free choice of d and C-ordering, and use spread for the rest.
