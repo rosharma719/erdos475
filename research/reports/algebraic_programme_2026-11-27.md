@@ -1746,3 +1746,15 @@ Extension: inverse-free sign balancing also holds for m = 19 (3,590,021 sets, 0 
 4. *Stronger statement found (S′).* Sort the sign class with fewer elements (V on ties); some order of the larger class then works, with the smaller class sorted ascending or descending: 0 failures through m = 17 (`signbal_smaller.py`). Descending alone fails only 6 times at m = 17 (465,774 sets), all with |U| = |V| = 4, e.g. {−10, −5, −4, −3, 1, 2, 7, 12}; ascending alone fails 78 times. Sorting the larger class, or the class containing max |x|, fails (`signbal_rule.py`).
 
 S′ reduces S to a one-sided problem: the smaller class's prefix sums are a fixed, monotone-gap point set, and only the larger class's order is chosen. This is the form to attack next (for example, by induction on the larger class, inserting its largest element).
+
+## 114. Movable-phase rectification (report of 2026-11-30)
+
+Script `experiments/certify/phase_checks.py` (independent phase-sweep simulator, exact; half-integer phases in doubled units); log `phase_checks.log`.
+
+**Theorems 58–59: verified exactly.** For every balanced set with max |x| ≤ 7 (inverse pairs allowed), three random circular order pairs each, every half-integer phase (24,222 phase walks): width ≤ P+N−1 always; the per-phase collision count equals the number of compatible splits Z whose arc I_Z = (d − min(u_i,u_i′), d + min(v_j,v_j′)) mod T contains θ (d = U_i − V_j) — 0 mismatches; Σ_θ C(θ) = Σ_Z w(Z) for every order pair.
+
+**Examples reproduced.** (1, 5, −2, 8, −3, −4, −5): vertices 0, 1, 6, 4, 12, 9, 5, width 12 = W. Exact E[collisions] over all orders and phases: 27/28 for U = {1,5,8}, V = {2,3,4,5} (as stated); 16/21 for the inverse-free U = {3,4,7}, V = {1,2,5,6}. Theorem 64: orders (8,3,7), (4,6,2,5,1) have no collision-free phase; with (4,6,2,1,5), doubled phases 1 and 35 work; the stated ordering is simple (width 10 ≤ 13).
+
+**Checked by hand.** Theorem 60 (uniform circular orders: contiguity probabilities r/C(r,a), s/C(s,b); conditional expected weight via m_U, m_V); Corollary 60.1; Theorem 61 (interleaving leaves only singleton-block intervals or their complements; orientation via S_U + S_V < T; the ending-boundary state needs overlapping incoming cells, impossible for disjoint blocks); Theorem 63 (distinct subset sums + no X+Y = T force identical singleton intervals; phase with min(θ, T−θ) > max E prevents self-overlap). Constructions 62 and 6.1 not re-run.
+
+**Relation to §113.** A phase walk, shifted by 1/2, is exactly an integer cycle obeying h < 0 → positive, h ≥ 0 → negative, with no requirement that it visit 0. The S search of §113 found such cycles visiting 0, so the uncovered-phase conjecture (Section 10 of the report) holds for all inverse-free sets with max |x| ≤ 21; it is implied by S and slightly weaker. Theorem 59 gives a fast exact test per order pair (union of O(|U|²|V|²) arcs).
