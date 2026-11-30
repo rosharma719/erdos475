@@ -2064,3 +2064,13 @@ Script `experiments/certify/deadend_counterex_verify.py`; log alongside. All PAS
 - p = 43: C = {7,39,40} a minimum zero-sum subset (21 zero-sum triples in A); F = {3,26,39} from the unique C-order (39,7,40) with d = 23; children 21 and 31 are purely internal dead ends, children 6, 16, 26 are not. A is rearrangeable, and ABS still succeeds at d = 23 for all six C-orderings, e.g. (23,6,9,10,11,14,19,13,16,21,31,26,25,42,35) avoids F.
 - p = 11: F = {6,8} from C-order (8,3), d = 9; both legal children of prefix (9,1,4,10) are purely internal dead ends.
 - Depth bounds: (a) ≤ max(0, t−k+2) colliding labels — 0 violations, attained at 3,724 nodes; (b) m ≥ 3ℓ + k − 6 (m = |B|) — 0 violations in 17,475 + 2,518 occurrences (only ℓ = 3–4, k = 2–3 arose).
+
+## 140. Big-tail experiment (subagent)
+
+Script `experiments/certify/big_tail_test.py`; log alongside. Exhaustive up to dilation, p = 13, 17, 19, 23, every minimum atom, m ≥ 2.
+- A zero-sum-free R ⊆ B with |R| > (m−k+2)/2 exists in 29/70, 412/589, 1,348/1,978, 15,574/24,183 (A, C) pairs; largest zero-sum-free size saturates near 5–6, so the regime only covers m ≤ 11 here.
+- Requiring also |E_B(R)| ≥ 2 (Theorem 154) leaves few applicable pairs (2,447 at p = 23). Among applicable: 0 failures at p ≤ 19; 157 failures at p = 23, all k = 2, m = 9 (smallest: A = {1,…,10,14}, C = {9,14}, only admissible R = {1,2,3,4,5}).
+- Every failure is external: h + Σ(R) is an interval of length 16 of 23 residues that every F-avoiding prefix meets (condition (iii)); no failure is caused by an internal collision. Without the E ≥ 2 condition, big tails mostly fail (from m ≥ 5) with many purely internal dead ends.
+- Prefix stage is easy where an admissible R exists: randomized greedy finds a valid prefix in 100% of successes (no internal stalls).
+
+**Reading.** The big-tail route is limited to small m and is killed by interval-like Σ(R); it is not a universal route to ABS. Control of h + Σ(R) (non-interval spectra) would be required.
