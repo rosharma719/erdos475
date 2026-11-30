@@ -1,0 +1,10 @@
+p=1009 n=300 dens=0.30: greedy+repair 100/100, mean collisions 0.1
+p=1009 n=400 dens=0.40: greedy+repair 100/100, mean collisions 0.2
+p=1009 n=500 dens=0.50: greedy+repair 100/100, mean collisions 0.5
+p=1009 n=600 dens=0.59: greedy+repair 100/100, mean collisions 0.9
+p=1009 n=700 dens=0.69: greedy+repair 100/100, mean collisions 1.5
+p=1009 n=800 dens=0.79: greedy+repair 98/100, mean collisions 3.0
+p=5003 n=1500 dens=0.30: greedy+repair 30/30, mean collisions 0.2
+p=5003 n=2000 dens=0.40: greedy+repair 30/30, mean collisions 0.2
+p=5003 n=2500 dens=0.50: greedy+repair 30/30, mean collisions 0.6
+p=5003 n=3000 dens=0.60: greedy+repair 30/30, mean collisions 0.6

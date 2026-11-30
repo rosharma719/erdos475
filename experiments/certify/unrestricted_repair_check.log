@@ -1,0 +1,13 @@
+
+[Thm2] 2-SAT vs brute force agree on 1120/1120
+[Thm5] checked 3716 (n,I) cases; tight in 1663; first violation: (4, True, (3,), 1, 2, 'raw')
+[ens] p=1009 n=100 dens=0.099: double-loop 4/200, Hall 200/200, 2SAT-repair 200/200; short-interval-free 142/142
+[ens] p=1009 n=200 dens=0.198: double-loop 93/200, Hall 200/200, 2SAT-repair 194/200; short-interval-free 98/98
+[ens] p=1009 n=300 dens=0.297: double-loop 185/200, Hall 200/200, 2SAT-repair 157/200; short-interval-free 66/76
+[ens] p=1009 n=400 dens=0.396: double-loop 200/200, Hall 200/200, 2SAT-repair 10/200; short-interval-free 5/58
+[ens] p=1009 n=500 dens=0.496: double-loop 200/200, Hall 171/200, 2SAT-repair 0/200; short-interval-free 0/41
+[ens] p=5003 n=1000 dens=0.200: double-loop 38/40, Hall 40/40, 2SAT-repair 39/40; short-interval-free 22/22
+[ens] p=5003 n=1500 dens=0.300: double-loop 40/40, Hall 40/40, 2SAT-repair 17/40; short-interval-free 9/19
+[ens] p=10007 n=1000 dens=0.100: double-loop 9/30, Hall 30/30, 2SAT-repair 30/30; short-interval-free 23/23
+[ens] p=10007 n=2000 dens=0.200: double-loop 30/30, Hall 30/30, 2SAT-repair 30/30; short-interval-free 17/17
+[ens] p=10007 n=3000 dens=0.300: double-loop 30/30, Hall 30/30, 2SAT-repair 8/30; short-interval-free 2/13

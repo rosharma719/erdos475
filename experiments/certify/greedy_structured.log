@@ -1,0 +1,28 @@
+p=1009 c=0.1 sym_interval |A|=100: greedy+repair 20/20, mean collisions 0.3
+p=1009 c=0.1 interval+fix: construction failed
+p=1009 c=0.1 two_intervals |A|=101: greedy+repair 20/20, mean collisions 0.1
+p=1009 c=0.1 bohr |A|=98: greedy+repair 20/20, mean collisions 0.2
+p=1009 c=0.3 sym_interval |A|=302: greedy+repair 20/20, mean collisions 0.1
+p=1009 c=0.3 interval+fix |A|=302: greedy+repair 20/20, mean collisions 0.3
+p=1009 c=0.3 two_intervals: construction failed
+p=1009 c=0.3 bohr |A|=300: greedy+repair 20/20, mean collisions 0.1
+p=1009 c=0.5 sym_interval |A|=504: greedy+repair 20/20, mean collisions 0.3
+p=1009 c=0.5 interval+fix: construction failed
+p=1009 c=0.5 two_intervals: construction failed
+p=1009 c=0.5 bohr |A|=502: greedy+repair 20/20, mean collisions 0.6
+p=1009 c=0.7 sym_interval |A|=706: greedy+repair 20/20, mean collisions 1.4
+p=1009 c=0.7 interval+fix: construction failed
+p=1009 c=0.7 two_intervals: construction failed
+p=1009 c=0.7 bohr |A|=704: greedy+repair 20/20, mean collisions 1.7
+p=5003 c=0.1 sym_interval |A|=500: greedy+repair 6/6, mean collisions 0.0
+p=5003 c=0.1 interval+fix: construction failed
+p=5003 c=0.1 two_intervals |A|=501: greedy+repair 6/6, mean collisions 0.0
+p=5003 c=0.1 bohr |A|=498: greedy+repair 6/6, mean collisions 0.2
+p=5003 c=0.3 sym_interval |A|=1500: greedy+repair 6/6, mean collisions 0.2
+p=5003 c=0.3 interval+fix: construction failed
+p=5003 c=0.3 two_intervals |A|=1501: greedy+repair 6/6, mean collisions 0.0
+p=5003 c=0.3 bohr |A|=1498: greedy+repair 6/6, mean collisions 0.0
+p=5003 c=0.5 sym_interval |A|=2500: greedy+repair 6/6, mean collisions 0.3
+p=5003 c=0.5 interval+fix: construction failed
+p=5003 c=0.5 two_intervals |A|=2501: greedy+repair 6/6, mean collisions 0.3
+p=5003 c=0.5 bohr |A|=2498: greedy+repair 6/6, mean collisions 0.5

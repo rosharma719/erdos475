@@ -2102,3 +2102,28 @@ Received, not yet independently audited (verification subagents stopped at the u
 Quick check done here (`experiments/certify/p31_quickcheck.log`): Proposition 180's set A = {1,4,6,9,12,13,15,17,20,21,23,24,26,28,29} ⊆ F_31 is zero-sum, inverse-free, has exactly 16 zero-sum triples and no zero-sum pairs; the stated absorption of C = {1,4,26} into (15,6,24,20,17,9,29,28,13,12,23,21) gives a simple ordering (15 distinct vertices, as stated). The 107.5M-cycle energy enumeration was not rerun.
 
 Digests of all seven reports received on 2026-11-30 (window types; roadmap; conditional spread; expected energy; crossing local lemma; trace mass two; third-moment repair) are saved in `research/reports/incoming/2026-11-30_*.md`.
+
+## 144. Report J: anchored repair fails at every linear density; unrestricted repair (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_J_unrestricted_repair.md`. Script `experiments/certify/unrestricted_repair_check.py`, log alongside.
+
+- **Retraction of the §143-memo target.** The subcritical anchor-conflict lemma is false. Double-loop witnesses (v_i = v_h, w_i = v_j, w_h = v_ℓ) number Θ(c⁴p) in expectation at n = cp, which forces two incompatible anchors in one collision class. The report's second-moment proof was not audited here, but the empirical double-loop frequency matches: 4/200 at c ≈ 0.1, 93/200 at 0.2, 200/200 at 0.4 (p = 1009); 30/30 at c = 0.2 (p = 10007).
+- **Theorem 2 (unrestricted repair ⇔ 2-SAT): PASS.** It agrees with brute force over all independent swap sets on 1120/1120 instances (p ≤ 19, n ≤ 11).
+- **Theorem 5 (rank ≥ 2s − a(I), s < n/2): PASS.** Exhaustive for n ≤ 12 in the translation-free frame; the difference form also holds in the pinned frame. The only failures put the constant root v_n = 0 in I.
+- **Theorem 4:** correct up to a typo. To retain the original endpoint v_i, root the tree at w_i.
+- **Ensemble (one round of unrestricted repair, uniform orderings):**
+
+  | c | p=1009 | p=5003 | p=10007 |
+  |---|---|---|---|
+  | 0.1 | 200/200 | — | 30/30 |
+  | 0.2 | 194/200 | 39/40 | 30/30 |
+  | 0.3 | 157/200 | 17/40 | 8/30 |
+  | 0.4 | 10/200 | — | — |
+  | 0.5 | 0/200 | — | — |
+
+  Hall allocation (Theorem 3) succeeds in every sample through c = 0.4, and in 171/200 at c = 0.5.
+- **Reading.** The success rate at c = 0.3 *decreases* with p, so one-round repair has a sharp threshold c* ∈ (0.2, 0.3). The binding constraint is the adjacency/implication structure (Step B), not allocation. A minimal unsatisfiable 2-CNF needs clauses ≥ variables + 1. With R runs of consecutive positions, the free adjacency clauses give r ≥ R + 1 equation-clauses, which costs O(1/p) per bounded witness. But value classes of size ≥ 3 and rank loss inside runs (Theorem 5) can break this count, which is the expected source of the threshold.
+- **Follow-up: greedy start + one round of repair** (`greedy_then_repair.py`, `greedy_structured.py`, logs alongside; runs stopped early at large p, and the logs hold the completed rows).
+  - **Random sets.** Greedy start = a random label whose new partial sum is unused. Success on every sample through c = 0.69 and 98/100 at c = 0.79 (p = 1009); 30/30 at c = 0.3, 0.4 and 0.5 (p = 5003). Mean collisions before repair are 0.1–3.
+  - **Structured sets.** Symmetric interval {±1..±n/2}, interval plus balancing element, two dilated intervals, and Bohr-type sets (large Fourier coefficient): every sample succeeds through c = 0.7 (p = 1009) and c = 0.3 (p = 5003). Several constructions were skipped because they produced no valid zero-sum set.
+  - **Reading.** Starting the one-round repair from a uniform ordering is the wrong design: it starts with Θ(cn) collisions. A greedy start leaves O(1) collisions, concentrated at the end, and the open problem becomes greedy-process analysis plus endgame absorption, which is the nibble-plus-absorber pattern. This is evidence only; nothing here is proved.
