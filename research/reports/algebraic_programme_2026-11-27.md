@@ -2084,3 +2084,13 @@ Script `experiments/certify/rotation_tail_test.py`; log alongside. Exhaustive up
 - Hard σ concentrate where A is dense (A = F_p^× or close, C = {±x}): e.g. at p = 13, m = 10, 11,652 of 25,992 σ fail at t = 0.
 
 **Reading.** A window bound depending only on k is false in the dense k = 2 regime, which is the regime already covered by the ladder (§109) and dense-core theorems (§125). Whether t_min stays bounded outside the solved regimes is open.
+
+## 142. Two-ended obstruction report (subagent verification + p = 83 check)
+
+Scripts `experiments/certify/twoended_obstruction_verify.py`, `p83_twoended_check.py`; logs alongside. All claims PASS.
+- p = 11 blocked example and the exhaustive table (m = 5: 80/0, 6: 440/0, 7: 0/0, 8: 2,652/22) reproduced.
+- p = 43: k = 3, C = {1,2,40} a minimum atom (one of 28 zero-sum triples); F = {2,42,23} only from C-order (2,40,1), d = 24; arms and complete blockage confirmed. A is rearrangeable, and ABS holds for all 102 (C-order, d) pairs and for every one of the 28 minimum atoms — the blocked state is an adversarial partial construction, not an obstruction to absorption.
+- p = 83 (report's code, run directly): all assertions pass; both ends blocked (u = 9, v = 43); |W| = 35, |W ∩ (u+v−W)| = 14; A inverse-free with 135 zero-sum triples, C a minimum atom.
+- Remainder existence: no violations (p ≤ 17, k = 2 only exercised; exception k = 2, m = 4 genuinely needed; minimum fraction 0.300 ≥ 1/(m−k+2)).
+- Candidate separation |L ∩ M| ≤ 1 holds for |R| ≥ 3 (fails trivially for |R| = 2); two-ended depth inequality: 0 violations in 15,270 blocked states.
+- Two-forbidden-height closure: 0 failures (16,074 random tests + all 49,328 cases with |R| ∈ {3,4} at p = 17).
