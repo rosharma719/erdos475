@@ -2332,3 +2332,13 @@ Digest: `research/reports/incoming/2026-11-30_AC_extremal_chord.md`. Script `exp
 - **Spectral inequality and layer bound:** PASS. 0 violations; geometric equality confirmed.
 - **Rank 8:** A₀ = 966 is divisible by 23, so a single-coefficient induction is impossible.
 - **Reading.** Correct and sharp over C, but it does not touch the modular gcd question (§159), as the report acknowledges. No change to the status of the algebraic route.
+
+## 161. Report AD: singleton-conflict blocker core (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_AD_blocker_core.md`. Script `experiments/certify/blocker_core_check.py`, log alongside.
+
+- **Theorems 1, 2, 4:** PASS by brute force (553/553, 0/752, 478/478), using newly created splits, the notion the descent proof needs.
+- **Weighted descent on empty-core sets:** 48/48.
+- **Census p ≤ 19:** reproduced exactly (empty cores 368/384 and 900/1,034; combined 384 and 1,034).
+- **Dense p = 31 example:** reproduced (core = all 528 splits; μ + ν ≈ 2.77).
+- **Reading.** This is the first deterministic, every-p combinatorial mechanism that certifies whole families directly rather than by search. Its limit is the dense relation-system regime. The decisive next test is whether multi-swap blocker sequences reduce the p = 31 core.

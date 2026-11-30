@@ -1,0 +1,14 @@
+[T1] created splits lacking a singleton cell: 0/41; [T2] split pairs with >1 singleton cell: 0/12
+[T4] compatibility formula vs brute force: 0/3
+[descent] empty-core sets: weighted descent ended in a simple ordering 6/6
+[census] p=7: sets 2, empty core 2, core mu<1 2, combined 2
+[census] p=11: sets 22, empty core 22, core mu<1 22, combined 22
+[census] p=13: sets 56, empty core 56, core mu<1 56, combined 56
+[census] p=17: sets 384, empty core 368, core mu<1 384, combined 384
+[census] p=19: sets 1034, empty core 900, core mu<1 1010, combined 1034
+[p31] splits 528, core size 528, mu = 7606/3003 = 2.5328005, nu = 0.239895
+[T1] created splits lacking a singleton cell: 97/1735; [T2] split pairs with >1 singleton cell: 0/752
+[T4] compatibility formula vs brute force: 478/478
+[descent] empty-core sets: weighted descent ended in a simple ordering 48/48
+[T1] created splits lacking a singleton cell: 0/553; [T2] split pairs with >1 singleton cell: 0/752
+[T4] compatibility formula vs brute force: 478/478
