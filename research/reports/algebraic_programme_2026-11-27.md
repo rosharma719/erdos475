@@ -1651,7 +1651,7 @@ Scripts: `experiments/certify/boundary_compression_checks.py` (independent imple
 **24-element example (p = 151): reproduced exactly.** U, W both sum to 182; A = U ∪ (−W) is 24 distinct nonzero residues with zero sum; the canonical lift at λ = 1 is (U, W); min canonical mass over all 150 dilations is 182 = p + 31; no dilation has T < p; no dilation passes the Theorem 33 test. Anchors (29, 26, 7, 6) satisfy every Theorem 38 condition. The stated ordering uses the right multiset, has distinct integer vertices in [−29, 121] (width 150) and is valid mod 151; my own two-switch construction from those anchors is also valid.
 
 **Exhaustive canonical audit (every zero-sum subset of F_p^×, canonical lift, p ≤ T < 2p).** Counts match the report: 11, 92, 2,435, 10,444, 155,531 lifts (p = 11, 13, 17, 19, 23) and 3, 18, 312, 953, 6,420 Theorem 37 band cases (total 168,513 / 7,706). Results:
-- every case with a Theorem 33 pair: one-switch construction valid mod p (0 failures; 63,954 cases);
+- every case with a Theorem 33 pair: one-switch construction valid mod p (0 failures; 62,954 cases);
 - Theorems 35, 36, 37: whenever the hypothesis holds a Theorem 33 pair exists (n = 6 exempt for 35) — 0 violations;
 - cases with no Theorem 33 pair but Theorem 38 anchors (searched only for n ≤ 16): 3, 7, 202, 838, 12,748; two-switch construction valid in all (0 failures).
 
