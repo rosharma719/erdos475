@@ -1954,3 +1954,15 @@ Script `experiments/certify/two_atom_checks.py`; log alongside.
 **Not re-run.** The report's exhaustive p ≤ 19 audit (4,938 partitions) and targeted higher-cardinality audit.
 
 **Status.** The two-atom regime is resolved analytically; Theorem 123 is the k = 2 case. Open: simultaneous internal simplicity of a non-atomic complement B and avoidance of F (𝒮(B) ∩ ℱ(B, C, d) ≠ ∅).
+
+## 130. Correction withdrawn; full-rank theorems (report of 2026-11-30)
+
+Script `experiments/certify/rootdeleted_check.py`; log alongside.
+
+**§128 correction withdrawn.** Theorem A's matrix B_A is root-deleted (n − 1 columns, rows = zero-sum subsets avoiding a_n), so (a_1, …, a_{n−1}) ∈ ker_{F_p} B_A and s ≤ n − 2. Every example in §128 drops by one under this convention, e.g. p = 11, A = {9,4,7,5,3,8,6,2}: full (r, s) = (7, 7), root-deleted (6, 6); p = 13, n = 9: (9, 8) → (8, 7). In all five examples the root-deleted s equals n − 2. The original bound p ≤ n^{n/2}/2^{n−1} stands; the §128 "correction" mixed conventions.
+
+**Theorems C and D (full rational rank of the relation matrix / of every covering family for a minimal counterexample).** These are Theorem 17 of §103 (rank_ℚ M_H = n in the full-column convention, i.e. n − 1 root-deleted). The lifting lemma is the same G × ℤ two-ascending-arms construction, and the reduction for the non-zero-sum set Z is the one recorded there. Rechecked by hand: if no z ∈ Z can be replaced by z − S, then Z = {S, 2S, …, kS} and (k−1)(k+2) ≡ 0, so k ∈ {1, p − 2}; the rotation argument shifts all nonempty partial sums by S.
+
+**New quantitative consequence: checked.** Full rank plus the determinantal bound give p^{n−1−s} ≤ n^{n/2}/2^{n−1}, hence (p ≥ n + 1) s > n/2 − 1 + (n−1)·log 2/log(n+1): for example s > 6.6, 13.3, 26.3, 51.5 at n = 10, 20, 40, 80. The modular rank of a minimal counterexample must be linear in n.
+
+**Example.** A = {1,2,3,4,5,6,7,11} ⊆ F_13: root-deleted ranks (7, 6) (full rank, one modular drop), yet (1,2,3,4,5,7,11,6) is valid (vertices 0,1,3,6,10,2,9,7). Full rank with a modular drop is necessary but not sufficient for a counterexample.
