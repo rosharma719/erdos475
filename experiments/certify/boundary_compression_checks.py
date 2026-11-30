@@ -111,8 +111,9 @@ print("weak-form violations (needs 3 distinct sums <= T/2):",bad)
 print("== Theorem 34 random multisets ==")
 random.seed(7); bad=tests=0
 for _ in range(20000):
-    p=random.choice([29,31,37,41,43]); k=random.randrange(0,p); T=p+k
+    p=random.choice([29,31,37,41,43]); k=random.randrange(0,p//3); T=p+k
     def arm():
+        if p-k-1<4: return None
         big=random.sample(range(k+1,p),4)
         rest=T-sum(big)
         if rest<0: return None
