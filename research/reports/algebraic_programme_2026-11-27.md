@@ -2231,3 +2231,17 @@ Digest: `research/reports/incoming/2026-11-30_S_boundary_packets.md`. Scripts `e
 - **Reading.** Theorem 4 and report L's Theorem 6 both show that any proof must use the product structure of Q_m. The uniform statement still missing is a gcd/saturation theorem for an explicit integer packet. This is the same type of statement that has resisted every reformulation since §19.
 
 **§152 update (rank 11).** m = 10 done: 220 cubic markers (208 nonzero), cont B_10 = 1 and cont T_10 = 1, matching the report's rank-11 row. Rank 12 (m = 11) was not rerun.
+
+## 153. Report T: two-coset sequencing and two-parameter saturation (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_T_two_parameter_strata.md`. Script `experiments/linear_alternation/two_coset_check.py`, log alongside.
+
+- **O1 (two-coset sequencing): PASS**, 4,477/4,477 distinct-coset cases for p < 200 (the report's count exactly) and 90/90 coincident odd-d cases.
+- **O2 zero insertion: PASS**, 49,411/49,411.
+- **n = 8 nilpotent/coinvariant certificate:** reproduced term for term.
+- **Codimension-two bound:** dim V(𝔠_n) ≤ n − 3 at even n follows from O3 + N2 (checked by hand).
+- **Reading.**
+  - This is correct and genuinely uniform in p, but it excludes structured strata only (unions of multiplicative cosets plus zeros).
+  - V(𝔠_n) could still have dimension n − 3 inside A^{n−1}; generic fibers have no multiplicative symmetry. Excluding strata one family at a time does not converge to emptiness.
+  - Imposing (root polynomial) | X^{p−1} − 1 makes the problem p-specific, which is finite verification in another form.
+  - The deformation programme needs a mechanism that controls generic fibers. None is currently in sight.
