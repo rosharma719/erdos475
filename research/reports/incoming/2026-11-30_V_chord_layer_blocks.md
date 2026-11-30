@@ -23,7 +23,7 @@ Status: received. Checked locally (see below). Not a proof of full chord surviva
 - **Theorem 1:** the Artin normal-form content of P_{n,k} is 1 for every 2 ≤ k ≤ n − 2 and n = 5..8 (2 at n = 4).
 - **Identity (1):** Alt₅ G₅/Δ₅ = −6 e₃ exactly (13 factors), with a consistent overdetermined fit.
 - **Theorem 3 certificate:** Alt₈ G₈/Δ₈ = −4172 e₁² + 43548 e₂ exactly (30 factors).
-- **Theorem 4 (ten-label matrix):** see `layer_block_ten.log`.
+- **Theorem 4 (ten-label matrix):** rank 4, gcd of maximal minors 24, reproduced (`layer_block_ten.log`).
 - **n = 20 step:** checked by hand. Φ₂₀ and P are monic of degree 8 with degree-7 coefficients 0 and 3, so P ≠ Φ₂₀.
 - **Orbit-degree criterion:** checked by hand. If f ∈ (e₁, …, e_n), then f|orbit = ±g_n|orbit with deg g_n = (r − 1)n. Alternation of a nonzero polynomial within the blocks is divisible by Π Δ_{L_j}.
 - **Rank 13:** not rerun (markers not given). The ledger's linear packet already covers m ≤ 14.

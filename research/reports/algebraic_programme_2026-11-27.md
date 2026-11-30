@@ -2288,3 +2288,5 @@ Digest: `research/reports/incoming/2026-11-30_X_relation_rank.md`. Script `exper
 - **Q1 injectivity and the Q3 counting:** checked by hand.
 - **Theorem Q1 (LLL rank-deficiency sequencing):** read, not audited. It is vacuous for n ≤ 10⁴.
 - **Reading.** Relation rank separates nothing in the dense regime (Theorem Q2) and only acts for n > 10⁴ (Theorem Q1). The Bézout criterion for complement-5 needs low-degree relations that are not known. Connect it to the existing C5/IT(5) work rather than start fresh.
+
+**§155 update (report V, Theorem 4).** The ten-label first-boundary matrix finished. U₁–U₄ fit consistently in (e₁⁴, e₁²e₂, e₂², e₁e₃, e₄), rank C = 4, gcd of maximal minors = 24, exactly as claimed. Report V's four-layer certificate is reproduced.
