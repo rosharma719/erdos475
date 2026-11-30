@@ -1898,3 +1898,17 @@ Script `experiments/certify/densecore_checks.py`; logs `densecore_checks.log`, `
 **Checked by hand.** Dense-core extension (ladder, Theorems 39/43). Theorem 118 (failed insertion with shift a at edge x→y means x or y ∈ S_a, so S_a is a vertex cover; Σ_a |S_a| = n(n−1)). Theorem 119 (Theorem 45 peeling of {−6,−5,−4,7,8}, verified at widths 8–11 in §109).
 
 **Caveat.** Corollary 117.1 uses |Σ H| ≤ 75 < p to make Σ H = 0 over ℤ; for 25 ≤ p ≤ 73 this needs a separate check (the repo's exhaustive verification covers p ≤ 43, leaving 47 ≤ p ≤ 73).
+
+## 126. Coverage audit, S_asym and the connected-cluster identity (report of 2026-11-30)
+
+Scripts `experiments/certify/cluster_checks.py`, `atom_pair_check.py`; logs alongside.
+
+**S_asym (strict sign rule h < 0 → positive, h ≥ 0 → negative, any starting vertex, for every non-symmetric balanced set).** Phase walks are exactly these cycles (they need not visit 0, unlike the §113 search). Independent exhaustive search: 0 failures through m = 9 (1, 5, 22, 86, 316, 1,133, 4,022 non-symmetric sets for m = 3…9); the report states 250,592 sets through m = 12. The stated 21-element ordering uses the right multiset and obeys the rule with distinct vertices from a suitable start (`hardest_example.log`). S_asym is stronger than S* (§115) and, with the ladder, implies BW.
+
+**Theorem 120 (W = T(r−1)!(s−1)! embedded closed walks) and Theorem 121 (W = S + Σ connected-cluster weights κ(G) = (−1)^{k−1}[q]χ_G(q) ≥ 0): verified exactly** on all 19 balanced sets with max |x| ≤ 4 and ≤ 7 labels (brute-force walk count, cycle enumeration, partitions into zero-sum blocks, intersection graphs, chromatic linear coefficients): 0 failures. Saturated symmetric sets: {±1,±2,±3} (24 = 0 + 24) and {±1,±3,±4} (32 = 0 + 32). Proof checked by hand (Mayer/polymer expansion of log det(I−M) in the squarefree algebra; trace formula).
+
+**Theorem 123 (an inverse pair can be absorbed into any zero-sum atom): proof checked by hand** (atom orderings are simple; endgame candidates −v, −u ≠ a since −a ∉ B; inserted vertices nonzero). Random tests in Z_n (n ≤ 23): 178 atoms + pair, all sequenceable with ≥ m(m−3)! circular orders.
+
+**Not re-run.** The 254,687-instance portfolio audit (portfolio not reimplemented), Theorem 122 / formula (10) numerically.
+
+**Status.** Two equivalent single targets now: S_asym, i.e. 𝔇(A) < T(r−1)!(s−1)! for non-symmetric A (Target A), or modular connected-cluster non-saturation (Target B). Both are exact, positive, cancellation-free inequalities; neither is proved.
