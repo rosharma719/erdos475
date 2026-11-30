@@ -1874,3 +1874,15 @@ Script `experiments/certify/multiband_checks.py`; log alongside.
 **Not re-run.** The 63,332- and 4,533-instance audits and the sampled modular audit (algorithms' candidate-matching families not reimplemented).
 
 **Status.** Multi-band compression removes both restrictions of §121 under explicit clearance inequalities; Theorem 105 shows that single-pair interval-separated closure cannot be universal. The open step is closure with overlapping intervals (condition 𝒱_X ∩ (v + 𝒱_Y) = ∅), which is again equivalent in strength to the remaining conjecture unless made constructive.
+
+## 124. Exact two-path closure (report of 2026-11-30)
+
+Script `experiments/certify/twopath_closure_checks.py`; log alongside.
+
+**Theorem 107 (exact criterion: disjoint monotone paths exist unless F = {a−c, b−c} with c < a < b < d): verified exhaustively.** All disjoint increment sets E, F ⊆ {1..8} with |E|, |F| ≤ 4 and every relative offset with four distinct endpoints: 103,402 configurations, 72 predicted exceptions, 0 mismatches against brute force over all orderings. Theorem 106's proof checked by hand: the only dangerous endgame is Δ = d − b among the last two increments of X; the one-step reservation h + Δ is created safely (Cases A, B); if both of Y's last two choices were blocked, v = b − h = e ∈ E ∩ F, contradiction.
+
+**Theorem 109 / Corollary 109.1 / Theorem 110: checked by hand.** The cycle in Theorem 109 is (in the consistent reading) 0 →R→ S →+Q→ Q+S →(X backward)→ x →+P→ x+P →(Y backward)→ N →−N→ 0, width x + P < P + N. Theorem 110: Case II uses P > Q ≥ N; Case III's reserved height 1 + b cannot trap since T − q ≥ P + 1; the symmetric exception ordering is valid. Statement check: every set {1, Q, P} ∪ (−V), V ⊆ {1..12}, |V| ≤ 8 (62,289 sets) has a BW cycle (by search; the report's specific construction was not reimplemented).
+
+**Examples.** (1, 6, −3, −2, 7, −4, −5): vertices 0, 1, 7, 4, 2, 9, 5, width 9 — resolves the Theorem 105 obstruction. Three-path example (E_i = {3,5}, {1,6}, {2,4}, starts 0, 3, 5): no disjoint construction (confirmed).
+
+**Status.** Two-path closure is exact; three-path fixed-endpoint closure fails. The open step remains a structural reduction of arbitrary balanced sets to two interacting monotone paths.
