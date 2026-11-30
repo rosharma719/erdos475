@@ -350,8 +350,6 @@ def simple_sigmas(B, p, cap=None):
         for b in B:
             if b in used: continue
             nh = (h + b) % p
-            if len(seq) < m - 1 or True:
-                if len(seq) <= m - 1 and nh in vis and len(seq) < m - 1 + 0: pass
             # vertex after appending b is a vertex unless b is the last label
             if len(seq) + 1 < m:
                 if nh in vis: continue
@@ -382,8 +380,8 @@ def analyse_sigma(s, p, Cords, q):
         for Co in Cords:
             F = F_set(Co, d, p)
             if U & F: continue
-            if (set(v[1:]) | {0}) & F == set() and not (set(v) & F):
-                ident = True
+            if not (set(v) & F):
+                ident = True  # sigma itself (this rotation) absorbs C
             bad = U | F
             Hm = [M for M in masks if (u + ss[M]) % p in bad]
             if zf:
