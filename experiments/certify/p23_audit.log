@@ -1,1 +1,2 @@
 == exhaustive canonical audit (every zero-sum subset of F_p^x, dilation 1) ==
+23 {'band T in [p,2p)': 155531, 'thm33 pair': 55428, 'hyp36': 3833, 'hyp37': 6420, 'neither': 87355, 'no 33 pair, thm38 anchors': 12748, 'hyp35': 23464} 314.9s

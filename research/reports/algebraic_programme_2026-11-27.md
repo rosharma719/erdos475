@@ -1643,3 +1643,25 @@ Script: `experiments/certify/one_winding_checks.py` (exact arithmetic).
 **Not reproduced.** The T = p one-switch boundary construction (Sections 3–4) in full detail; the reported 656,434 + 1,116 construction checks; Theorem 29 beyond its logical outline.
 
 **Status.** The one-dimensional kernel case remains open. Concrete next target: T = p + k with boundary-region repair.
+
+## 108. Two-ended boundary compression (report of 2026-11-30)
+
+Scripts: `experiments/certify/boundary_compression_checks.py` (independent implementation of the one-switch and two-switch sweeps, Theorem 33/38 criteria; exact integers; every output ordering re-checked mod p over all cyclic vertices), `thm34_and_p23.py`; logs `boundary_compression_checks.log`, `p23_audit.log`.
+
+**24-element example (p = 151): reproduced exactly.** U, W both sum to 182; A = U ∪ (−W) is 24 distinct nonzero residues with zero sum; the canonical lift at λ = 1 is (U, W); min canonical mass over all 150 dilations is 182 = p + 31; no dilation has T < p; no dilation passes the Theorem 33 test. Anchors (29, 26, 7, 6) satisfy every Theorem 38 condition. The stated ordering uses the right multiset, has distinct integer vertices in [−29, 121] (width 150) and is valid mod 151; my own two-switch construction from those anchors is also valid.
+
+**Exhaustive canonical audit (every zero-sum subset of F_p^×, canonical lift, p ≤ T < 2p).** Counts match the report: 11, 92, 2,435, 10,444, 155,531 lifts (p = 11, 13, 17, 19, 23) and 3, 18, 312, 953, 6,420 Theorem 37 band cases (total 168,513 / 7,706). Results:
+- every case with a Theorem 33 pair: one-switch construction valid mod p (0 failures; 63,954 cases);
+- Theorems 35, 36, 37: whenever the hypothesis holds a Theorem 33 pair exists (n = 6 exempt for 35) — 0 violations;
+- cases with no Theorem 33 pair but Theorem 38 anchors (searched only for n ≤ 16): 3, 7, 202, 838, 12,748; two-switch construction valid in all (0 failures).
+
+**Lemma 34.1 (weak form)** brute force over all pairs of 4-sets with sums ≤ T, T ≤ 34: 0 violations. **Theorem 34** on 10,549 random multiset instances (p ≤ 61): a Theorem 33 pair always exists.
+
+**Checked by hand.** Theorem 33 proof (lower-arm sweep: departed vertices lie below the advancing height; the two-remaining case is exactly the T−a−b condition; width bound in both cases q ≤ T, q > T). Canonical inequality (1): max U + max W = p + r_{i} − r_{i+1} < p. Theorem 37 case analysis (Case I via 35/36 gives |U⁺|+|W⁺| ≤ 6; Case II |U| ≤ max U ≤ S−k−1, |W| ≤ k+1). Band table entries (p+6 … p+44 for n = 23 … 1000) match the hypothesis of Theorem 37. Theorem 38 obstacle count (≤ 4 forbidden heights; with ≤ 4 internal edges left, hitting G, q, r forces a ≤ 3-term subset sum).
+
+**Caveats.**
+- *Corollary 37.1 is conditional* on the Costa et al. n ≤ 22 result, unverified here (§85, §87). Unconditionally (repo certificate n ≤ 9, §105, SAT without stored DRAT) Theorem 37 gives: mass ≤ p + 1 ⇒ rearrangeable (k = 1 needs n > 8; k = 2 needs n > 10).
+- The 34,097-signed-lift table and the 943-set seeded comparison were not reproduced (enumeration definitions not specified precisely enough).
+- Theorem 33 as stated for kernel vectors of minimal counterexamples inherits the Theorem 17 framework (zero-projection labels absorbed by minimality); the direct canonical-lift theorems (35–37) need no induction except the n = 6 exception.
+
+**Status.** Theorems 33–38 are consistent with all exact checks. The forbidden canonical-mass band now grows like √(2n), but μ_* can be of order p² (F_p^×, §107), so two boundary switches cannot close the one-dimensional kernel case. Open: structural guarantee of Theorem 38 anchors; multi-arm rectification with bounded reservation sets.
