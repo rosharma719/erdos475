@@ -2016,3 +2016,13 @@ Report: one-swap local absorption is false. p = 11, C = {5,6}, B-order (10,7,9,4
 **Blocking number** (`experiments/certify/blocking_number.py`; log alongside). β(B, d) = minimum |F| (0, d ∉ F) such that every simple ordering of B starting with d meets F. Exhaustive over zero-sum B ⊆ F_p^×, 3 ≤ |B| ≤ 7, p = 11, 13: min β = 2, 1, 3, 2, 3 for m = 3…7 (both primes). Arbitrary forbidden sets of size 1–2 can already block, so a forbidden-vertex induction must use the arithmetic structure of atom-insertion sets (as §129's Lemma 126 does), not just |F|.
 
 **§134 verification (subagent; `experiments/certify/swap_counterex_verify.py`, log alongside): all claims PASS.** p = 11: 6 of 28 transpositions keep the ordering simple, none absorbable; BFS distance exactly 2; inserted ordering valid. p = 17 (C = {8,9}): BFS distance exactly 3; stated final ordering valid. p = 13 isolated ordering: simple, not absorbable (all 90 cut pairs fail), no simplicity-preserving transposition; block reversal of positions 5..8 repairs it. p = 17 block-reversal obstruction: missing pair {8,9}; exactly one simplicity-preserving transposition, (1,4) (1-indexed), not absorbable; no proper block reversal of length 2..12 keeps it simple; BFS distance 3. Corrected low-energy theorem (E < km/2 ⇒ local absorption): 0 counterexamples (k = 2: 6,761; k = 3: 3,980; k = 4: 86 instances), proof identities checked; untested for k ≥ 5 (no instances found at p ≤ 31).
+
+## 135. Array prefix packing and Theorem 148 (report of 2026-11-30; subagent verification)
+
+Script `experiments/certify/array_prefix_verify.py`; log alongside. All claims PASS.
+- Lemma 142: 32,304 (prefix, zero-sum Z) pairs, formula equals the exhaustive minimum over completions in every case.
+- Numerical array: split-breaking prefixes of length 1..5 number 0, 0, 0, 0, 936; prefix (1,2,6,7,3) gives minima (4,4,4;4,4,4).
+- Mod-211 example: valid (12 distinct vertices as stated); the array's proper zero-sum subsets mod 211 are exactly rows, columns and complements. Caveat: C = {40,50,−90} is a minimum zero-sum subset but ties with the rows and columns (also size 3).
+- Theorem 143: over (a,b,c,d), 936 generic split-breaking length-5 prefixes; 18 unordered 4-packings, each with 146 plain subset-sum and 4 doubled cross differences (as claimed); none with all plain. Example packing (cells): (1,2,6,7,3), (2,8,6,1,5), (7,1,6,8,4), (8,7,6,2,9).
+- Theorem 148: 4,320 random instances; the criterion matches exhaustive enumeration always.
+- Multi-array (2–4 copies, scales 101^i mod 10007): rearrangeable (DFS); the Theorem 146 construction itself was not rebuilt.
