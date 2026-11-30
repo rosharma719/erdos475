@@ -1983,3 +1983,15 @@ Script `experiments/certify/multiatom_checks.py`; log alongside.
 **Source note.** The nine-element boundary case cites the CDFV size-22 result (uncertified, §85). It is covered instead by §105 (zero-sum sizes ≤ 9, all primes) or Hicks–Ollis–Schmitt (|A| ≤ 12).
 
 **Status.** Proved: minimum-atom absorption into any complement whose zero-sum atoms are pairwise disjoint (any number of atoms), and into grouped complements with large membership classes. A counterexample needs persistent overlap with small membership classes after deleting every minimum atom (Theorem 140). The array family shows that this regime is nonempty; the open step is a universal split-breaking prefix for the zero-sum hypergraph.
+
+## 132. Local absorption experiments (2026-11-30)
+
+Scripts `experiments/certify/local_absorb.py`, `local_repair.py`; logs alongside. Definitions: A = B ⊔ C, C a minimum zero-sum subset. "Exact local absorption" for a simple cyclic ordering V of B: some edge y → z, ordering of C and cut j with y + w_i ∉ V (i ≤ j) and z + w_i ∉ V (j ≤ i ≤ k−1). "Cone-style": every proper prefix avoids both y + V-collisions and z + V-collisions (the certificate form of the cone escape theorem).
+
+| p | (A, minimum atom) pairs, n ≤ 9 | some V absorbs (exact) | some V absorbs (cone-style) | fixed simple V failing |
+|---|---|---|---|---|
+| 7 | 3 | all | all | 0 / 6 |
+| 11 | 100 | all | all | 30 / 860 |
+| 13 | 428 | all | all | 612 / 13,480 (4.5%) |
+
+Every failing fixed V at p = 11, 13 (642 orders) is repaired by a single swap that keeps the ordering simple: 618 by one cyclic-adjacent transposition, 24 by one arbitrary transposition, none needing more. p = 17, 19 (n ≤ 10) running.
