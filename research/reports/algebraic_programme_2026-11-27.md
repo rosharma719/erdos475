@@ -1994,4 +1994,6 @@ Scripts `experiments/certify/local_absorb.py`, `local_repair.py`; logs alongside
 | 11 | 100 | all | all | 30 / 860 |
 | 13 | 428 | all | all | 612 / 13,480 (4.5%) |
 
-Every failing fixed V at p = 11, 13 (642 orders) is repaired by a single swap that keeps the ordering simple: 618 by one cyclic-adjacent transposition, 24 by one arbitrary transposition, none needing more. p = 17, 19 (n ≤ 10) running.
+Every failing fixed V at p = 11, 13 (642 orders) is repaired by a single swap that keeps the ordering simple: 618 by one cyclic-adjacent transposition, 24 by one arbitrary transposition, none needing more.
+
+Extension (n ≤ 10, `local_absorb_ext.log`): p = 17: 6,456 pairs, exact and cone-style local absorption always exist; fixed simple V fail 23,200 / 1,855,952 (1.25%). p = 19: 20,118 pairs, always exist; fixed V fail 53,190 / 9,204,222 (0.58%). The failing fraction decreases with p. (One-swap repair not yet run at p ≥ 17.)
