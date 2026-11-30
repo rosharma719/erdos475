@@ -1705,3 +1705,19 @@ Script: `experiments/certify/merging_checks.py`; log `merging_checks.log`.
 **BW search total** through m = 14: 3,244,832 sets, 0 counterexamples (matches §109).
 
 **Consequence.** A minimal BW counterexample has ≥ 3 labels of each sign, a connected atom graph with overlapping atoms, and no separable split. Open: merging overlapping atoms (the multi-transfer merger).
+
+## 111. Which merger statements are true? (exhaustive tests, 2026-11-30)
+
+Scripts `experiments/certify/merger_variants.py`, `merger_robust.py`, `merger_invariant.py`, `merger_robust2.py`; logs alongside. "Switch merge": rotate cycles of B and C (zero-sum split A = B ⊔ C), concatenate, swap the two edges at one junction (either order). Width bound is W = max A − min A − 1 throughout.
+
+| statement | result (all balanced sets with a proper zero-sum split, max abs value m) |
+|---|---|
+| V1: some split and SOME cycles of B, C (width ≤ W) switch-merge to a BW cycle of A | **true for every set, m ≤ 8** (1,227 sets at m = 8) |
+| V2: every (atom, rest) split merges for some cycles | false (first: {±1, ±2, ±3}; {±a, ±b, ±(a+b)} families) |
+| V3: every split merges for some cycles | false (same sets) |
+| V1′: some split such that EVERY pair of cycles (width ≤ W) merges | false from m = 4 ({±1..±4}); 35 failures of 363 at m = 7 |
+| same with invariant H1 (min vertex followed by max A) or H2 (max A or min A adjacent to min vertex) | false (8 / 47 failures at m = 6 / 7) |
+| H3 (both extremes adjacent to extreme vertices) | H3-cycles do not always exist (269 sets at m = 7) |
+| robust merge with up to two adjacent swaps anywhere, BW cycles of parts at their own widths | false only on near-full symmetric sets ({±1..±5}, {±1..±6}, three at m = 7) |
+
+**Reading.** (i) Every splittable BW instance through m = 8 has a witness that is a one-switch merge of cycles of the two parts — the merger exists. (ii) It cannot be proved as a statement about arbitrary part cycles, even with two swaps or with natural boundary invariants: the part cycles have to be chosen (or built jointly, as in Lemma 47.1). (iii) The robust-merge failures with two swaps are dense symmetric sets, which satisfy BW by the ladder (Theorem 39, width r_{s−1} + r_s = P + N − 1); local merging and the global ladder fail in complementary places.
