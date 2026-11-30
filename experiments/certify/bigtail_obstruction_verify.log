@@ -1,0 +1,5 @@
+
+=== Claim 1: Theorem 156 (|R| <= m - nu(B) - 1 when E_B(R) nonempty) ===
+Logic: if b in E_B(R) then T = R u {b} is zero-sum-free, so each of nu(B)
+disjoint zero-sum subsets of B contains an element of B \ T; these are
+distinct, so nu(B) <= m - |R| - 1.  Sound.

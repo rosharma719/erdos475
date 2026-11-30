@@ -315,25 +315,49 @@ def part_e(budget):
           f"#counterexamples={len(counter)}")
     return counter
 
-def part_e_exhaustive(plist):
-    """exhaustive for small p: all inverse-free B (any size >=5) with every
-    4-window of some simple sigma bad (B need not come from A; B zero-sum not required)."""
-    log("  exhaustive over inverse-free zero-sum B (|B|>=5) for p in", plist,
-        "(B zero-sum since A, C zero-sum)")
-    cex = []; tot = Counter()
-    for p in plist:
-        pairs = range(1, (p - 1) // 2 + 1)
-        for n in range(5, (p - 1) // 2 + 1):
-            for reps in itertools.combinations(pairs, n):
-                for signs in range(1 << (n - 1)):  # first sign fixed: dilation by -1
-                    B = [reps[0]] + [reps[j] if (signs >> (j - 1)) & 1 else p - reps[j] for j in range(1, n)]
-                    if sum(B) % p: continue
-                    for sg in all_bad_sigmas(B, p):
-                        kind = recurrence_kind(sg, p)
-                        tot[(p, n, kind)] += 1
-                        if kind is None: cex.append((p, sg))
-    for key in sorted(tot, key=str): log(f"   p={key[0]} |B|={key[1]} kind={key[2]}: {tot[key]} all-bad sigmas")
-    check("(e) exhaustive small-p: no counterexample", not cex, f"{cex[:5]}")
+def part_e_exhaustive(pmax):
+    """EXHAUSTIVE (up to rotation+dilation) over all primes 11<=p<=pmax and all
+    inverse-free zero-sum B: every simple sigma (|B|>=5) all of whose 4-windows are bad.
+    For a simple sigma with m>=5, a window (b_i..b_{i+3}) can only be bad through
+    b_i+b_{i+1}+b_{i+3}=0 (fwd) or b_i+b_{i+2}+b_{i+3}=0 (rev): sizes 1,2 excluded by
+    inverse-freeness, consecutive triples / the full 4-window by simplicity.  So
+    after normalising b_0=1 the sequence is fixed by (b_1,b_2) and a fwd/rev choice
+    per step; we enumerate all of them (checking the 3 wrap windows on closure)."""
+    log(f"  exhaustive structural search, all primes 11..{pmax}, b_0=1, |B| up to (p-1)/2")
+    tot = Counter(); cex = []; exs = []
+    primes = [p for p in range(11, pmax + 1) if all(p % d for d in range(2, p))]
+    for p in primes:
+        mmax = (p - 1) // 2
+        for b1 in range(1, p):
+            for b2 in range(1, p):
+                seq = [1, b1, b2]
+                if len(set(seq)) < 3 or any((p - x) in seq for x in seq): continue
+                vis = [0, 1, (1 + b1) % p, (1 + b1 + b2) % p]
+                if len(set(vis)) < 4: continue
+                def rec():
+                    if len(seq) >= mmax: return
+                    for cand in {(-(seq[-3] + seq[-2])) % p, (-(seq[-3] + seq[-1])) % p}:
+                        if cand == 0 or cand in seq or (p - cand) in seq: continue
+                        nh = (vis[-1] + cand) % p
+                        seq.append(cand); vis.append(nh)
+                        if nh == 0:
+                            m2 = len(seq)
+                            if m2 >= 5 and all(bad_window([seq[(i + t) % m2] for t in range(4)], p)
+                                               for i in range(m2)):
+                                kd = recurrence_kind(seq, p)
+                                tot[(p, m2, kd)] += 1
+                                if kd is None: cex.append((p, tuple(seq)))
+                                elif len(exs) < 4 and kd == "fwd": exs.append((p, tuple(seq)))
+                        elif nh not in vis[:-1]:
+                            rec()
+                        seq.pop(); vis.pop()
+                rec()
+    for key in sorted(tot, key=str):
+        log(f"   p={key[0]} |B|={key[1]} {key[2]}: {tot[key]} all-bad simple sigma (b_0=1 normalised)")
+    for e in exs: log(f"   e.g. p={e[0]} sigma={e[1]}")
+    log(f"   primes with no all-bad sigma at all: {len([p for p in primes if not any(k_[0]==p for k_ in tot)])} of {len(primes)}")
+    check(f"(e) exhaustive p<={pmax}: every all-bad simple sigma satisfies the recurrence (fwd or rev)",
+          not cex, f"#all-bad={sum(tot.values())}, counterexamples={cex[:5]}")
 
 # ================================================================ PART 2
 def canon_dil(A, p):
@@ -467,7 +491,7 @@ def part2(primes, maxB, time_budget):
 if __name__ == "__main__":
     T = time.time()
     part_a(); part_b(); part_c(); part_d()
-    part_e_exhaustive([11, 13, 17, 19])
+    part_e_exhaustive(400)
     part_e(float(sys.argv[1]) if len(sys.argv) > 1 else 300)
     maxB = int(sys.argv[2]) if len(sys.argv) > 2 else 9
     part2([11, 13, 17], maxB, None)

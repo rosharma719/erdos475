@@ -1,0 +1,4 @@
+sum 248 mod p 0 inverse-free True
+zero-sum triples 16 pairs zero-sum 0
+B multiset ok True
+ordering [15, 1, 6, 4, 26, 24, 20, 17, 9, 29, 28, 13, 12, 23, 21] multiset True vertices [0, 15, 16, 22, 26, 21, 14, 3, 20, 29, 27, 24, 6, 18, 10] distinct True
