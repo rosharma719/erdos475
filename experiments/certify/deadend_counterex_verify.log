@@ -1,0 +1,78 @@
+deadend_counterex_verify.py  (exact arithmetic mod p; seeds fixed)
+======================================================================
+CLAIM 1: p=29
+sum C = 0  sum B = 0  |A| = 13  disjoint: True
+A inverse-free: True
+zero-sum subsets of size 1,2: [] []
+all size-3 zero-sum subsets of A: [(2, 9, 18), (2, 13, 14), (6, 9, 14), (6, 10, 13), (7, 8, 14), (7, 9, 13), (7, 10, 12), (7, 25, 26), (8, 9, 12), (8, 24, 26), (9, 24, 25), (14, 18, 26)]
+B non-atomic: (6,10,13) sum mod p = 0 ; # proper zero-sum subsets of B: 34
+ordering (26,18,14), d=8: w = [26, 15, 0]  F = [15, 23, 26]  AP? False
+P1=(8, 6, 2, 24, 9, 13): vertices [0, 8, 14, 16, 11, 20, 4] valid=True; R=[7, 10, 12, 25] (expected [7, 10, 12, 25]); h=4; steps [(7, 11, 'internal'), (10, 14, 'internal'), (12, 16, 'internal'), (25, 0, 'internal')]; dead-end kind=internal
+P2=(8, 6, 10, 24, 13, 9): vertices [0, 8, 14, 24, 19, 3, 12] valid=True; R=[2, 7, 12, 25] (expected [2, 7, 12, 25]); h=12; steps [(2, 14, 'internal'), (7, 19, 'internal'), (12, 24, 'internal'), (25, 8, 'internal')]; dead-end kind=internal
+[PASS] Claim 1 (instance, F, P1, P2) 
+Table (d=8): ordering -> F, AP?, #distinct size-4 R that are purely internal dead ends (also #mixed)
+  (14, 18, 26): F=[3, 11, 14] AP=False valid prefixes=4454 internal-dead R count=2 (claimed 2) mixed-dead R count=16; internal sets: [[2, 7, 10, 12], [6, 7, 10, 12]]
+  (14, 26, 18): F=[11, 14, 19] AP=False valid prefixes=5237 internal-dead R count=2 (claimed 2) mixed-dead R count=16; internal sets: [[2, 7, 10, 12], [6, 7, 10, 12]]
+  (18, 14, 26): F=[3, 11, 18] AP=False valid prefixes=4685 internal-dead R count=4 (claimed 4) mixed-dead R count=8; internal sets: [[2, 6, 7, 12], [2, 7, 10, 12], [2, 7, 12, 25], [6, 7, 10, 12]]
+  (18, 26, 14): F=[15, 18, 23] AP=False valid prefixes=4474 internal-dead R count=5 (claimed 5) mixed-dead R count=6; internal sets: [[2, 6, 7, 12], [2, 6, 10, 13], [2, 7, 10, 12], [2, 7, 12, 25], [7, 10, 12, 25]]
+  (26, 14, 18): F=[11, 19, 26] AP=False valid prefixes=5599 internal-dead R count=3 (claimed 3) mixed-dead R count=13; internal sets: [[2, 6, 7, 12], [2, 7, 10, 12], [6, 7, 10, 12]]
+  (26, 18, 14): F=[15, 23, 26] AP=False valid prefixes=4732 internal-dead R count=5 (claimed 5) mixed-dead R count=7; internal sets: [[2, 6, 7, 12], [2, 6, 10, 13], [2, 7, 10, 12], [2, 7, 12, 25], [7, 10, 12, 25]]
+[PASS] Claim 1 table (6 orderings) 
+======================================================================
+CLAIM 2: p=43
+sum C = 0  sum B = 0  |A| = 18
+A inverse-free: True
+size-2 zero-sum subsets: [] ; size-3 zero-sum subsets of A: [(6, 11, 26), (6, 14, 23), (6, 16, 21), (7, 10, 26), (7, 11, 25), (7, 13, 23), (7, 39, 40), (9, 11, 23), (9, 13, 21), (9, 35, 42), (10, 14, 19), (11, 13, 19), (11, 35, 40), (13, 14, 16), (13, 31, 42), (16, 31, 39), (19, 25, 42), (21, 23, 42), (21, 25, 40), (21, 26, 39), (25, 26, 35)]
+B non-atomic examples: [(6, 11, 26), (6, 14, 23), (6, 16, 21)]
+C-orderings with F={3,26,39} at d=23: [(39, 7, 40)]
+using (39, 7, 40) w = [39, 3, 0] F = [3, 26, 39] AP? False
+P = (23, 10, 11, 13, 42, 25, 14, 19, 35, 9) vertices [0, 23, 33, 1, 14, 13, 38, 9, 28, 20, 29] valid True h = 29 R = [6, 16, 21, 26, 31]
+steps from R: {6: (35, 'legal'), 16: (2, 'legal'), 21: (7, 'legal'), 26: (12, 'legal'), 31: (17, 'legal')}
+  child r=6: h=35, R'=[16, 21, 26, 31], steps [(8, 'legal'), (13, 'internal'), (18, 'legal'), (23, 'internal')] -> dead end: None
+  child r=16: h=2, R'=[6, 21, 26, 31], steps [(8, 'legal'), (23, 'internal'), (28, 'internal'), (33, 'internal')] -> dead end: None
+  child r=21: h=7, R'=[6, 16, 26, 31], steps [(13, 'internal'), (23, 'internal'), (33, 'internal'), (38, 'internal')] -> dead end: internal
+  child r=26: h=12, R'=[6, 16, 21, 31], steps [(18, 'legal'), (28, 'internal'), (33, 'internal'), (0, 'internal')] -> dead end: None
+  child r=31: h=17, R'=[6, 16, 21, 26], steps [(23, 'internal'), (33, 'internal'), (38, 'internal'), (0, 'internal')] -> dead end: internal
+[PASS] Claim 2 (instance, F, prefix, children 21 & 31 internal dead ends) 
+A rearrangeable: simple cyclic ordering found: [6, 7, 9, 10, 13, 14, 11, 19, 16, 21, 23, 31, 25, 35, 39, 26, 40, 42] check: True
+  vertices: [6, 13, 22, 32, 2, 16, 27, 3, 19, 40, 20, 8, 33, 25, 21, 4, 1, 0]
+F-avoiding full simple ordering of B starting with 23: [23, 6, 9, 10, 11, 14, 19, 13, 16, 21, 31, 26, 25, 42, 35] vertices [0, 23, 29, 38, 5, 16, 30, 6, 19, 35, 13, 1, 27, 9, 8, 0] simple&avoids F&closes: True
+  ordering (7, 39, 40): F=[3, 7, 26] AP=False full F-avoiding B-order from d=23: yes [23, 6, 9, 10, 11, 14, 19, 13, 16, 21, 26, 25, 31, 35, 42]
+  ordering (7, 40, 39): F=[4, 7, 27] AP=True full F-avoiding B-order from d=23: yes [23, 6, 9, 10, 11, 14, 16, 19, 13, 21, 26, 25, 31, 35, 42]
+  ordering (39, 7, 40): F=[3, 26, 39] AP=False full F-avoiding B-order from d=23: yes [23, 6, 9, 10, 11, 14, 19, 13, 16, 21, 31, 26, 25, 42, 35]
+  ordering (39, 40, 7): F=[16, 36, 39] AP=True full F-avoiding B-order from d=23: yes [23, 6, 9, 10, 13, 14, 19, 11, 16, 21, 31, 25, 42, 35, 26]
+  ordering (40, 7, 39): F=[4, 27, 40] AP=False full F-avoiding B-order from d=23: yes [23, 6, 9, 10, 11, 14, 16, 19, 13, 21, 26, 25, 31, 35, 42]
+  ordering (40, 39, 7): F=[16, 36, 40] AP=False full F-avoiding B-order from d=23: yes [23, 6, 9, 10, 13, 14, 19, 11, 16, 21, 26, 25, 31, 35, 42]
+======================================================================
+CLAIM 3: p=11
+(ordering, d) giving F={6,8}: [((8, 3), 9)]
+P = (9, 1, 4, 10) vertices [0, 9, 10, 3, 2] valid True R = [2, 5, 6, 7] h = 2
+steps: {2: (4, 'legal'), 5: (7, 'legal'), 6: (8, 'F'), 7: (9, 'internal')}
+  child r=2: h=4, R'=[5, 6, 7], kinds {5: 'internal', 6: 'internal', 7: 'internal'} -> dead end: internal
+  child r=5: h=7, R'=[2, 6, 7], kinds {2: 'internal', 6: 'internal', 7: 'internal'} -> dead end: internal
+  (no completion from this prefix: True )
+[PASS] Claim 3 
+======================================================================
+CLAIM 4: depth bounds on random instances
+instances: 2849 per (p,k): {(29, 2): 227, (29, 3): 230, (29, 4): 32, (31, 2): 264, (31, 3): 235, (31, 4): 88, (37, 2): 225, (37, 3): 253, (37, 4): 100, (41, 2): 242, (41, 3): 234, (41, 4): 127, (43, 2): 229, (43, 3): 227, (43, 4): 136}
+prefix nodes examined: 67970752
+(a) violations: 0  nodes where bound attained (>0): 3724  examples: []
+[PASS] Claim 4(a) internal-collision bound <= max(0,t-k+2) 
+(b) hypothesis occurrences: 17475
+(b) violations with m=|B|: 0  examples: []
+(b) min slack |B|-(3l+k-6) by (l,k): {(3, 2): 2, (3, 3): 2, (4, 2): 1}
+(b) violations if m were the prefix length t: 49
+(b) sample hypothesis instances (p,k,|B|,t,l,P,R): [(29, 2, 10, 7, 3, (28, 4, 12, 16, 24, 19, 5), [13, 26, 27]), (29, 2, 10, 7, 3, (28, 5, 12, 16, 4, 24, 19), [13, 26, 27]), (29, 2, 10, 7, 3, (28, 5, 12, 16, 4, 27, 19), [13, 24, 26]), (29, 2, 10, 7, 3, (28, 5, 12, 16, 24, 4, 19), [13, 26, 27]), (29, 2, 10, 7, 3, (28, 5, 12, 16, 27, 4, 19), [13, 24, 26])]
+[PASS] Claim 4(b) m=|B| >= 3l+k-6 
+-- Claim 4(b) targeted: small m (5..8), all orders of C and all d
+targeted instances 2498, hypothesis occurrences 2518, violations 0, min slack |B|-(3l+k-6) = 2, examples []
+[PASS] Claim 4(b) targeted (small m) 
+======================================================================
+SUMMARY:
+  PASS: Claim 1 (instance, F, P1, P2)
+  PASS: Claim 1 table (6 orderings)
+  PASS: Claim 2 (instance, F, prefix, children 21 & 31 internal dead ends)
+  PASS: Claim 3
+  PASS: Claim 4(a) internal-collision bound <= max(0,t-k+2)
+  PASS: Claim 4(b) m=|B| >= 3l+k-6
+  PASS: Claim 4(b) targeted (small m)

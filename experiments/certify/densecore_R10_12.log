@@ -1,0 +1,3 @@
+R=10: normalized balanced cores with <=10 holes 10109, failures 0 (1s)
+R=11: normalized balanced cores with <=10 holes 26389, failures 0 (19s)
+R=12: normalized balanced cores with <=10 holes 63988, failures 0 (597s)

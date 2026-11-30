@@ -1,0 +1,12 @@
+example core: |D| 19 sum 0 X,Y partition D: True X simple True Y simple True ends 9 9 in [0,12] True
+full set: n 1003 multiset ok True sum 0 integer simple True width 1007 simple mod p True n=p-1-|H| True
+min hole radius over all dilations: 12
+R=1: normalized balanced cores with <=10 holes 1, failures 0 (0s)
+R=2: normalized balanced cores with <=10 holes 2, failures 0 (0s)
+R=3: normalized balanced cores with <=10 holes 5, failures 0 (0s)
+R=4: normalized balanced cores with <=10 holes 13, failures 0 (0s)
+R=5: normalized balanced cores with <=10 holes 38, failures 0 (0s)
+R=6: normalized balanced cores with <=10 holes 118, failures 0 (0s)
+R=7: normalized balanced cores with <=10 holes 376, failures 0 (0s)
+R=8: normalized balanced cores with <=10 holes 1189, failures 0 (0s)
+R=9: normalized balanced cores with <=10 holes 3589, failures 0 (0s)

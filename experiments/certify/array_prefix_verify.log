@@ -1,0 +1,43 @@
+=== Claim 1: Lemma 142 brute force ===
+  (prefix,Z) comparisons: 32304, formula mismatches: 0, equivalence mismatches: 0
+=== Claim 2: numerical array split-breaking prefixes ===
+  counts for lengths 1..5: [0, 0, 0, 0, 936] (claimed [0,0,0,0,936])
+  prefix (1,2,6,7,3) mins (R1,R2,R3;C1,C2,C3): (4, 4, 4, 4, 4, 4)
+=== Claim 3: example mod 211 ===
+  permutation of labels: True ; sum mod p: 0
+  labels distinct nonzero mod p: True
+  vertices: [0, 40, 90, 91, 1, 4, 187, 178, 174, 182, 202, 179] distinct: True match claimed: True
+  minimum zero-sum subset size = 3; all of that size: [[40, 50, -90], [1, 3, -4], [1, 8, -9], [3, 20, -23], [-4, -28, 32], [8, 20, -28], [-9, -23, 32]]
+  array proper zero-sum subsets mod 211: 12; equal to rows/cols/complements: True
+=== Claim 4: Theorem 143 symbolic 4-packing ===
+  formal zero-sum subsets: 14 (= empty/all/rows/cols/complements: True)
+  distinct nonzero subset-sum vectors: 204; 2*subset sums: 204; overlap: 18
+  generic split-breaking length-5 prefixes: 936
+  prefixes with repeated/zero vertices formally: 0
+  compatible pairs (diffs in S or 2S): 3204; plain-only pairs: 1836
+  4-packings (unordered sets of 4 prefixes): 18
+  (plain, twice) statistics over 4-packings: {(146, 4): 18}
+  example 4-packing (cells): [(1, 2, 6, 7, 3), (2, 8, 6, 1, 5), (7, 1, 6, 8, 4), (8, 7, 6, 2, 9)]
+     (1, 2, 6, 7, 3) vertices: [(1, 0, 0, 0), (1, 1, 0, 0), (1, 1, -1, -1), (0, 1, -2, -1), (-1, 0, -2, -1)]
+     (2, 8, 6, 1, 5) vertices: [(0, 1, 0, 0), (0, 0, 0, -1), (0, 0, -1, -2), (1, 0, -1, -2), (1, 0, -1, -1)]
+     (7, 1, 6, 8, 4) vertices: [(-1, 0, -1, 0), (0, 0, -1, 0), (0, 0, -2, -1), (0, -1, -2, -2), (0, -1, -1, -2)]
+     (8, 7, 6, 2, 9) vertices: [(0, -1, 0, -1), (-1, -1, -1, -1), (-1, -1, -2, -2), (-1, 0, -2, -2), (0, 1, -1, -1)]
+      twice-diff (1, 2, 6, 7, 3) vs (8, 7, 6, 2, 9): (2, 0, 2, 2) = 2*sum of cells [1, 4, 5]
+      twice-diff (1, 2, 6, 7, 3) vs (8, 7, 6, 2, 9): (0, 2, -2, 0) = 2*sum of cells [2, 5, 6]
+      twice-diff (2, 8, 6, 1, 5) vs (7, 1, 6, 8, 4): (0, 2, 2, 2) = 2*sum of cells [2, 4, 5]
+      twice-diff (2, 8, 6, 1, 5) vs (7, 1, 6, 8, 4): (2, 0, 0, -2) = 2*sum of cells [1, 4, 6]
+  4-packings with all 150 cross differences plain subset sums: 0
+=== Claim 5: Theorem 148 criterion vs exhaustive completions ===
+  instances: 4320, all-completions-simple: 1188, mismatches: 0
+=== Claim 6: multi-array sets mod 10007 ===
+  single array ordering [1, 3, -28, -9, -4, 8, 20, -23, 32] simple over Z (large p): True
+  k=2 factors=[1, 101]: distinct=True, concatenated order simple=False, simple ordering found=True
+  k=3 factors=[1, 101, 194]: distinct=True, concatenated order simple=False, simple ordering found=True
+  k=4 factors=[1, 101, 194, 9587]: distinct=True, concatenated order simple=False, simple ordering found=True
+=== VERDICTS ===
+  claim 1: PASS
+  claim 2: PASS
+  claim 3: PASS (note: C ties with the 3 rows and 3 cols at size 3)
+  claim 4: 4-packing exists: True; (146,4) packings: 18; plain-only packings: 0
+  claim 5: PASS
+  claim 6: PASS (rearrangeable)

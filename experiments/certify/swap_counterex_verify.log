@@ -1,0 +1,72 @@
+== Claim 1: p=11, C={5,6}, b= [10, 7, 9, 4, 1, 3, 2, 8]
+  [ok] valid ordering of F_11^x \ C
+  [ok] simple
+  V = [0, 10, 6, 4, 8, 9, 1, 3]
+  [ok] V == (0,10,6,4,8,9,1,3)
+  [ok] not absorbable
+  simple-preserving transpositions (1-idx): [(1, 2), (1, 8), (3, 7), (4, 5), (4, 6), (4, 8)]
+  [ok] exactly 6 of 28 keep simple
+  [ok] none of them absorbable
+  after (1,2): [7, 10, 9, 4, 1, 3, 2, 8] simple True ; after (1,8): [8, 10, 9, 4, 1, 3, 2, 7] simple True
+  [ok] intermediates simple
+  absorb witnesses (edge index 0-idx, t): [(0, 6)]
+  [ok] final absorbable
+  [ok] (6,8,5,10,9,4,1,3,2,7) arises from an insertion
+  [ok] final valid ordering of F_11^x and simple
+  final V = [0, 6, 3, 8, 7, 5, 9, 10, 2, 4]
+  [ok] final V == (0,6,3,8,7,5,9,10,2,4)
+  BFS minimal transposition distance (simple intermediates) = 2 ; path: [[10, 7, 9, 4, 1, 3, 2, 8], [7, 10, 9, 4, 1, 3, 2, 8], [8, 10, 9, 4, 1, 3, 2, 7]]
+== Claim 2: p=17, C={8,9}, b= [15, 12, 4, 10, 13, 2, 6, 14, 11, 16, 3, 5, 7, 1]
+  [ok] valid ordering of F_17^x \ C
+  [ok] simple
+  [ok] not absorbable
+  simple-preserving transpositions (1-idx): [(1, 2), (11, 12)]
+  [ok] only (1,2) and (11,12)
+  BFS distance = 3 ; a shortest path: [[15, 12, 4, 10, 13, 2, 6, 14, 11, 16, 3, 5, 7, 1], [12, 15, 4, 10, 13, 2, 6, 14, 11, 16, 3, 5, 7, 1], [12, 15, 4, 10, 6, 2, 13, 14, 11, 16, 3, 5, 7, 1], [12, 15, 4, 6, 10, 2, 13, 14, 11, 16, 3, 5, 7, 1]]
+  [ok] BFS distance == 3
+   after (1, 2) [12, 15, 4, 10, 13, 2, 6, 14, 11, 16, 3, 5, 7, 1] simple True absorbable False
+   after (5, 7) [12, 15, 4, 10, 6, 2, 13, 14, 11, 16, 3, 5, 7, 1] simple True absorbable False
+   after (4, 5) [12, 15, 4, 6, 10, 2, 13, 14, 11, 16, 3, 5, 7, 1] simple True absorbable True
+  [ok] sequence (1,2),(5,7),(4,5): intermediates simple
+  [ok] end absorbable
+  [ok] stated final arises from an insertion
+  [ok] stated final valid ordering of F_17^x & simple
+  final V = [0, 12, 10, 14, 3, 13, 5, 7, 15, 11, 8, 2, 1, 4, 9, 16]
+== Claim 3: p=13, C={6,7}, b= [9, 8, 12, 11, 1, 3, 2, 4, 10, 5]
+  [ok] valid ordering of F_13^x \ C
+  [ok] simple
+  V = [0, 9, 4, 3, 1, 2, 5, 7, 11, 8]
+  [ok] not absorbable
+  arbitrary-cut: ordered pairs = 90 ; successful (i,j,t) = []
+  [ok] all 90 ordered pairs fail (both signs)
+  simple-preserving transpositions: []
+  [ok] no transposition keeps it simple
+  reversal of positions 5..8: [9, 8, 12, 11, 4, 2, 3, 1, 10, 5] simple True V [0, 9, 4, 3, 1, 5, 7, 10, 11, 8] witnesses [(0, 6)]
+  [ok] block reversal 5..8 simple and absorbable
+== Claim 4: p=17, b= [12, 16, 4, 15, 10, 2, 1, 11, 7, 6, 3, 5, 14, 13] ; missing from F_17^x: [8, 9]
+  [ok] missing is an inverse pair
+  [ok] valid ordering, simple
+  absorbable(b) = False
+  simple-preserving transpositions (1-idx): [(1, 4)]
+  [ok] exactly 1 transposition keeps simple
+  [ok] and it is not absorbable
+  cyclic block reversals (start 1-idx, len 2..12) keeping simple: []
+  [ok] no proper cyclic block reversal keeps it simple
+  (extra) BFS distance to absorbable, depth<=4: 3
+== Claim 5: low-energy local absorption theorem, random instances, seed 475
+  k=2 E<km/2   instances= 6761  locally absorbable= 6761
+  k=2 E>=km/2  instances= 1607  locally absorbable= 1426
+  k=3 E<km/2   instances= 3980  locally absorbable= 3980
+  k=3 E>=km/2  instances=   15  locally absorbable=   15
+  k=4 E<km/2   instances=   86  locally absorbable=   86
+  proof sanity failures (identity sum g = E; fail=>g(y)+g(z)>=1; #fail<=2E; new vertices distinct): 0 []
+  counterexamples to theorem (E<km/2, not absorbable): 0 []
+  [ok] identity & per-edge proof step hold in all instances
+  [ok] no counterexample with E<km/2
+  [ok] hypothesis E<km/2 exercised for each k in 2..4 (k=5 attempted; see counts)
+== SUMMARY
+  Claim 1: PASS (11/11 checks)
+  Claim 2: PASS (9/9 checks)
+  Claim 3: PASS (6/6 checks)
+  Claim 4: PASS (5/5 checks)
+  Claim 5: PASS (3/3 checks)

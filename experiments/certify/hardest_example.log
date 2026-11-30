@@ -1,0 +1,2 @@
+multiset True sum 0
+start 0 rule ok, distinct True range -10 11

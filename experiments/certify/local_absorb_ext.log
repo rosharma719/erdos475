@@ -1,0 +1,2 @@
+p=17: (A,min atom) instances 6456; EXACT local absorption fails 0 []; cone-style certificate fails 0; fixed simple B-orders with no local absorption 23200/1855952 (13s)
+p=19: (A,min atom) instances 20118; EXACT local absorption fails 0 []; cone-style certificate fails 0; fixed simple B-orders with no local absorption 53190/9204222 (60s)

@@ -1,0 +1,2 @@
+p=11: failing simple B-orders 30; fixed by one adjacent (cyclic) swap 30; by one arbitrary swap 0; not fixed 0 []
+p=13: failing simple B-orders 612; fixed by one adjacent (cyclic) swap 588; by one arbitrary swap 24; not fixed 0 []

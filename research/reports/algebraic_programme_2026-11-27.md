@@ -1886,3 +1886,211 @@ Script `experiments/certify/twopath_closure_checks.py`; log alongside.
 **Examples.** (1, 6, −3, −2, 7, −4, −5): vertices 0, 1, 7, 4, 2, 9, 5, width 9 — resolves the Theorem 105 obstruction. Three-path example (E_i = {3,5}, {1,6}, {2,4}, starts 0, 3, 5): no disjoint construction (confirmed).
 
 **Status.** Two-path closure is exact; three-path fixed-endpoint closure fails. The open step remains a structural reduction of arbitrary balanced sets to two interacting monotone paths.
+
+## 125. Dense cores with at most ten holes (report of 2026-11-30)
+
+Script `experiments/certify/densecore_checks.py`; logs `densecore_checks.log`, `densecore_R10_12.log`.
+
+**Theorem 117 (every balanced D ⊆ [−R, R]∖{0} with |D| ≥ 2R − 10 has an R-representation, R ≤ 12): reproduced independently.** Exact memoized two-path search (both paths from 0, simple, in [0, R], common endpoint, labels / negated labels partitioning D), normalized by +R ∈ D: counts 177 (R ≤ 6), 376, 1,189, 3,589, 10,109, 26,389, 63,988 for R = 7…12 (total 105,817, matching the report), 0 failures.
+
+**Example p = 1009, H = {−12, −9, 4, 7, 10}: reproduced.** The stated paths X, Y partition the core, are simple, lie in [0, 12] and end at 9; my implementation of the dense-core extension gives a 1,003-element integer cycle of width 1,007, simple mod 1009; the minimum hole radius over all 1,008 dilations is 12.
+
+**Checked by hand.** Dense-core extension (ladder, Theorems 39/43). Theorem 118 (failed insertion with shift a at edge x→y means x or y ∈ S_a, so S_a is a vertex cover; Σ_a |S_a| = n(n−1)). Theorem 119 (Theorem 45 peeling of {−6,−5,−4,7,8}, verified at widths 8–11 in §109).
+
+**Caveat.** Corollary 117.1 uses |Σ H| ≤ 75 < p to make Σ H = 0 over ℤ; for 25 ≤ p ≤ 73 this needs a separate check (the repo's exhaustive verification covers p ≤ 43, leaving 47 ≤ p ≤ 73).
+
+## 126. Coverage audit, S_asym and the connected-cluster identity (report of 2026-11-30)
+
+Scripts `experiments/certify/cluster_checks.py`, `atom_pair_check.py`; logs alongside.
+
+**S_asym (strict sign rule h < 0 → positive, h ≥ 0 → negative, any starting vertex, for every non-symmetric balanced set).** Phase walks are exactly these cycles (they need not visit 0, unlike the §113 search). Independent exhaustive search: 0 failures through m = 9 (1, 5, 22, 86, 316, 1,133, 4,022 non-symmetric sets for m = 3…9); the report states 250,592 sets through m = 12. The stated 21-element ordering uses the right multiset and obeys the rule with distinct vertices from a suitable start (`hardest_example.log`). S_asym is stronger than S* (§115) and, with the ladder, implies BW.
+
+**Theorem 120 (W = T(r−1)!(s−1)! embedded closed walks) and Theorem 121 (W = S + Σ connected-cluster weights κ(G) = (−1)^{k−1}[q]χ_G(q) ≥ 0): verified exactly** on all 19 balanced sets with max |x| ≤ 4 and ≤ 7 labels (brute-force walk count, cycle enumeration, partitions into zero-sum blocks, intersection graphs, chromatic linear coefficients): 0 failures. Saturated symmetric sets: {±1,±2,±3} (24 = 0 + 24) and {±1,±3,±4} (32 = 0 + 32). Proof checked by hand (Mayer/polymer expansion of log det(I−M) in the squarefree algebra; trace formula).
+
+**Theorem 123 (an inverse pair can be absorbed into any zero-sum atom): proof checked by hand** (atom orderings are simple; endgame candidates −v, −u ≠ a since −a ∉ B; inserted vertices nonzero). Random tests in Z_n (n ≤ 23): 178 atoms + pair, all sequenceable with ≥ m(m−3)! circular orders.
+
+**Not re-run.** The 254,687-instance portfolio audit (portfolio not reimplemented), Theorem 122 / formula (10) numerically.
+
+**Status.** Two equivalent single targets now: S_asym, i.e. 𝔇(A) < T(r−1)!(s−1)! for non-symmetric A (Target A), or modular connected-cluster non-saturation (Target B). Both are exact, positive, cancellation-free inequalities; neither is proved.
+
+## 127. Literature scan: approaches from other fields (2026-11-30, web search; secondary summaries, primary papers not re-read here)
+
+- **Polynomial method / Combinatorial Nullstellensatz** (Hicks–Ollis–Schmitt, arXiv 1809.02684; follow-up in Arch. Math. 2020): Graham's conjecture for prime p holds for |A| ≤ 12 (and Alspach-type results for k ≥ n − 3). This exceeds this repo's own zero-sum certification (sizes ≤ 9, §105).
+- **Rectification + dissociated-set structure** (Bedert–Kravitz, arXiv 2409.07403): |A| ≤ e^{(log p)^{1/4}}.
+- **Absorption + Freiman–Ruzsa** (Bedert–Bucić–Kravitz–Montgomery–Müyesser, arXiv 2508.18254): large sets |A| ≥ p^{1−c}; F_2^n essentially resolved.
+- **Rainbow subgraphs** (Bucić–Frederickson–Müyesser–Pokrovskiy–Yepremyan, arXiv 2503.01825): asymptotic version in every group (all but o(|A|) partial products distinct).
+- **Fourier anticoncentration on Boolean slices** (Pham–Sauermann, arXiv 2602.15797): with the above, Graham's conjecture holds for all sufficiently large primes; no explicit threshold in the summaries (a news piece's "10^100" is unverified). Follow-ups: arXiv 2608.10015 (Kneserized anticoncentration, reverse absorption), 2610.34424 (finite abelian groups), 2610.40712.
+- **Discrepancy / Steinitz** (arXiv 2608.00140, 2604.13355): BW is a one-dimensional Steinitz statement (prefix sums in a window of width P+N−1) with the extra requirement of distinct prefix sums; constructive prefix-discrepancy methods are a candidate source of techniques.
+
+**Consequence for this programme.** The open part of Graham's conjecture is the finite range of primes below an ineffective threshold, for medium-size sets. Two routes: (i) make the large-p proofs effective and close the gap by computation; (ii) an elementary universal proof (BW / S_asym), which would also give the cyclic-group statement and is not implied by the large-p results.
+
+## 128. Characteristic obstruction and sparse relation criterion (report of 2026-11-30)
+
+Script `experiments/certify/torsion_rank_checks.py`; log alongside.
+
+**Context.** The report's certification concern about Costa–Della Fiore–Fontana–Vena (arXiv 2603.20961, March 2026; rational row-span membership via numerical ranks) is the same issue recorded here in §85 and §87; its effectivization conclusion (explicit but astronomically large thresholds in Pham–Sauermann §5 and Nguyen–Tran–Vu §6) matches §87.
+
+**Theorem A (if rank_ℚ B_A = rank_{F_p} B_A then A is rearrangeable; otherwise p^{r−s} ≤ (r+1)^{(r+1)/2}/2^r and p ≤ (s+2)^{(s+2)/2}/2^{s+1}): proof checked by hand.** A forbidden form f in the ℚ-row span keeps the ℚ-rank of [B; f] equal to r; since the F_p-rank is at most the ℚ-rank and equals s = r, f lies in the F_p-row span, contradicting f(a) ≠ 0. A generic integer kernel vector is then distinct, nonzero and zero-sum, and Kravitz's integer theorem orders it; the same permutation works for A. Smith normal form plus the 0/1 Hadamard bound give the inequalities. This complements Theorem 17 (§103).
+
+**Correction.** The stated consequence p ≤ n^{n/2}/2^{n−1} assumes s ≤ n − 2, but s = n − 1 occurs (e.g. p = 11, A = {9,4,7,5,3,8,6,2}: r = s = 7 = n − 1; also p = 13, n = 9: r = 9, s = 8). From s ≤ n − 1 one gets p ≤ (n+1)^{(n+1)/2}/2^n.
+
+**Theorem B (sparse relation criterion): checked.** Interval probability n/C(n,k), the union bound and the three-term Bonferroni lower bound are valid; the bound with a maximum inverse-pair matching is ≥ 1/4 for all n = 6…20 (exact closed form (2n²−11n+18)/(6(n−1)(n−3)) for even n confirmed) and agrees with exact enumeration for n ≤ 9 (0.267, 0.333, 0.295, 0.343). Corollary (binary vectors in an s-dimensional subspace ≤ 2^s, hence rearrangeable if 24(2^s − 1) < (n−1)(n−2)) correct.
+
+**Status.** Every zero-sum counterexample needs a rank drop r > s and at least (n−1)(n−2)/24 + 1 zero-sum bipartitions (≥ 2^s ≥ that bound), with p bounded explicitly in terms of r − s and s. The residual "torsion-rich interval-covering relation systems" is equivalent to the conjecture; not resolved.
+
+## 129. Two-atom non-saturation: minimum-atom absorption (report of 2026-11-30)
+
+Script `experiments/certify/two_atom_checks.py`; log alongside.
+
+**Main claim (Corollary 124.1).** Every zero-sum A ⊆ F_p^× with no partition into three nonempty zero-sum parts is rearrangeable. Consequence (Theorem 132): a counterexample has a ≥ 3-part zero-sum partition, every minimum atom has a non-atomic complement, and |A| ≥ 3k (k = minimum zero-sum subset size).
+
+**Checked by hand.** Lemma 125 (insertion vertices distinct, avoid 0 and d, by minimality of k). Lemma 126 (a forbidden candidate gives a zero-sum set of size ℓ−1+j ≥ k, so only F_ℓ, |F_ℓ| = ℓ, matters; F_ℓ = F_{ℓ−1} ∪ {w_{k−ℓ+1}}). Lemma 127 (direct dead end ⇒ R − s = F_ℓ; summing gives s, so R is unique). Lemma 128 (a non-direct trap has exactly one admissible move e with F_{ℓ−1} − e ⊆ F_{ℓ−1} ∪ {q}; a set losing exactly one element under translation is a single run of the cycle generated by e, i.e. an AP). Size 3 needs a blocked size-2 child (none); size k+1 would force F − e = F (impossible); sizes > k+1 have ≥ 2 admissible moves into unblocked children. Theorem 130 (backward choice; the last genuine choice is c_2 among two labels, which fixes w_1). The balanced sizes m ∈ {k, k+1} and k = 2 are handled by direct counting (Steps 5–6); k = 2 recovers Theorem 123.
+
+**Verified by computation.**
+- Explicit instance: p = 1,000,003 (inferred from the stated vertices; prime), C and B zero-sum, stated D_3 ⊆ B, final ordering has 10 distinct vertices mod p.
+- Lemma 129: 2,947 random non-AP sets (p ≤ 53, t = 4..9): never more than one AP completion.
+- Construction (my implementation of Theorem 130 + exact blocked-state search): 4,476 random instances with p ∈ [101, 149], k = 3..6, m = k..9, C a genuine minimum zero-sum subset of A, B arbitrary (not necessarily an atom): the nonprogression C-order always exists, and a B-order starting at d avoiding F always exists — the stronger insertion statement held in every case.
+
+**Not re-run.** The report's exhaustive p ≤ 19 audit (4,938 partitions) and targeted higher-cardinality audit.
+
+**Status.** The two-atom regime is resolved analytically; Theorem 123 is the k = 2 case. Open: simultaneous internal simplicity of a non-atomic complement B and avoidance of F (𝒮(B) ∩ ℱ(B, C, d) ≠ ∅).
+
+## 130. Correction withdrawn; full-rank theorems (report of 2026-11-30)
+
+Script `experiments/certify/rootdeleted_check.py`; log alongside.
+
+**§128 correction withdrawn.** Theorem A's matrix B_A is root-deleted (n − 1 columns, rows = zero-sum subsets avoiding a_n), so (a_1, …, a_{n−1}) ∈ ker_{F_p} B_A and s ≤ n − 2. Every example in §128 drops by one under this convention, e.g. p = 11, A = {9,4,7,5,3,8,6,2}: full (r, s) = (7, 7), root-deleted (6, 6); p = 13, n = 9: (9, 8) → (8, 7). In all five examples the root-deleted s equals n − 2. The original bound p ≤ n^{n/2}/2^{n−1} stands; the §128 "correction" mixed conventions.
+
+**Theorems C and D (full rational rank of the relation matrix / of every covering family for a minimal counterexample).** These are Theorem 17 of §103 (rank_ℚ M_H = n in the full-column convention, i.e. n − 1 root-deleted). The lifting lemma is the same G × ℤ two-ascending-arms construction, and the reduction for the non-zero-sum set Z is the one recorded there. Rechecked by hand: if no z ∈ Z can be replaced by z − S, then Z = {S, 2S, …, kS} and (k−1)(k+2) ≡ 0, so k ∈ {1, p − 2}; the rotation argument shifts all nonempty partial sums by S.
+
+**New quantitative consequence: checked.** Full rank plus the determinantal bound give p^{n−1−s} ≤ n^{n/2}/2^{n−1}, hence (p ≥ n + 1) s > n/2 − 1 + (n−1)·log 2/log(n+1): for example s > 6.6, 13.3, 26.3, 51.5 at n = 10, 20, 40, 80. The modular rank of a minimal counterexample must be linear in n.
+
+**Example.** A = {1,2,3,4,5,6,7,11} ⊆ F_13: root-deleted ranks (7, 6) (full rank, one modular drop), yet (1,2,3,4,5,7,11,6) is valid (vertices 0,1,3,6,10,2,9,7). Full rank with a modular drop is necessary but not sufficient for a counterexample.
+
+## 131. Multi-atom absorption: split-breaking prefixes (report of 2026-11-30)
+
+Script `experiments/certify/multiatom_checks.py`; log alongside.
+
+**Checked by hand.** Lemma 133 (a zero-sum interval avoiding G_0 would contain the alternating pattern d, g_i, e, g_i′, i.e. four membership transitions). Lemma 134 (two deficient translates of H inside a non-AP F force H, hence F, to be an AP). Theorem 135 (Condition I via Cauchy–Davenport |E_0 + G| ≥ k + 2; Condition II via the translate argument). Theorem 136 (greedy middle portion with ≥ k + 1 candidates, Theorem 135 for the last two groups avoiding the unique dangerous anchor height, completion by the §129 endgame since more than k labels remain). Theorem 137 Case I (atoms of B are disjoint, so every zero-sum subset of B is a union of atoms; a zero-sum AP of length < p is centred at 0, so no size-k atom is an AP). Theorems 139–141 (constructions and reductions) read.
+
+**Verified by computation.**
+- Lemma 133: 3,000 random interleaved completions; no proper union of groups is a cyclic interval.
+- Lemma 134: 3,994 random instances, never more than one deficient translate.
+- Theorem 135: 5,880 random instances meeting Condition I or II; a valid two-step choice always exists.
+- Section 10 array: rows and columns sum to 0, nine distinct magnitudes, all nine membership classes singletons.
+- End-to-end (my implementation of the Theorem 136 construction: nonprogression C-order, interleaving prefix avoiding F, exact completion avoiding F, insertion): 195 random instances (p ≈ 211–233, k = 3, two or three disjoint atoms of size 3–4 forming all zero-sum relations of B); every output is a simple cyclic ordering of A.
+
+**Source note.** The nine-element boundary case cites the CDFV size-22 result (uncertified, §85). It is covered instead by §105 (zero-sum sizes ≤ 9, all primes) or Hicks–Ollis–Schmitt (|A| ≤ 12).
+
+**Status.** Proved: minimum-atom absorption into any complement whose zero-sum atoms are pairwise disjoint (any number of atoms), and into grouped complements with large membership classes. A counterexample needs persistent overlap with small membership classes after deleting every minimum atom (Theorem 140). The array family shows that this regime is nonempty; the open step is a universal split-breaking prefix for the zero-sum hypergraph.
+
+## 132. Local absorption experiments (2026-11-30)
+
+Scripts `experiments/certify/local_absorb.py`, `local_repair.py`; logs alongside. Definitions: A = B ⊔ C, C a minimum zero-sum subset. "Exact local absorption" for a simple cyclic ordering V of B: some edge y → z, ordering of C and cut j with y + w_i ∉ V (i ≤ j) and z + w_i ∉ V (j ≤ i ≤ k−1). "Cone-style": every proper prefix avoids both y + V-collisions and z + V-collisions (the certificate form of the cone escape theorem).
+
+| p | (A, minimum atom) pairs, n ≤ 9 | some V absorbs (exact) | some V absorbs (cone-style) | fixed simple V failing |
+|---|---|---|---|---|
+| 7 | 3 | all | all | 0 / 6 |
+| 11 | 100 | all | all | 30 / 860 |
+| 13 | 428 | all | all | 612 / 13,480 (4.5%) |
+
+Every failing fixed V at p = 11, 13 (642 orders) is repaired by a single swap that keeps the ordering simple: 618 by one cyclic-adjacent transposition, 24 by one arbitrary transposition, none needing more.
+
+Extension (n ≤ 10, `local_absorb_ext.log`): p = 17: 6,456 pairs, exact and cone-style local absorption always exist; fixed simple V fail 23,200 / 1,855,952 (1.25%). p = 19: 20,118 pairs, always exist; fixed V fail 53,190 / 9,204,222 (0.58%). The failing fraction decreases with p. (One-swap repair not yet run at p ≥ 17.)
+
+## 133. Verification of the near-rectification report (subagent audit)
+
+Scripts `experiments/certify/near_rect_verify.py`, `near_rect_claim4_min.py`; log `near_rect_verify.log`. Exact arithmetic mod p.
+
+- **Difference exclusion: PASS.** Exhaustive at p = 11 (120 (A, C) pairs) and p = 13 (458): no proper subset of a minimum atom sums into B ∪ −B.
+- **Local cone escape: PASS.** 19,103 (instance, edge) pairs with p ∈ {13,17,19} (plus 23, 29, 31); 15,632 had an integer certificate h ∈ {−2..2}^k; all 344,640 + 167,979 constructed cycles simple. Proof re-read: the cut j = |C₊| + |C₀| ∈ [1, k−1]; prefixes up to j have positive h-weight, as do prefixes beyond j.
+- **Aggregate criterion: PASS (weak test).** Whenever the inequality held (3,631 + 1,449 instances) absorption succeeded; at these sizes the inequality almost always holds.
+- **Low-energy theorem: FAIL as stated.** E(X, V) < km does not suffice. Counterexamples all have k = 2, e.g. the report's own p = 13 example (C = {1,12}, B-order (2,3,9,5,7): E = 6 < km = 10, no insertion), p = 17, A = {13,3,16,7,10,11,8}, C = {7,10}; exhaustive k = 2 search: 30 at p = 11, 612 at p = 13. Cause: each v with v + c ∈ V kills two edges, so the double count loses a factor 2. With threshold **E < km/2**, 0 failures in 5,654 + 2,352 qualifying pairs (k ≤ 3, plus 20 with k = 4; coverage for k ≥ 4 thin).
+- **Inverse-pair example: PASS.** All 20 cut choices and every placement of 1, 12 into (2,3,9,5,7) fail; (1,3,12,9,7,5,2) is valid.
+- **Necessary conditions |D| ≥ k and ordered-pair separation: PASS** (positive spanning of a (k−1)-space needs ≥ k vectors; h = e_a − e_b is an escape otherwise).
+
+## 134. Reconfiguration counterexamples; blocking number (2026-11-30)
+
+Report: one-swap local absorption is false. p = 11, C = {5,6}, B-order (10,7,9,4,1,3,2,8) needs two swaps; p = 17, C = {8,9} needs three. Decisively, p = 13, C = {6,7}, B-order (9,8,12,11,1,3,2,4,10,5) is simple and non-absorbable, and no transposition keeps it simple (an isolated vertex of the transposition graph). Block reversal repairs that one but fails at p = 17. Corrected low-energy theorem (E(X,V) < km/2) proved for all k. Independent verification delegated (`swap_counterex_verify.py`, pending).
+
+**Blocking number** (`experiments/certify/blocking_number.py`; log alongside). β(B, d) = minimum |F| (0, d ∉ F) such that every simple ordering of B starting with d meets F. Exhaustive over zero-sum B ⊆ F_p^×, 3 ≤ |B| ≤ 7, p = 11, 13: min β = 2, 1, 3, 2, 3 for m = 3…7 (both primes). Arbitrary forbidden sets of size 1–2 can already block, so a forbidden-vertex induction must use the arithmetic structure of atom-insertion sets (as §129's Lemma 126 does), not just |F|.
+
+**§134 verification (subagent; `experiments/certify/swap_counterex_verify.py`, log alongside): all claims PASS.** p = 11: 6 of 28 transpositions keep the ordering simple, none absorbable; BFS distance exactly 2; inserted ordering valid. p = 17 (C = {8,9}): BFS distance exactly 3; stated final ordering valid. p = 13 isolated ordering: simple, not absorbable (all 90 cut pairs fail), no simplicity-preserving transposition; block reversal of positions 5..8 repairs it. p = 17 block-reversal obstruction: missing pair {8,9}; exactly one simplicity-preserving transposition, (1,4) (1-indexed), not absorbable; no proper block reversal of length 2..12 keeps it simple; BFS distance 3. Corrected low-energy theorem (E < km/2 ⇒ local absorption): 0 counterexamples (k = 2: 6,761; k = 3: 3,980; k = 4: 86 instances), proof identities checked; untested for k ≥ 5 (no instances found at p ≤ 31).
+
+## 135. Array prefix packing and Theorem 148 (report of 2026-11-30; subagent verification)
+
+Script `experiments/certify/array_prefix_verify.py`; log alongside. All claims PASS.
+- Lemma 142: 32,304 (prefix, zero-sum Z) pairs, formula equals the exhaustive minimum over completions in every case.
+- Numerical array: split-breaking prefixes of length 1..5 number 0, 0, 0, 0, 936; prefix (1,2,6,7,3) gives minima (4,4,4;4,4,4).
+- Mod-211 example: valid (12 distinct vertices as stated); the array's proper zero-sum subsets mod 211 are exactly rows, columns and complements. Caveat: C = {40,50,−90} is a minimum zero-sum subset but ties with the rows and columns (also size 3).
+- Theorem 143: over (a,b,c,d), 936 generic split-breaking length-5 prefixes; 18 unordered 4-packings, each with 146 plain subset-sum and 4 doubled cross differences (as claimed); none with all plain. Example packing (cells): (1,2,6,7,3), (2,8,6,1,5), (7,1,6,8,4), (8,7,6,2,9).
+- Theorem 148: 4,320 random instances; the criterion matches exhaustive enumeration always.
+- Multi-array (2–4 copies, scales 101^i mod 10007): rearrangeable (DFS); the Theorem 146 construction itself was not rebuilt.
+
+## 136. Prefix–remainder census (subagent experiment)
+
+Script `experiments/certify/prefix_remainder_test.py`; logs `prefix_remainder_test.log`, `prefix_remainder_test_ext.log`. All zero-sum A ⊆ F_p^× up to dilation, p ∈ {11,13,17} (6 ≤ n ≤ 10) and p = 19 (all n ≥ 6); every minimum atom C, connector d, C-ordering and prefix by DFS; witnesses rebuilt and checked.
+
+- **Strict lemma (R zero-sum-free, |R| ≥ k+1, Theorem 148 conditions, remainder ordering avoiding F): false for small B.** 170 of 527 (A, C) orbits fail in the requested range, all with m ≤ 6 (one exception: A = F_13^×, m = 10, capacity slack exactly 0). Smallest: p = 11, A = {1,2,3,8,9,10}, C = {1,10} (B = {2,3,8,9} has no zero-sum-free 3-subset); p = 11, A = {1,2,3,4,5,8,10}, C = {1,10} fails although a zero-sum-free 3-set exists with capacity slack 3; smallest k = 3: p = 13, A = {1,2,3,5,6,9}, C = {1,3,9}. At p = 19 failures occur up to n = 9 and none for n ≥ 10. The category "(i)–(iv) hold, (v) fails" never occurs.
+- **Relaxed lemma (|R| ≥ 1) = plain absorption** (|R| = 1 makes (ii), (iii) automatic). It holds in every non-degenerate instance through p = 19: there is always a connector d, a C-ordering and a simple ordering of B starting with d avoiding F. Only failures: m = 0 (A itself an atom, trivially rearrangeable).
+
+**Consequence.** The core statement 𝒮(B) ∩ ℱ(B, C, d) ≠ ∅ for some (d, C-order) is verified exhaustively through p = 19 and remains the induction step. The zero-sum-free tail of size k+1 is available only for larger complements (empirically n ≥ 10); a proof via Theorem 148 must treat small m separately (finite range).
+
+## 137. Two-ended greedy and vertex spread (subagent experiment)
+
+Script `experiments/certify/twoended_spread.py`; log alongside.
+
+**ABS holds exhaustively through p = 23.** Every zero-sum A ⊆ F_p^× (p = 13, 17, 19, 23; all sizes; up to dilation, weighted), every minimum atom C, every d and C-ordering: exact search shows some valid F-avoiding simple ordering of B starting with d exists in 100% of (A, C, d, C-order) instances (10,633,040 at p = 23), and every (A, C) has a working choice (70, 589, 1,978, 24,183 pairs).
+
+**Randomized greedy with restarts** (≤ 200): succeeds for all but 3 (two-ended) / 2 (one-ended) of 10.6M instances at p = 23, all in A = F_23^× and all feasible (single-run success ≈ 2–3%). First-try success ≈ 0.66–0.80; average restarts grow with density (≈ 1.0 at |A| = 4, 1.3–1.5 at |A| = 12, 7–9 at |A| = 20, 33–42 at A = F_23^×). Two-ended uniform greedy is slightly worse than one-ended. The p = 29 and p = 43 dead-end instances of the previous report are easy for randomized greedy (single-run success ≈ 78–89%; all (d, C-order) pairs feasible).
+
+**Vertex spread.** Over all simple orderings of random B′ (|B′| = 5..9, p up to 101): vertices in B′, −B′ (cycle) / σ − B′ (path), and d + B′ (first label fixed) are visited with probability ≈ 1/|B′|; generic vertices with ≈ c·max(1/|B′|, |B′|/p), c ≈ 2–3. A union bound over an adversarial forbidden set of size 3 fails for p ≤ 23.
+
+**Reading.** Hardness of ABS comes from density (m close to p), not from F; the dense end is exactly where the §109/§125 dense theorems apply. A probabilistic proof of ABS must handle low-depth forbidden vertices (F ∩ (B′ ∪ −B′ ∪ (d + B′))) by the free choice of d and C-ordering, and use spread for the rest.
+
+## 138. Window counterexamples and tail lemmas (subagent verification)
+
+Script `experiments/certify/window_counterex_verify.py`; log alongside. All PASS.
+- Theorem 150 (endpoint inequality) re-derived; no violation in 628 window-admissible prefixes.
+- p = 17, A = {1,2,3,4,5,11,12,13}: minimum atoms exactly {4,13}, {5,12}; both endpoint sequences match (minimum 17, so the window lemma fails for every dilation); exact-spectrum certificate valid, final ordering (4,2,13,5,3,1,11,12) simple.
+- p = 23, A = {1,2,3,7,8,10,11,14,17,19}: inverse-free, minimum atoms exactly the five triples; deleting any one leaves two intersecting minimum atoms; endpoint minima 24, 24, 26, 26, 24 (window lemma fails); certificate valid (C-order (3,1,19), d = 10), final ordering simple.
+- p = 101 Theorem 153 example: C = {13, 88} the unique minimum atom; the window trap and exact-spectrum set {84,89,90,92,93,98} confirmed; no window-valid prefix from 2 exists; prefix (2,1,−5,−11,−7) satisfies Theorem 148; final ordering simple.
+- Theorem 154 (extendible endpoints): 24,340 split-breaking prefixes, 0 violations; proof checked. Theorem 149 (tail shortening): proof checked; 14,084 extensions, 0 failures.
+
+## 139. Dead-end counterexamples (subagent verification)
+
+Script `experiments/certify/deadend_counterex_verify.py`; log alongside. All PASS.
+- p = 29: C = {14,18,26} is a minimum zero-sum subset (k = 3) but not unique (12 zero-sum triples in A); B non-atomic (34 proper zero-sum subsets); F = {15,23,26} non-AP; both dead-end remaining sets confirmed (purely internal); the six-ordering table (5,4,5,3,2,2) reproduced.
+- p = 43: C = {7,39,40} a minimum zero-sum subset (21 zero-sum triples in A); F = {3,26,39} from the unique C-order (39,7,40) with d = 23; children 21 and 31 are purely internal dead ends, children 6, 16, 26 are not. A is rearrangeable, and ABS still succeeds at d = 23 for all six C-orderings, e.g. (23,6,9,10,11,14,19,13,16,21,31,26,25,42,35) avoids F.
+- p = 11: F = {6,8} from C-order (8,3), d = 9; both legal children of prefix (9,1,4,10) are purely internal dead ends.
+- Depth bounds: (a) ≤ max(0, t−k+2) colliding labels — 0 violations, attained at 3,724 nodes; (b) m ≥ 3ℓ + k − 6 (m = |B|) — 0 violations in 17,475 + 2,518 occurrences (only ℓ = 3–4, k = 2–3 arose).
+
+## 140. Big-tail experiment (subagent)
+
+Script `experiments/certify/big_tail_test.py`; log alongside. Exhaustive up to dilation, p = 13, 17, 19, 23, every minimum atom, m ≥ 2.
+- A zero-sum-free R ⊆ B with |R| > (m−k+2)/2 exists in 29/70, 412/589, 1,348/1,978, 15,574/24,183 (A, C) pairs; largest zero-sum-free size saturates near 5–6, so the regime only covers m ≤ 11 here.
+- Requiring also |E_B(R)| ≥ 2 (Theorem 154) leaves few applicable pairs (2,447 at p = 23). Among applicable: 0 failures at p ≤ 19; 157 failures at p = 23, all k = 2, m = 9 (smallest: A = {1,…,10,14}, C = {9,14}, only admissible R = {1,2,3,4,5}).
+- Every failure is external: h + Σ(R) is an interval of length 16 of 23 residues that every F-avoiding prefix meets (condition (iii)); no failure is caused by an internal collision. Without the E ≥ 2 condition, big tails mostly fail (from m ≥ 5) with many purely internal dead ends.
+- Prefix stage is easy where an admissible R exists: randomized greedy finds a valid prefix in 100% of successes (no internal stalls).
+
+**Reading.** The big-tail route is limited to small m and is killed by interval-like Σ(R); it is not a universal route to ABS. Control of h + Σ(R) (non-interval spectra) would be required.
+
+## 141. Rotation–window absorption census (subagent experiment)
+
+Script `experiments/certify/rotation_tail_test.py`; log alongside. Exhaustive up to dilation: p = 11, 13 (all |A|), p = 17 (|A| ≤ 14), p = 19 (|A| ≤ 12); every minimum atom C and every simple cyclic ordering σ of B. RTA_t: rotate, freely reorder the t labels before the host label, insert C around the host. Variants: FOL (window after the host; mirror of PRE, same totals), WIN (any t+1 consecutive labels, insertion around any of them). Independent brute force agreed on 1,200 random checks.
+
+- k ≥ 3 (all m ≤ 6 available): every σ succeeds at t = 0.
+- k = 2: max t_min grows with m — PRE 2, 3, 3, 4, 5, 6 for m = 5, 6, 7, 8, 10, 11–12; WIN reaches 5 (p = 13, m = 10). Smallest case beyond k+1: p = 11, A = F_11^×, C = {1,10}, σ = (2,3,5,4,9,8,6,7) (PRE 5). Global PRE max 6: p = 13, A = F_13^×, σ = (2,3,4,7,5,11,8,6,10,9). The isolated example needs PRE 4 / WIN 4.
+- Hard σ concentrate where A is dense (A = F_p^× or close, C = {±x}): e.g. at p = 13, m = 10, 11,652 of 25,992 σ fail at t = 0.
+
+**Reading.** A window bound depending only on k is false in the dense k = 2 regime, which is the regime already covered by the ladder (§109) and dense-core theorems (§125). Whether t_min stays bounded outside the solved regimes is open.
+
+## 142. Two-ended obstruction report (subagent verification + p = 83 check)
+
+Scripts `experiments/certify/twoended_obstruction_verify.py`, `p83_twoended_check.py`; logs alongside. All claims PASS.
+- p = 11 blocked example and the exhaustive table (m = 5: 80/0, 6: 440/0, 7: 0/0, 8: 2,652/22) reproduced.
+- p = 43: k = 3, C = {1,2,40} a minimum atom (one of 28 zero-sum triples); F = {2,42,23} only from C-order (2,40,1), d = 24; arms and complete blockage confirmed. A is rearrangeable, and ABS holds for all 102 (C-order, d) pairs and for every one of the 28 minimum atoms — the blocked state is an adversarial partial construction, not an obstruction to absorption.
+- p = 83 (report's code, run directly): all assertions pass; both ends blocked (u = 9, v = 43); |W| = 35, |W ∩ (u+v−W)| = 14; A inverse-free with 135 zero-sum triples, C a minimum atom.
+- Remainder existence: no violations (p ≤ 17, k = 2 only exercised; exception k = 2, m = 4 genuinely needed; minimum fraction 0.300 ≥ 1/(m−k+2)).
+- Candidate separation |L ∩ M| ≤ 1 holds for |R| ≥ 3 (fails trivially for |R| = 2); two-ended depth inequality: 0 violations in 15,270 blocked states.
+- Two-forbidden-height closure: 0 failures (16,074 random tests + all 49,328 cases with |R| ∈ {3,4} at p = 17).

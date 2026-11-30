@@ -1,0 +1,5 @@
+Lemma 133: random completions 3000 proper group-unions appearing as intervals: 0
+Lemma 134: tests 3994 with >1 deficient translate: 0
+Theorem 135: tests 5880 no valid two-step choice: 0
+array: rows/cols zero [0, 0, 0, 0, 0, 0] distinct |x| True membership classes 9
+Theorem 136/137 end-to-end: instances 195 failures 0
