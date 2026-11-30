@@ -1721,3 +1721,15 @@ Scripts `experiments/certify/merger_variants.py`, `merger_robust.py`, `merger_in
 | robust merge with up to two adjacent swaps anywhere, BW cycles of parts at their own widths | false only on near-full symmetric sets ({±1..±5}, {±1..±6}, three at m = 7) |
 
 **Reading.** (i) Every splittable BW instance through m = 8 has a witness that is a one-switch merge of cycles of the two parts — the merger exists. (ii) It cannot be proved as a statement about arbitrary part cycles, even with two swaps or with natural boundary invariants: the part cycles have to be chosen (or built jointly, as in Lemma 47.1). (iii) The robust-merge failures with two swaps are dense symmetric sets, which satisfy BW by the ladder (Theorem 39, width r_{s−1} + r_s = P + N − 1); local merging and the global ladder fail in complementary places.
+
+## 112. Multi-path merging, sign-group interleaving, inverse-free sign balancing (report of 2026-11-30)
+
+Scripts `experiments/certify/signbal_checks.py`, `invfree_signbal.py`, plus the option-1/option-2 tests `joint_sweep*.py`, `richness*.py`; logs alongside.
+
+**Reproduced exactly.** Theorem 54: the only proper zero-sum blocks of {−5,−4,−1,2,3,5} containing −5 are {−5,5}, {−5,2,3}; (2,−1,3,5,−4,−5) is a BW cycle (vertices 0,2,1,4,9,5). Theorem 57 example: group sums 1000, spectrum intersection {0,1000,2000}, all equalities by whole groups, stated ordering BW-valid, width 742 ≤ W = 900. Five-group obstruction: 0 of 7,776 orderings give disjoint descending paths. Theorem 53: my own implementation of the Theorem 51 sweep on the k = 3, 4 constructions gives simple cycles of widths 6,442,667 and 80,697,725 (as reported), inverse-free, n = 159, 384; moduli prime.
+
+**Checked by hand.** Theorem 51 (highest-first sweep; at most f forbidden heights; endgame blocked only if the other paths' endpoints give a saturating matching). Theorem 55 (balancing walk preserves both circular sign orders, so a zero-sum cyclic interval is compatible with both). Theorem 56 (a proper zero-sum Z has proper nonempty positive projection; doubled representative pattern has ≥ 4 transitions; insertion never decreases transitions).
+
+**Inverse-free sign-balancing conjecture** (every balanced inverse-free integer set has a simple cycle obeying h < 0 → positive, h ≥ 0 → negative; width ≤ P+N−1 automatically; would give Graham for all inverse-free zero-sum subsets of every Z_n, since canonical lifts of inverse-free sets are inverse-free). Independent exhaustive search: counts match the report (708 for m ≤ 10; 1,159; 3,088; 8,301; 22,534; 61,550; 168,900; 465,774; 1,290,544 for m = 11…18), 0 failures through m = 18.
+
+**Own tests (option 1/2).** P⁺ (each positive label can leave the minimum vertex of some BW cycle) holds through m = 13 but is not closed under 1-switch merges (41 failures at m = 7). The joint k-run greedy sweep (searched order and run assignment, greedy within runs) succeeds on every set with k = 2, 3 positive labels through m = 12.

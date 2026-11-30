@@ -1,0 +1,10 @@
+k=3 m=3 sets 1 sweep succeeds 1 fails 0 eg [] 0.0s
+k=3 m=4 sets 4 sweep succeeds 4 fails 0 eg [] 0.0s
+k=3 m=5 sets 16 sweep succeeds 16 fails 0 eg [] 0.0s
+k=3 m=6 sets 46 sweep succeeds 46 fails 0 eg [] 0.0s
+k=3 m=7 sets 116 sweep succeeds 116 fails 0 eg [] 0.0s
+k=3 m=8 sets 262 sweep succeeds 262 fails 0 eg [] 0.0s
+k=3 m=9 sets 551 sweep succeeds 551 fails 0 eg [] 0.0s
+k=3 m=10 sets 1087 sweep succeeds 1087 fails 0 eg [] 0.2s
+k=3 m=11 sets 2045 sweep succeeds 2045 fails 0 eg [] 0.4s
+k=3 m=12 sets 3694 sweep succeeds 3694 fails 0 eg [] 1.5s
