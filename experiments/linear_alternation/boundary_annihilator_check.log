@@ -10,3 +10,4 @@
 [B] m=6: cont(Q_m)=2, cont(B_m)=2, cont(t B_m)=2
 [B] m=7: cont(Q_m)=2, cont(B_m)=2, cont(t B_m)=6
 [B] m=8: cont(Q_m)=2, cont(B_m)=2, cont(t B_m)=6
+[B] m=9: cont(Q_m)=1, cont(B_m)=1, cont(t B_m)=1

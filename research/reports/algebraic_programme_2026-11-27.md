@@ -2215,3 +2215,5 @@ Digests: `research/reports/incoming/2026-11-30_Q_annihilator_boundary.md` and `�
   - Route A (a uniform bound on cont B_m) is the first sufficient criterion that is not equivalent to the full problem.
   - The recurrence B^{(j+1)} = (S_{j+1} − t)B^{(j)} − U^{(j)} gives B_m as a sum of products Q_m · Π(S_i − t) · Π S_k. Its content is the concrete target.
   - Next: cont B_9 (rank 10), and a test of whether a single fixed Artin coordinate of B_m stays a unit (2-power) across m.
+
+**§151 update (rank 10).** The background run completed m = 9: cont(Q_9) = 1 (matches γ_9 from §60), cont(B_9) = 1, cont(tB_9) = 1. So the boundary criterion certifies Q_10 ≠ 0 in every characteristic. This is the first rank beyond the report's computations. The conjecture cont(B_m) | 2 holds for m ≤ 9.
