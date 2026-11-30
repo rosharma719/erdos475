@@ -1,0 +1,5 @@
+[K2] Parseval identity: max relative error 1.36e-15 over 200 random (R,U); extension step under 12M<mu^3: 12467/12467
+[K1] p=137: |A|=96 (3p/4=103), |R|=29 (p/4=34), |U|=68, alpha(s)=0, all blocked=True, naive mu=14.6, max Fourier/sqrt(p)=1.113
+[K1] p=1009: |A|=750 (3p/4=757), |R|=247 (p/4=252), |U|=504, alpha(s)=0, all blocked=True, naive mu=123.6, max Fourier/sqrt(p)=1.093
+[K1] p=10007: |A|=7498 (3p/4=7505), |R|=2496 (p/4=2502), |U|=5003, alpha(s)=0, all blocked=True, naive mu=1248.1, max Fourier/sqrt(p)=1.014
+[K1] p=100003: |A|=74995 (3p/4=75002), |R|=24995 (p/4=25001), |U|=50001, alpha(s)=0, all blocked=True, naive mu=12497.6, max Fourier/sqrt(p)=0.993

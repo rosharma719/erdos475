@@ -2156,3 +2156,12 @@ Digest: `research/reports/incoming/2026-11-30_L_triple_hall.md`. Script `experim
 - **Theorem 6:** the dimension gap is confirmed numerically up to n = 80.
 - **Not rerun:** the 2.93M exhaustive Hall census and the 320k comparison.
 - **Reading.** Hall and rectangle are certificates on the vertex set V. The exceptional V shows that a proof must construct V, not reorder over a fixed V. Theorem 5 reduces the minimum-triple case at vertex density ≲ 0.478 to a 7-point pattern-frequency lemma for a constructed cycle.
+
+## 147. Report M: greedy sequencing with spectral control (local checks)
+
+Digest: `research/reports/incoming/2026-11-30_M_greedy_spectral_endgame.md`. Script `experiments/certify/greedy_spectral_check.py`, log alongside.
+
+- **K1 (quadratic-residue dead end): PASS** at p = 137, 1009, 10007, 100003. α(s) = 0 against means of about p/8; every Fourier coefficient is ≈ √p. This retracts G1 in its deterministic Fourier form (proposed in §144 / the report-J memo).
+- **K2: PASS.** Exact Parseval identity; 12,467/12,467 extension steps.
+- **K3–K6:** read, not audited. They cover the dense Fourier-pseudorandom regime only, with an inexplicit p₀.
+- **Strategic note.** Exhaustive verification costs about 2^p and stops near p ≈ 45–60, while the martingale constants give a p₀ far beyond that. So K3–K6 can at best reprove asymptotic results already in the literature (Pham–Sauermann; BBKMM). An all-primes proof needs deterministic statements valid for every p, such as ABS / triple Hall (§137, §146). The probabilistic work is useful only as a source of mechanisms.
