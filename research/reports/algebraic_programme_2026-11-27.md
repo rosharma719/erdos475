@@ -2392,3 +2392,12 @@ Digest: `research/reports/incoming/2026-11-30_AF_inverse_pair_absorption.md`. Sc
   - Part (1) is the k = 2 case of report K's support criterion.
   - k = 2 absorption over cycles was already settled (§129).
   - The equality classification is new and sharp; the escape step remains unproved.
+
+## 165. Report AG: inverse-pair escape hierarchy (local checks)
+
+Digest: `research/reports/incoming/2026-12-01_AG_escape_hierarchy.md`. Script `experiments/certify/escape_check.py`, log alongside.
+
+- **Both examples (p = 17, p = 29):** reproduced exactly.
+- **Escape after any simple adjacent swap:** 11,976/11,976.
+- **Rigid configurations** (no simple adjacent swap) did not occur among 2,000 random constructions; Example 2 is a genuine rare case.
+- **Reading.** Correct refinement of fixed-cycle absorption for k = 2. The minimum-atom induction does not need it, because k = 2 absorption over cycles is settled (§129).

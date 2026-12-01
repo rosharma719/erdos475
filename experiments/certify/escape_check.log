@@ -1,0 +1,5 @@
+[Ex1] labels [7, 2, 12, 9, 14, 10, 15, 5, 8, 3] == stated: True alternating: True final simple: True
+[Ex1] W [12, 10, 10, 9, 9, 14, 16, 16, 0, 0] == stated: True
+[Ex2] labels == stated: True alternating: True wrap fails: True simple adjacent swaps: 0 reversal ordering simple: True
+[Thm] exceptional configs 2000: after each simplicity-preserving adjacent swap, wrap insertion works 11976/11976
+[rigid] configs with no simplicity-preserving adjacent swap: 0; rescued by a 3-label reversal: 0; by some block reversal: 0
