@@ -2401,3 +2401,15 @@ Digest: `research/reports/incoming/2026-12-01_AG_escape_hierarchy.md`. Script `e
 - **Escape after any simple adjacent swap:** 11,976/11,976.
 - **Rigid configurations** (no simple adjacent swap) did not occur among 2,000 random constructions; Example 2 is a genuine rare case.
 - **Reading.** Correct refinement of fixed-cycle absorption for k = 2. The minimum-atom induction does not need it, because k = 2 absorption over cycles is settled (§129).
+
+## 166. Snapshot of 2026-12-02 (atom multiplicity): checks and coverage census
+
+Digest: `research/reports/incoming/2026-12-02_snapshot_atom_multiplicity.md`. Scripts `experiments/certify/snapshot_1202_check.py` and `high_core_census.py`, logs alongside.
+
+- **Examples:** all five reproduce (F₁₇ degree-2 set; F₂₃ high-core set; F₁₇ colouring obstruction; F₁₁ determinant 11; F₂⁴ template). One wording fix: "four atoms" should be "four 3-atoms" (the set has 14 atoms).
+- **Ear construction:** the seeds and random ear expansions keep the star-crossing property (400/400).
+- **Coverage census:** in the reduced hard cases (singleton incidence, connected), |H| ≤ 4 or a 5-atom H occurs in 5/21 (p = 11), 11/106 (p = 13) and 52/2,268 (p = 17, |A| ≤ 11). The typical hard case has |H| close to |A|.
+- **Reading.**
+  - The reductions (§5) are sound and combine with §129.
+  - The high-core programme as structured, growing |H| from small values, cannot reach the generic hard case: there almost every label has atom degree ≥ 3.
+  - A route to the generic case needs a mechanism for dense atom systems, the same frontier as the blocker core (§161) and the p = 31 composition (§163).
